@@ -220,7 +220,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <button class="b d big" id="bFechar">Fechar caixa</button>
   </div>
   <div class="card" style="margin-top:16px">
-    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
+    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:11px">Versão do app: 7</div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
   </div>
 </section>
 
@@ -690,7 +690,12 @@ $('dlCarro').innerHTML = opts(window.MODELOS_CARRO || {}); $('dlMoto').innerHTML
 let promptInstalar = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstalar = e; $('bInstalar').style.display = ''; });
 $('bInstalar').onclick = async () => { if (!promptInstalar) return; promptInstalar.prompt(); await promptInstalar.userChoice; promptInstalar = null; $('bInstalar').style.display = 'none'; };
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+  // quando uma versão nova do app assume, recarrega uma vez para mostrar a tela nova
+  let recarregou = false; const tinhaVersao = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinhaVersao && !recarregou && !$('dlg').open) { recarregou = true; location.reload(); } });
+}
 
 // ---------- ciclo ----------
 const tick = () => { $('relogio').textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
