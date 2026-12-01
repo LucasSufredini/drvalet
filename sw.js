@@ -1,5 +1,5 @@
 // Service worker: guarda a "casca" do app para abrir rápido. Dados sempre vêm da nuvem.
-const CACHE = 'drvalet-v3';
+const CACHE = 'drvalet-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './modelos.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

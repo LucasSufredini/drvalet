@@ -530,7 +530,7 @@ $('bFechar').onclick = () => {
 // ---------- impressão (térmica) ----------
 function imprimir(html) { $('print').innerHTML = `<div class="tk">${html}</div>`; setTimeout(() => window.print(), 80); }
 const cab = () => `<div class="c"><b style="font-size:15px">DR. VALET</b><br>ESTACIONAMENTOS</div><hr>`;
-const tabelaTxt = () => cfg ? `Carro ${R(cfg.hora_carro)}/h · Moto ${R(cfg.hora_moto)}/h<br>Tolerância ${cfg.tolerancia} min` : '';
+const tabelaTxt = () => cfg ? `Carro ${R(cfg.hora_carro)}/h · Moto ${R(cfg.hora_moto)}/h` : '';
 function ticketEntrada(m) {
   return cab() + `<div class="c">TICKET DE ENTRADA<br>Nº ${String(m.codigo).padStart(5, '0')}</div><hr>
    <div class="c big">${esc(m.placa)}</div><div class="c">${m.tipo === 'moto' ? 'MOTO' : 'CARRO'}${m.modelo ? ' · ' + esc(m.modelo) : ''}</div><hr>
