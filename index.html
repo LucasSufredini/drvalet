@@ -324,7 +324,7 @@ function calc(min, tipo, conv) {
   const c = cfg; let livre = 0;
   if (conv) { const cv = (c.convenios || []).find(x => x.nome === conv); if (cv && cv.gratis) return 0; livre = Math.round((+(cv && cv.horas_gratis) || 0) * 60); }
   const cob = min - livre; if (cob <= c.tolerancia) return 0;
-  let v = Math.ceil(cob / c.fracao_min) * (tipo === 'moto' ? +c.hora_moto : +c.hora_carro);
+  let v = Math.ceil((cob - c.tolerancia) / c.fracao_min) * (tipo === 'moto' ? +c.hora_moto : +c.hora_carro);
   if (+c.teto > 0) v = Math.min(v, +c.teto);
   return Math.round(v * 100) / 100;
 }
@@ -557,8 +557,8 @@ function renderPatio() {
   $('qPatio').textContent = patio.length;
   $('lPatio').innerHTML = l.length ? l.map(m => {
     const mn = mins(m.entrada, agora), v = calc(mn, m.tipo, null), c = cfg;
-    const tag = mn <= c.tolerancia ? `<span class="tag o">tolerância</span>` : mn > c.fracao_min ? `<span class="tag w">${Math.ceil(mn / c.fracao_min)}ª hora</span>` : `<span class="tag">1ª hora</span>`;
-    return `<div class="carro ${mn > c.fracao_min ? 'alerta' : ''}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pl">${m.tipo === 'moto' ? '🏍️' : '🚗'} ${esc(m.placa)}</span>${tag}</div>
+    const tag = mn <= c.tolerancia ? `<span class="tag o">tolerância</span>` : mn > c.fracao_min + c.tolerancia ? `<span class="tag w">${Math.ceil((mn - c.tolerancia) / c.fracao_min)}ª hora</span>` : `<span class="tag">1ª hora</span>`;
+    return `<div class="carro ${mn > c.fracao_min + c.tolerancia ? 'alerta' : ''}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pl">${m.tipo === 'moto' ? '🏍️' : '🚗'} ${esc(m.placa)}</span>${tag}</div>
      <div class="mut">${esc(m.modelo) || '&nbsp;'}</div><div class="mut">Entrou ${hm(m.entrada)} · há ${dur(mn)} · ${esc(m.op_entrada_nome || '')}</div>
      <div class="val">${R(v)} <span class="mut">sem convênio</span></div>
      <div class="row"><button class="b p" onclick="abrirSaida('${m.id}')">Saída</button><button class="b sm" title="Reimprimir ticket" style="flex:none" onclick="imprimir(ticketEntrada(patio.find(x=>x.id==='${m.id}')))">🖨</button><button class="b sm d" title="Cancelar entrada" style="flex:none" onclick="cancelar('${m.id}')">✕</button></div></div>`;
@@ -648,7 +648,7 @@ async function renderCfg() {
   const c = cfg; $('cCarro').value = c.hora_carro; $('cMoto').value = c.hora_moto; $('cTol').value = c.tolerancia; $('cFra').value = c.fracao_min; $('cTeto').value = c.teto; $('cPapel').value = c.papel_mm; $('cPin').value = '';
   $('cConvs').innerHTML = '<div class="conv-row mut" style="font-size:12px"><span>Nome</span><span>Horas grátis</span><span></span><span></span></div>';
   (c.convenios || []).forEach(x => $('cConvs').appendChild(convRow(x)));
-  $('cSim').innerHTML = 'Exemplos com a tabela salva: ' + [5, 8, 60, 61, 90, 120, 180].map(m => `<b>${dur(m)}</b> = ${R(calc(m, 'carro', null))}`).join(' · ') + ' · <b>moto 2h</b> = ' + R(calc(120, 'moto', null));
+  $('cSim').innerHTML = 'Exemplos com a tabela salva: ' + [7, 8, 67, 68, 127, 128, 187].map(m => `<b>${dur(m)}</b> = ${R(calc(m, 'carro', null))}`).join(' · ') + ' · <b>moto 2h</b> = ' + R(calc(120, 'moto', null));
   const { data, error } = await sb.from('perfis').select('*').order('criado');
   if (error) { toast(traduz(error.message), 'err'); return; }
   $('cEquipe').innerHTML = data.map(p => `<tr><td><b>${esc(p.nome)}</b>${p.id === me.id ? ' (você)' : ''}</td><td>${new Date(p.criado).toLocaleDateString('pt-BR')}</td><td>${p.id === me.id ? PAPEIS[p.papel] :
