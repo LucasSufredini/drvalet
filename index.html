@@ -164,7 +164,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <nav>
   <button data-t="patio" class="on">🚗 Pátio</button>
   <button data-t="caixa">💵 Caixa</button>
-  <button data-t="fin" class="sodono">💰 Financeiro</button>
+  <button data-t="fin">💰 Financeiro</button>
   <button data-t="cfg" class="sodono">⚙️ Ajustes</button>
 </nav>
 <main>
@@ -220,12 +220,18 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <button class="b d big" id="bFechar">Fechar caixa</button>
   </div>
   <div class="card" style="margin-top:16px">
-    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:11px">Versão do app: 7</div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
+    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:11px">Versão do app: 8</div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
   </div>
 </section>
 
 <!-- FINANCEIRO (dono) -->
 <section id="fin">
+  <div id="finSimples" style="display:none">
+    <div class="card"><h2>📊 Resumo de hoje</h2><div class="kpis" id="rsKpis" style="margin:0"></div></div>
+    <button class="b d big" id="rsFechar" onclick="ir('caixa');$('bFechar').click()">Fechar meu caixa</button>
+    <p class="mut" style="text-align:center">Números do dia inteiro (desde 00:00). Atualiza sozinho.</p>
+  </div>
+  <div id="finCompleto">
   <div class="card">
     <div class="row" style="align-items:flex-end">
       <div><label>De</label><input type="date" id="rDe"></div>
@@ -244,6 +250,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div class="card"><h2>Fechamentos de caixa</h2><div id="rCx"></div></div>
   <div class="card"><h2>Movimentos</h2><div class="tw"><table><thead><tr><th>Placa</th><th>Modelo</th><th>Entrada</th><th>Saída</th><th>Tempo</th><th>Convênio</th><th class="n">Valor</th><th>Pagto</th><th>Funcionário</th><th>Obs</th></tr></thead><tbody id="rMov"></tbody></table></div></div>
   <div class="card"><h2>Registro de atividades (auditoria)</h2><div class="tw"><table><thead><tr><th>Quando</th><th>Quem</th><th>Ação</th><th>Detalhe</th></tr></thead><tbody id="rLog"></tbody></table></div></div>
+  </div>
 </section>
 
 <!-- AJUSTES (dono) -->
@@ -300,7 +307,9 @@ const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
 const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
 
 const PAGTOS = { dinheiro: 'Dinheiro', pix: 'Pix', credito: 'Crédito', debito: 'Débito', isento: 'Isento' };
-const PAPEIS = { pendente: 'Pendente', operador: 'Funcionário', dono: 'Dono', bloqueado: 'Bloqueado' };
+const PAPEIS = { pendente: 'Pendente', operador: 'Funcionário', supervisor: 'Supervisor', gerente: 'Gerente', dono: 'Dono', bloqueado: 'Bloqueado' };
+const gestor = () => ['dono', 'gerente'].includes(me?.papel);        // financeiro completo
+const autoriza = () => ['dono', 'gerente', 'supervisor'].includes(me?.papel); // cancela sem senha, reimprime ticket
 let me = null, user = null, cfg = null, caixa = null, patio = [], saidas = [], tipoEnt = 'carro', aba = 'patio', modoCriar = false;
 
 // ---------- utilidades ----------
@@ -387,7 +396,7 @@ async function iniciar() {
   const { data, error } = await sb.from('perfis').select('*').eq('id', user.id).maybeSingle();
   if (error) { toast(traduz(error.message), 'err'); tela('tLogin'); return; }
   me = data;
-  if (!me || !['operador', 'dono'].includes(me.papel)) { tela('tPendente'); return; }
+  if (!me || !['operador', 'supervisor', 'gerente', 'dono'].includes(me.papel)) { tela('tPendente'); return; }
   document.querySelectorAll('.sodono').forEach(b => b.style.display = me.papel === 'dono' ? '' : 'none');
   $('meNome').textContent = me.nome + ' · ' + PAPEIS[me.papel]; $('meEmail').textContent = user.email;
   tela('tApp'); await refresh();
@@ -406,6 +415,7 @@ async function refresh() {
     cfg = c.data; caixa = cx.data; patio = p.data; saidas = s.data;
     document.documentElement.style.setProperty('--pw', cfg.papel_mm == 58 ? '48mm' : '72mm');
     online(true); render();
+    if (aba === 'fin' && !gestor()) renderResumo();
   } catch (e) { online(false); if (/JWT|session/i.test(e.message)) { await sb.auth.signOut(); tela('tLogin'); } }
 }
 let estaOnline = true;
@@ -455,9 +465,7 @@ function abrirSaida(id) {
    <div id="sPagBox"><label>Forma de pagamento</label><div class="pag" id="sPag">${['dinheiro', 'pix', 'credito', 'debito'].map(k => `<button type="button" data-p="${k}">${PAGTOS[k]}</button>`).join('')}</div>
      <div id="dinBox" style="display:none"><label>Valor recebido (R$) — opcional, para calcular o troco</label><input id="recebido" type="number" step="0.01" inputmode="decimal"><p id="troco" class="val"></p></div></div>
    <p id="sIsento" class="tag o" style="display:none"></p>
-   <label id="sPrintBox" style="display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--text)"><input type="checkbox" id="sPrint"> Imprimir comprovante</label>
    <div class="acts"><button type="button" class="b" id="sX">Voltar</button><button type="button" class="b p" id="sOk">Confirmar saída</button></div>`);
-  $('sPrint').checked = ls.get('tkSaida', true); $('sPrint').onchange = () => ls.set('tkSaida', $('sPrint').checked);
   const upd = () => {
     const v = calc(mn, m.tipo, conv);
     $('sTotal').textContent = R(v);
@@ -480,8 +488,7 @@ function abrirSaida(id) {
     const rec = pg === 'dinheiro' && $('recebido').value ? +$('recebido').value : null;
     if (rec != null && rec < v) throw new Error('Valor recebido menor que o total');
     const r = await rpc('registrar_saida', { p_id: m.id, p_convenio: conv, p_pagamento: v > 0 ? pg : null, p_recebido: rec, p_saida: t0.toISOString() });
-    const pr = $('sPrint').checked; fecharDlg();
-    if (pr) imprimir(comprovante(r));
+    fecharDlg();
     toast(`Saída ${r.placa}: ${R(r.valor)}${+r.valor !== v ? ' (valor recalculado pelo sistema)' : ''}`, 'ok'); await refresh();
   });
 }
@@ -490,7 +497,7 @@ async function cancelar(id) {
   const m = patio.concat(saidas).find(x => x.id === id); if (!m) return;
   const motivo = await pedirTexto(`Cancelar ${m.saida ? 'saída' : 'entrada'} de ${m.placa}`, 'Motivo do cancelamento'); if (!motivo) return;
   let pin = '';
-  if (me.papel !== 'dono') { pin = await pedirTexto('🔒 Senha do dono', 'Cancelamento precisa da senha do dono', 'password'); if (!pin) return; }
+  if (!autoriza()) { pin = await pedirTexto('🔒 Senha do dono', 'Cancelamento precisa da senha do dono', 'password'); if (!pin) return; }
   await ocupado(null, async () => { await rpc('cancelar_mov', { p_id: id, p_motivo: motivo, p_pin: pin }); toast('Cancelado e registrado na auditoria'); await refresh(); });
 }
 
@@ -558,7 +565,7 @@ function resumoCaixa(c) {
 $('busca').oninput = () => renderPatio();
 function renderStatus() {
   if (!me) return;
-  $('status').innerHTML = (estaOnline ? '' : '<span class="tag e">Sem internet</span> ') + (caixa ? `<span class="tag o">Caixa aberto</span>` : `<span class="tag e">Caixa fechado</span>`) + ' ' + esc(me.nome) + (me.papel === 'dono' ? ' <span class="papel">Dono</span>' : '');
+  $('status').innerHTML = (estaOnline ? '' : '<span class="tag e">Sem internet</span> ') + (caixa ? `<span class="tag o">Caixa aberto</span>` : `<span class="tag e">Caixa fechado</span>`) + ' ' + esc(me.nome) + (me.papel !== 'operador' ? ` <span class="papel">${PAPEIS[me.papel]}</span>` : '');
 }
 function renderPatio() {
   if (!cfg) return;
@@ -571,11 +578,11 @@ function renderPatio() {
     return `<div class="carro ${mn > c.fracao_min + c.tolerancia ? 'alerta' : ''}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pl">${m.tipo === 'moto' ? '🏍️' : '🚗'} ${esc(m.placa)}</span>${tag}</div>
      <div class="mut">${esc(m.modelo) || '&nbsp;'}</div><div class="mut">Entrou ${hm(m.entrada)} · há ${dur(mn)} · ${esc(m.op_entrada_nome || '')}</div>
      <div class="val">${R(v)} <span class="mut">sem convênio</span></div>
-     <div class="acoes"><button class="b p" onclick="abrirSaida('${m.id}')">Saída</button><button class="b ic" title="Reimprimir ticket" onclick="imprimir(ticketEntrada(patio.find(x=>x.id==='${m.id}')))">🖨</button><button class="b d ic" title="Cancelar entrada" onclick="cancelar('${m.id}')">✕</button></div></div>`;
+     <div class="acoes"><button class="b p" onclick="abrirSaida('${m.id}')">Saída</button>${autoriza() ? `<button class="b ic" title="Reimprimir ticket" onclick="imprimir(ticketEntrada(patio.find(x=>x.id==='${m.id}')))">🖨</button>` : ''}<button class="b d ic" title="Cancelar entrada" onclick="cancelar('${m.id}')">✕</button></div></div>`;
   }).join('') : `<div class="empty">Nenhum veículo no pátio</div>`;
   $('lSaidas').innerHTML = saidas.length ? saidas.map(m => `<div class="li ${m.cancelado ? 'canc' : ''}"><div class="l"><b>${m.tipo === 'moto' ? '🏍️' : '🚗'} ${esc(m.placa)}</b> <span class="mut">${hm(m.entrada)} → ${hm(m.saida)} · ${dur(m.minutos)}</span>
     <div class="mut">${m.convenio ? 'Convênio ' + esc(m.convenio) + (m.valor > 0 ? ' · ' + PAGTOS[m.pagamento] : '') : PAGTOS[m.pagamento] || ''}</div></div>
-    <div class="r"><b>${R(m.valor)}</b><div style="margin-top:4px">${m.cancelado ? '<span class="tag e">cancelado</span>' : `<button class="b sm" title="Reimprimir comprovante" onclick="imprimir(comprovante(saidas.find(x=>x.id==='${m.id}')))">🖨</button> <button class="b sm d" onclick="cancelar('${m.id}')">Cancelar</button>`}</div></div></div>`).join('') : '<div class="empty">Nenhuma saída nas últimas horas</div>';
+    <div class="r"><b>${R(m.valor)}</b><div style="margin-top:4px">${m.cancelado ? '<span class="tag e">cancelado</span>' : `<button class="b sm d" onclick="cancelar('${m.id}')">Cancelar</button>`}</div></div></div>`).join('') : '<div class="empty">Nenhuma saída nas últimas horas</div>';
 }
 function renderCaixa() {
   $('cxFechado').style.display = caixa ? 'none' : 'block'; $('cxAberto').style.display = caixa ? 'block' : 'none';
@@ -593,8 +600,20 @@ $('rDe').onchange = $('rAte').onchange = $('bFinRef').onclick = () => renderFin(
 function periodo() { return [new Date($('rDe').value + 'T00:00:00').toISOString(), new Date($('rAte').value + 'T23:59:59.999').toISOString()]; }
 async function todos(q) { let out = [], i = 0; for (;;) { const { data, error } = await q().range(i, i + 999); if (error) throw error; out = out.concat(data); if (data.length < 1000) return out; i += 1000; } }
 let finMov = [];
+async function renderResumo() {
+  $('finSimples').style.display = ''; $('finCompleto').style.display = 'none';
+  $('rsFechar').style.display = caixa ? '' : 'none';
+  try {
+    const r = await rpc('resumo_dia', {});
+    $('rsKpis').innerHTML = [['Faturamento do dia', R(r.faturamento)], ['No pátio agora', r.no_patio], ['Entradas hoje', r.entradas], ['Saídas hoje', r.saidas],
+      ['Saídas com convênio', r.com_convenio], ['Saídas sem convênio', r.sem_convenio], ['Cancelamentos hoje', r.cancelamentos]]
+      .map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v}</b></div>`).join('');
+  } catch (e) { toast(traduz(e.message), 'err'); }
+}
 async function renderFin() {
-  if (me?.papel !== 'dono') return;
+  if (!me) return;
+  if (!gestor()) return renderResumo();
+  $('finSimples').style.display = 'none'; $('finCompleto').style.display = '';
   const [a, b] = periodo();
   try {
     const [mv, cxs, ab, lg] = await Promise.all([
@@ -624,7 +643,7 @@ async function renderFin() {
     const tm = sai.length ? Math.round(sai.reduce((s, m) => s + m.minutos, 0) / sai.length) : 0;
     const canc = mv.filter(m => m.cancelado && m.cancelado >= a && m.cancelado <= b).length;
     const conv = sai.filter(m => m.convenio).length;
-    $('rKpis').innerHTML = [['Veículos que entraram', ent], ['Veículos que saíram', sai.length], ['Faturamento', R(fat)], ['Ticket médio', R(sai.length ? fat / sai.length : 0)], ['Permanência média', dur(tm)], ['Saídas com convênio', conv], ['Cancelamentos', canc], ['No pátio agora', patio.length]]
+    $('rKpis').innerHTML = [['Veículos que entraram', ent], ['Veículos que saíram', sai.length], ['Faturamento', R(fat)], ['Ticket médio', R(sai.length ? fat / sai.length : 0)], ['Permanência média', dur(tm)], ['Saídas com convênio', conv], ['Saídas sem convênio', sai.length - conv], ['Cancelamentos', canc], ['No pátio agora', patio.length]]
       .map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v}</b></div>`).join('');
     const agrupa = (arr, f) => { const o = {}; arr.forEach(m => { const k = f(m); o[k] = o[k] || { q: 0, v: 0 }; o[k].q++; o[k].v += +m.valor; }); return o; };
     const pg = agrupa(sai, m => m.pagamento);
