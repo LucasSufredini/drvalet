@@ -135,6 +135,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         <label style="margin-top:10px">Senha</label><input id="lSenha" type="password" autocomplete="current-password" minlength="6" required>
         <button class="b p big" style="margin-top:14px" id="bLogin">Entrar</button>
       </form>
+      <button type="button" id="bEsqueci" style="margin-top:12px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px;padding:0">Esqueci minha senha</button>
       <p class="mut" id="lDica" style="margin-bottom:0"></p>
     </div>
   </div>
@@ -221,7 +222,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <button class="b d big" id="bFechar">Fechar caixa</button>
   </div>
   <div class="card" style="margin-top:16px">
-    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:11px">Versão do app: 12</div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
+    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:11px">Versão do app: 13</div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
   </div>
 </section>
 
@@ -383,6 +384,23 @@ $('fLogin').onsubmit = e => {
     $('lSenha').value = ''; await iniciar();
   });
 };
+$('bEsqueci').onclick = () => ocupado($('bEsqueci'), async () => {
+  const email = $('lEmail').value.trim();
+  if (!email) throw new Error('Digite seu e-mail no campo acima e toque de novo em "Esqueci minha senha".');
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  if (error) throw error;
+  toast('Se o e-mail estiver cadastrado, chega um link para criar uma senha nova (veja também o spam).', 'ok');
+});
+function pedirNovaSenha() {
+  abrirDlg(`<h3>🔑 Criar senha nova</h3><form id="fNs"><label>Nova senha (mínimo 6 caracteres)</label><input id="ns1" type="password" minlength="6" autocomplete="new-password" required>
+    <label style="margin-top:8px">Repita a senha</label><input id="ns2" type="password" minlength="6" autocomplete="new-password" required>
+    <div class="acts"><button class="b p" id="nsOk">Salvar senha</button></div></form>`);
+  $('fNs').onsubmit = e => { e.preventDefault(); ocupado($('nsOk'), async () => {
+    if ($('ns1').value !== $('ns2').value) throw new Error('As senhas não são iguais');
+    const { error } = await sb.auth.updateUser({ password: $('ns1').value }); if (error) throw error;
+    fecharDlg(); toast('Senha alterada!', 'ok'); history.replaceState(null, '', location.pathname); await iniciar();
+  }); };
+}
 $('bSair').onclick = async () => { await sb.auth.signOut(); location.reload(); };
 $('bPendSair').onclick = $('bSair').onclick;
 $('bPendRef').onclick = () => iniciar();
@@ -520,8 +538,8 @@ $('fSangria').onsubmit = e => {
   e.preventDefault();
   ocupado(e.submitter, async () => { await rpc('registrar_sangria', { p_valor: +$('iSangV').value, p_motivo: $('iSangM').value.trim() }); e.target.reset(); toast('Sangria registrada', 'ok'); await refresh(); });
 };
-$('bFechar').onclick = () => {
-  abrirDlg(`<h3>Fechamento de caixa</h3><p class="mut">Conte o dinheiro da gaveta e confira os totais da maquininha e do Pix. Digite o que você <b>contou</b> — o sistema só mostra a conferência depois.</p>
+function abrirFechamento(cxDono) {
+  abrirDlg(`<h3>${cxDono ? 'Fechar caixa de ' + esc(cxDono.operador_nome) : 'Fechamento de caixa'}</h3><p class="mut">Conte o dinheiro da gaveta e confira os totais da maquininha e do Pix. Digite o que você <b>contou</b> — o sistema só mostra a conferência depois.</p>
    <form id="fFech">
    <label>💵 Dinheiro na gaveta (com o fundo de troco)</label><input id="fD" type="number" step="0.01" min="0" inputmode="decimal" required>
    <label style="margin-top:8px">📱 Pix recebido</label><input id="fP" type="number" step="0.01" min="0" inputmode="decimal" required>
@@ -533,19 +551,21 @@ $('bFechar').onclick = () => {
   $('fFech').onsubmit = e => {
     e.preventDefault();
     ocupado($('fOk'), async () => {
-      const c = await rpc('fechar_caixa', { p_informado: { dinheiro: +$('fD').value, pix: +$('fP').value, credito: +$('fC').value, debito: +$('fB').value } });
+      const inf = { dinheiro: +$('fD').value, pix: +$('fP').value, credito: +$('fC').value, debito: +$('fB').value };
+      const c = cxDono ? await rpc('fechar_caixa_dono', { p_caixa: cxDono.id, p_informado: inf }) : await rpc('fechar_caixa', { p_informado: inf });
       const ks = ['dinheiro', 'pix', 'credito', 'debito'];
       abrirDlg(`<h3>Caixa fechado</h3>
        <table><tr><th></th><th class="n">Sistema</th><th class="n">Contado</th><th class="n">Dif.</th></tr>
        ${ks.map(k => { const d = +c.informado[k] - +c.esperado[k]; return `<tr><td>${PAGTOS[k]}</td><td class="n">${R(c.esperado[k])}</td><td class="n">${R(c.informado[k])}</td><td class="n ${d < -0.004 ? 'neg' : d > 0.004 ? 'pos' : ''}">${R(d)}</td></tr>`; }).join('')}
        </table><div class="total ${c.diferenca < 0 ? 'neg' : c.diferenca > 0 ? 'pos' : ''}">${+c.diferenca === 0 ? '✅ Caixa batendo' : 'Diferença: ' + R(c.diferenca)}</div>
        <div class="acts"><button class="b" id="fPr">🖨 Imprimir para conferir</button><button class="b p" id="fOk2">OK</button></div>`);
-      $('fOk2').onclick = () => { fecharDlg(); refresh(); };
+      $('fOk2').onclick = () => { fecharDlg(); refresh(); if (cxDono) renderFin(); };
       $('fPr').onclick = () => imprimirFechamento(c);
       await refresh();
     });
   };
-};
+}
+$('bFechar').onclick = () => abrirFechamento(null);
 
 // ---------- impressão (térmica) ----------
 function imprimir(html) { $('print').innerHTML = `<div class="tk">${html}</div>`; setTimeout(() => window.print(), 80); }
@@ -623,7 +643,7 @@ $('rDe').value = $('rAte').value = hojeISO();
 $('rDe').onchange = $('rAte').onchange = $('bFinRef').onclick = () => renderFin();
 function periodo() { return [new Date($('rDe').value + 'T00:00:00').toISOString(), new Date($('rAte').value + 'T23:59:59.999').toISOString()]; }
 async function todos(q) { let out = [], i = 0; for (;;) { const { data, error } = await q().range(i, i + 999); if (error) throw error; out = out.concat(data); if (data.length < 1000) return out; i += 1000; } }
-let finMov = [], finCx = [];
+let finMov = [], finCx = [], finAb = [];
 async function renderResumo() {
   $('finSimples').style.display = ''; $('finCompleto').style.display = 'none';
   $('rsFechar').style.display = caixa ? '' : 'none';
@@ -649,7 +669,7 @@ async function renderFin() {
     if (ab.error) throw ab.error; if (lg.error) throw lg.error;
     finMov = mv; finCx = cxs;
     // caixas abertos agora (ao vivo)
-    const abertos = ab.data;
+    const abertos = ab.data; finAb = abertos;
     let movAb = [];
     if (abertos.length) { const r = await sb.from('movs').select('caixa_saida,valor,pagamento').in('caixa_saida', abertos.map(c => c.id)).is('cancelado', null); if (r.error) throw r.error; movAb = r.data; }
     $('rAbertos').innerHTML = abertos.length ? abertos.map(c => {
@@ -658,7 +678,7 @@ async function renderFin() {
       const din = +c.fundo + s.dinheiro - (c.sangrias || []).reduce((x, y) => x + +y.valor, 0);
       return `<div class="li"><div class="l"><b>${esc(c.operador_nome)}</b><div class="mut">Aberto ${dt(c.abertura)} · fundo ${R(c.fundo)}</div>
         <div class="mini"><span>Dinheiro na gaveta</span><b>${R(din)}</b><span>Pix</span><b>${R(s.pix)}</b><span>Crédito</span><b>${R(s.credito)}</b><span>Débito</span><b>${R(s.debito)}</b></div></div>
-        <div class="r"><span class="mut">Recebido</span><div class="val">${R(s.dinheiro + s.pix + s.credito + s.debito)}</div></div></div>`;
+        <div class="r"><span class="mut">Recebido</span><div class="val">${R(s.dinheiro + s.pix + s.credito + s.debito)}</div>${me.papel === 'dono' && c.operador !== me.id ? `<button class="b sm d" style="margin-top:6px" onclick="abrirFechamento(finAb.find(x=>x.id==='${c.id}'))">Fechar este caixa</button>` : ''}</div></div>`;
     }).join('') : '<div class="empty">Nenhum caixa aberto</div>';
 
     const sai = mv.filter(m => m.saida && m.saida >= a && m.saida <= b && !m.cancelado);
@@ -746,7 +766,7 @@ tick(); setInterval(tick, 5000);
 setInterval(() => { if (me && document.visibilityState === 'visible') refresh(); }, 15000);
 setInterval(() => { if (me) renderPatio(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (me && document.visibilityState === 'visible') refresh(); });
-sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; tela('tLogin'); } });
+sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; tela('tLogin'); } if (ev === 'PASSWORD_RECOVERY') setTimeout(pedirNovaSenha, 300); });
 modoLogin(false);
 iniciar();
 </script>
