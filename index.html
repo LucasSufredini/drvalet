@@ -81,6 +81,17 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .empty{color:var(--muted);text-align:center;padding:24px}
 .centro{max-width:420px;margin:0 auto;padding:24px 16px}
 .lg-head{background:var(--head);border-radius:14px;padding:20px;display:flex;justify-content:center;margin-bottom:16px;border-bottom:4px solid var(--pri)}
+.acoes{display:flex;gap:8px}.acoes .p{flex:1}.acoes .ic{flex:none;width:48px;padding:10px 0}
+.li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .l{min-width:0}
+.li .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.li.canc .l>b{text-decoration:line-through;color:var(--muted)}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;font-size:13px;margin-top:6px}
+.mini span{color:var(--muted)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.papel{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--pri);color:#fff;font-weight:700;text-transform:uppercase}
+@media (max-width:600px){nav button{font-size:14px;padding:12px 6px} main{padding:12px} .card{padding:14px} header{padding-left:12px;padding-right:12px} .logo{height:38px} #relogio{display:none}}
 .conv-row{display:grid;grid-template-columns:2fr 1fr auto auto;gap:8px;align-items:center;margin-bottom:8px}
 /* impressão térmica */
 #print{display:none}
@@ -165,7 +176,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <div class="seg" style="margin-bottom:12px"><button type="button" data-tipo="carro" class="on">🚗 Carro</button><button type="button" data-tipo="moto">🏍️ Moto</button></div>
       <div class="row">
         <div><label>Placa (final: 3 ou 4 últimos)</label><input id="iPlaca" class="placa-in" maxlength="8" placeholder="1D23" autocomplete="off" autocapitalize="characters" required></div>
-        <div><label>Modelo (digite ou escolha da lista)</label><input id="iModelo" list="dlCarro" placeholder="Ex: BYD Dolphin" autocomplete="off"></div>
+        <div><label>Modelo (digite ou escolha da lista)</label><input id="iModelo" list="dlCarro" placeholder="Ex: Onix" autocomplete="off"></div>
       </div>
       <div class="row" style="margin-top:12px;align-items:center">
         <label style="flex:none;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--text);margin:0"><input type="checkbox" id="iTicket"> Imprimir ticket</label>
@@ -183,7 +194,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   </div>
   <div class="card">
     <h2>Últimas saídas</h2>
-    <div class="tw"><table><thead><tr><th>Placa</th><th>Entrada</th><th>Saída</th><th>Tempo</th><th class="n">Valor</th><th>Pagto</th><th></th></tr></thead><tbody id="lSaidas"></tbody></table></div>
+    <div id="lSaidas"></div>
   </div>
 </section>
 
@@ -223,14 +234,14 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <div><button class="b" id="bCsv" style="width:100%">Exportar planilha</button></div>
     </div>
   </div>
-  <div class="card"><h2>🟢 Caixas abertos agora</h2><div class="tw"><table><thead><tr><th>Funcionário</th><th>Aberto</th><th class="n">Dinheiro</th><th class="n">Pix</th><th class="n">Crédito</th><th class="n">Débito</th><th class="n">Total</th></tr></thead><tbody id="rAbertos"></tbody></table></div></div>
+  <div class="card"><h2>🟢 Caixas abertos agora (ao vivo)</h2><div id="rAbertos"></div></div>
   <div class="kpis" id="rKpis"></div>
-  <div class="row">
+  <div class="row2">
     <div class="card"><h2>Por forma de pagamento</h2><table><thead><tr><th>Forma</th><th class="n">Qtd</th><th class="n">Valor</th></tr></thead><tbody id="rPag"></tbody></table></div>
     <div class="card"><h2>Por convênio</h2><table><thead><tr><th>Convênio</th><th class="n">Qtd</th><th class="n">Valor</th></tr></thead><tbody id="rConv"></tbody></table></div>
   </div>
-  <div class="card"><h2>Por funcionário</h2><div class="tw"><table><thead><tr><th>Funcionário</th><th class="n">Saídas</th><th class="n">Convênios grátis</th><th class="n">Cancelamentos</th><th class="n">Recebido</th></tr></thead><tbody id="rOp"></tbody></table></div></div>
-  <div class="card"><h2>Fechamentos de caixa</h2><div class="tw"><table><thead><tr><th>Funcionário</th><th>Abertura</th><th>Fechamento</th><th class="n">Sistema</th><th class="n">Contado</th><th class="n">Diferença</th></tr></thead><tbody id="rCx"></tbody></table></div></div>
+  <div class="card"><h2>Por funcionário</h2><div id="rOp"></div></div>
+  <div class="card"><h2>Fechamentos de caixa</h2><div id="rCx"></div></div>
   <div class="card"><h2>Movimentos</h2><div class="tw"><table><thead><tr><th>Placa</th><th>Modelo</th><th>Entrada</th><th>Saída</th><th>Tempo</th><th>Convênio</th><th class="n">Valor</th><th>Pagto</th><th>Funcionário</th><th>Obs</th></tr></thead><tbody id="rMov"></tbody></table></div></div>
   <div class="card"><h2>Registro de atividades (auditoria)</h2><div class="tw"><table><thead><tr><th>Quando</th><th>Quem</th><th>Ação</th><th>Detalhe</th></tr></thead><tbody id="rLog"></tbody></table></div></div>
 </section>
@@ -267,7 +278,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div class="card" style="margin-top:16px">
     <h2>👥 Equipe</h2>
     <p class="mut">Funcionário novo: no celular dele, abra o app e toque em <b>Criar conta</b>. Depois libere aqui como <b>Funcionário</b>. Quem sair da empresa: <b>Bloqueado</b>.</p>
-    <div class="tw"><table><thead><tr><th>Nome</th><th>Desde</th><th>Acesso</th></tr></thead><tbody id="cEquipe"></tbody></table></div>
+    <div id="cEquipe"></div>
   </div>
   <div class="card">
     <h2>📲 Instalar como app</h2>
@@ -413,7 +424,7 @@ function ir(t) {
 // ---------- entrada ----------
 document.querySelectorAll('[data-tipo]').forEach(b => b.onclick = () => {
   tipoEnt = b.dataset.tipo; document.querySelectorAll('[data-tipo]').forEach(x => x.classList.toggle('on', x === b));
-  $('iModelo').setAttribute('list', tipoEnt === 'moto' ? 'dlMoto' : 'dlCarro'); $('iModelo').placeholder = tipoEnt === 'moto' ? 'Ex: Honda CG 160' : 'Ex: BYD Dolphin';
+  $('iModelo').setAttribute('list', tipoEnt === 'moto' ? 'dlMoto' : 'dlCarro'); $('iModelo').placeholder = tipoEnt === 'moto' ? 'Ex: CG 160' : 'Ex: Onix';
 });
 $('iTicket').checked = ls.get('tkEntrada', true); $('iTicket').onchange = () => ls.set('tkEntrada', $('iTicket').checked);
 $('fEntrada').onsubmit = e => {
@@ -548,7 +559,7 @@ function resumoCaixa(c) {
 $('busca').oninput = () => renderPatio();
 function renderStatus() {
   if (!me) return;
-  $('status').innerHTML = (estaOnline ? '' : '<span class="tag e">Sem internet</span> ') + (caixa ? `<span class="tag o">Caixa aberto</span>` : `<span class="tag e">Caixa fechado</span>`) + ' ' + esc(me.nome);
+  $('status').innerHTML = (estaOnline ? '' : '<span class="tag e">Sem internet</span> ') + (caixa ? `<span class="tag o">Caixa aberto</span>` : `<span class="tag e">Caixa fechado</span>`) + ' ' + esc(me.nome) + (me.papel === 'dono' ? ' <span class="papel">Dono</span>' : '');
 }
 function renderPatio() {
   if (!cfg) return;
@@ -561,10 +572,11 @@ function renderPatio() {
     return `<div class="carro ${mn > c.fracao_min + c.tolerancia ? 'alerta' : ''}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pl">${m.tipo === 'moto' ? '🏍️' : '🚗'} ${esc(m.placa)}</span>${tag}</div>
      <div class="mut">${esc(m.modelo) || '&nbsp;'}</div><div class="mut">Entrou ${hm(m.entrada)} · há ${dur(mn)} · ${esc(m.op_entrada_nome || '')}</div>
      <div class="val">${R(v)} <span class="mut">sem convênio</span></div>
-     <div class="row"><button class="b p" onclick="abrirSaida('${m.id}')">Saída</button><button class="b sm" title="Reimprimir ticket" style="flex:none" onclick="imprimir(ticketEntrada(patio.find(x=>x.id==='${m.id}')))">🖨</button><button class="b sm d" title="Cancelar entrada" style="flex:none" onclick="cancelar('${m.id}')">✕</button></div></div>`;
+     <div class="acoes"><button class="b p" onclick="abrirSaida('${m.id}')">Saída</button><button class="b ic" title="Reimprimir ticket" onclick="imprimir(ticketEntrada(patio.find(x=>x.id==='${m.id}')))">🖨</button><button class="b d ic" title="Cancelar entrada" onclick="cancelar('${m.id}')">✕</button></div></div>`;
   }).join('') : `<div class="empty">Nenhum veículo no pátio</div>`;
-  $('lSaidas').innerHTML = saidas.length ? saidas.map(m => `<tr class="${m.cancelado ? 'canc' : ''}"><td><b>${esc(m.placa)}</b></td><td>${hm(m.entrada)}</td><td>${hm(m.saida)}</td><td>${dur(m.minutos)}</td><td class="n">${R(m.valor)}</td><td>${m.convenio ? esc(m.convenio) : PAGTOS[m.pagamento] || ''}</td>
-    <td style="text-decoration:none">${m.cancelado ? '<span class="tag e">cancelado</span>' : `<button class="b sm" onclick="imprimir(comprovante(saidas.find(x=>x.id==='${m.id}')))">🖨</button> <button class="b sm d" onclick="cancelar('${m.id}')">Cancelar</button>`}</td></tr>`).join('') : '<tr><td colspan="7" class="empty">Nenhuma saída nas últimas horas</td></tr>';
+  $('lSaidas').innerHTML = saidas.length ? saidas.map(m => `<div class="li ${m.cancelado ? 'canc' : ''}"><div class="l"><b>${m.tipo === 'moto' ? '🏍️' : '🚗'} ${esc(m.placa)}</b> <span class="mut">${hm(m.entrada)} → ${hm(m.saida)} · ${dur(m.minutos)}</span>
+    <div class="mut">${m.convenio ? 'Convênio ' + esc(m.convenio) + (m.valor > 0 ? ' · ' + PAGTOS[m.pagamento] : '') : PAGTOS[m.pagamento] || ''}</div></div>
+    <div class="r"><b>${R(m.valor)}</b><div style="margin-top:4px">${m.cancelado ? '<span class="tag e">cancelado</span>' : `<button class="b sm" title="Reimprimir comprovante" onclick="imprimir(comprovante(saidas.find(x=>x.id==='${m.id}')))">🖨</button> <button class="b sm d" onclick="cancelar('${m.id}')">Cancelar</button>`}</div></div></div>`).join('') : '<div class="empty">Nenhuma saída nas últimas horas</div>';
 }
 function renderCaixa() {
   $('cxFechado').style.display = caixa ? 'none' : 'block'; $('cxAberto').style.display = caixa ? 'block' : 'none';
@@ -602,8 +614,10 @@ async function renderFin() {
       const s = { dinheiro: 0, pix: 0, credito: 0, debito: 0 };
       movAb.filter(m => m.caixa_saida === c.id && s[m.pagamento] != null).forEach(m => s[m.pagamento] += +m.valor);
       const din = +c.fundo + s.dinheiro - (c.sangrias || []).reduce((x, y) => x + +y.valor, 0);
-      return `<tr><td>${esc(c.operador_nome)}</td><td>${dt(c.abertura)}</td><td class="n">${R(din)}</td><td class="n">${R(s.pix)}</td><td class="n">${R(s.credito)}</td><td class="n">${R(s.debito)}</td><td class="n"><b>${R(s.dinheiro + s.pix + s.credito + s.debito)}</b></td></tr>`;
-    }).join('') : '<tr><td colspan="7" class="empty">Nenhum caixa aberto</td></tr>';
+      return `<div class="li"><div class="l"><b>${esc(c.operador_nome)}</b><div class="mut">Aberto ${dt(c.abertura)} · fundo ${R(c.fundo)}</div>
+        <div class="mini"><span>Dinheiro na gaveta</span><b>${R(din)}</b><span>Pix</span><b>${R(s.pix)}</b><span>Crédito</span><b>${R(s.credito)}</b><span>Débito</span><b>${R(s.debito)}</b></div></div>
+        <div class="r"><span class="mut">Recebido</span><div class="val">${R(s.dinheiro + s.pix + s.credito + s.debito)}</div></div></div>`;
+    }).join('') : '<div class="empty">Nenhum caixa aberto</div>';
 
     const sai = mv.filter(m => m.saida && m.saida >= a && m.saida <= b && !m.cancelado);
     const ent = mv.filter(m => m.entrada >= a && m.entrada <= b && !m.cancelado).length;
@@ -621,9 +635,13 @@ async function renderFin() {
     const ops = {};
     sai.forEach(m => { const k = m.op_saida_nome || '-'; ops[k] = ops[k] || { s: 0, g: 0, c: 0, v: 0 }; ops[k].s++; ops[k].v += +m.valor; if (m.convenio && +m.valor === 0) ops[k].g++; });
     mv.filter(m => m.cancelado && m.cancelado >= a && m.cancelado <= b).forEach(m => { const k = m.op_saida_nome || m.op_entrada_nome || '-'; ops[k] = ops[k] || { s: 0, g: 0, c: 0, v: 0 }; ops[k].c++; });
-    $('rOp').innerHTML = Object.entries(ops).map(([k, o]) => `<tr><td>${esc(k)}</td><td class="n">${o.s}</td><td class="n">${o.g}</td><td class="n ${o.c ? 'neg' : ''}">${o.c}</td><td class="n">${R(o.v)}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Sem saídas no período</td></tr>';
+    $('rOp').innerHTML = Object.entries(ops).map(([k, o]) => `<div class="li"><div class="l"><b>${esc(k)}</b>
+      <div class="mini"><span>Saídas</span><b>${o.s}</b><span>Convênios grátis</span><b>${o.g}</b><span>Cancelamentos</span><b class="${o.c ? 'neg' : ''}">${o.c}</b></div></div>
+      <div class="r"><span class="mut">Recebido</span><div class="val">${R(o.v)}</div></div></div>`).join('') || '<div class="empty">Sem saídas no período</div>';
     const soma = o => o ? Object.values(o).reduce((x, y) => x + +y, 0) : 0;
-    $('rCx').innerHTML = cxs.length ? cxs.map(c => `<tr><td>${esc(c.operador_nome)}</td><td>${dt(c.abertura)}</td><td>${dt(c.fechamento)}</td><td class="n">${R(soma(c.esperado))}</td><td class="n">${R(soma(c.informado))}</td><td class="n ${c.diferenca < 0 ? 'neg' : c.diferenca > 0 ? 'pos' : ''}"><b>${R(c.diferenca)}</b></td></tr>`).join('') : '<tr><td colspan="6" class="empty">Nenhum caixa fechado no período</td></tr>';
+    $('rCx').innerHTML = cxs.length ? cxs.map(c => `<div class="li"><div class="l"><b>${esc(c.operador_nome)}</b><div class="mut">${dt(c.abertura)} → ${dt(c.fechamento)}</div>
+      <div class="mini"><span>Sistema</span><b>${R(soma(c.esperado))}</b><span>Contado</span><b>${R(soma(c.informado))}</b></div></div>
+      <div class="r"><span class="mut">Diferença</span><div class="val ${c.diferenca < 0 ? 'neg' : c.diferenca > 0 ? 'pos' : ''}">${+c.diferenca === 0 ? '✅ ' : ''}${R(c.diferenca)}</div></div></div>`).join('') : '<div class="empty">Nenhum caixa fechado no período</div>';
     $('rMov').innerHTML = mv.length ? mv.map(m => `<tr class="${m.cancelado ? 'canc' : ''}"><td><b>${esc(m.placa)}</b> ${m.tipo === 'moto' ? '🏍️' : ''}</td><td>${esc(m.modelo || '')}</td><td>${dt(m.entrada)}</td><td>${m.saida ? dt(m.saida) : '<span class="tag">no pátio</span>'}</td><td>${dur(m.minutos)}</td><td>${esc(m.convenio || '')}</td><td class="n">${m.saida ? R(m.valor) : ''}</td><td>${PAGTOS[m.pagamento] || ''}</td><td>${esc(m.op_saida_nome || m.op_entrada_nome || '')}</td><td style="text-decoration:none">${m.cancelado ? '<span class="tag e">Cancelado</span> ' + esc(m.motivo) + ' (' + esc(m.cancelado_por) + ')' : ''}</td></tr>`).join('') : '<tr><td colspan="10" class="empty">Sem movimentos</td></tr>';
     $('rLog').innerHTML = lg.data.map(l => `<tr><td>${dt(l.ts)}</td><td>${esc(l.quem)}</td><td>${/CANCEL|Senha/.test(l.acao) ? `<span class="tag e">${esc(l.acao)}</span>` : esc(l.acao)}</td><td>${esc(l.det)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">—</td></tr>';
   } catch (e) { toast(traduz(e.message), 'err'); }
@@ -651,8 +669,9 @@ async function renderCfg() {
   $('cSim').innerHTML = 'Exemplos com a tabela salva: ' + [7, 8, 67, 68, 127, 128, 187].map(m => `<b>${dur(m)}</b> = ${R(calc(m, 'carro', null))}`).join(' · ') + ' · <b>moto 2h</b> = ' + R(calc(120, 'moto', null));
   const { data, error } = await sb.from('perfis').select('*').order('criado');
   if (error) { toast(traduz(error.message), 'err'); return; }
-  $('cEquipe').innerHTML = data.map(p => `<tr><td><b>${esc(p.nome)}</b>${p.id === me.id ? ' (você)' : ''}</td><td>${new Date(p.criado).toLocaleDateString('pt-BR')}</td><td>${p.id === me.id ? PAPEIS[p.papel] :
-    `<select data-u="${p.id}" style="padding:6px;min-width:140px">${Object.entries(PAPEIS).map(([k, n]) => `<option value="${k}" ${p.papel === k ? 'selected' : ''}>${n}</option>`).join('')}</select>`}</td></tr>`).join('');
+  $('cEquipe').innerHTML = data.map(p => `<div class="li" style="align-items:center"><div class="l"><b>${esc(p.nome)}</b>${p.id === me.id ? ' (você)' : ''}${p.papel === 'pendente' ? ' <span class="tag w">aguardando</span>' : ''}<div class="mut">Desde ${new Date(p.criado).toLocaleDateString('pt-BR')}</div></div>
+    <div class="r">${p.id === me.id ? `<span class="papel">${PAPEIS[p.papel]}</span>` :
+    `<select data-u="${p.id}" style="padding:8px;width:150px">${Object.entries(PAPEIS).map(([k, n]) => `<option value="${k}" ${p.papel === k ? 'selected' : ''}>${n}</option>`).join('')}</select>`}</div></div>`).join('');
   document.querySelectorAll('[data-u]').forEach(s => s.onchange = () => ocupado(s, async () => { const u = await rpc('definir_papel', { p_user: s.dataset.u, p_papel: s.value }); toast(`${u.nome}: ${PAPEIS[u.papel]}`, 'ok'); }));
 }
 $('fCfg').onsubmit = e => {
