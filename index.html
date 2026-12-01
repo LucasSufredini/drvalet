@@ -455,11 +455,12 @@ function abrirSaida(id) {
    <div id="sPagBox"><label>Forma de pagamento</label><div class="pag" id="sPag">${['dinheiro', 'pix', 'credito', 'debito'].map(k => `<button type="button" data-p="${k}">${PAGTOS[k]}</button>`).join('')}</div>
      <div id="dinBox" style="display:none"><label>Valor recebido (R$) — opcional, para calcular o troco</label><input id="recebido" type="number" step="0.01" inputmode="decimal"><p id="troco" class="val"></p></div></div>
    <p id="sIsento" class="tag o" style="display:none"></p>
-   <label style="display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--text)"><input type="checkbox" id="sPrint"> Imprimir comprovante</label>
+   <label id="sPrintBox" style="display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--text)"><input type="checkbox" id="sPrint"> Imprimir comprovante de pagamento</label>
    <div class="acts"><button type="button" class="b" id="sX">Voltar</button><button type="button" class="b p" id="sOk">Confirmar saída</button></div>`);
   $('sPrint').checked = ls.get('tkSaida', true); $('sPrint').onchange = () => ls.set('tkSaida', $('sPrint').checked);
   const upd = () => {
     const v = calc(mn, m.tipo, conv);
+    $('sPrintBox').style.display = v > 0 ? 'flex' : 'none'; // comprovante só para quem pagou
     $('sTotal').textContent = R(v);
     $('sPagBox').style.display = v > 0 ? 'block' : 'none';
     $('sIsento').style.display = v > 0 ? 'none' : 'inline-block';
@@ -480,7 +481,7 @@ function abrirSaida(id) {
     const rec = pg === 'dinheiro' && $('recebido').value ? +$('recebido').value : null;
     if (rec != null && rec < v) throw new Error('Valor recebido menor que o total');
     const r = await rpc('registrar_saida', { p_id: m.id, p_convenio: conv, p_pagamento: v > 0 ? pg : null, p_recebido: rec, p_saida: t0.toISOString() });
-    const pr = $('sPrint').checked; fecharDlg();
+    const pr = $('sPrint').checked && +r.valor > 0; fecharDlg();
     if (pr) imprimir(comprovante(r));
     toast(`Saída ${r.placa}: ${R(r.valor)}${+r.valor !== v ? ' (valor recalculado pelo sistema)' : ''}`, 'ok'); await refresh();
   });
