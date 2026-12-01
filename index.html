@@ -220,7 +220,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <button class="b d big" id="bFechar">Fechar caixa</button>
   </div>
   <div class="card" style="margin-top:16px">
-    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:11px">Versão do app: 8</div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
+    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:11px">Versão do app: 9</div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
   </div>
 </section>
 
@@ -526,8 +526,9 @@ $('bFechar').onclick = () => {
        <table><tr><th></th><th class="n">Sistema</th><th class="n">Contado</th><th class="n">Dif.</th></tr>
        ${ks.map(k => { const d = +c.informado[k] - +c.esperado[k]; return `<tr><td>${PAGTOS[k]}</td><td class="n">${R(c.esperado[k])}</td><td class="n">${R(c.informado[k])}</td><td class="n ${d < -0.004 ? 'neg' : d > 0.004 ? 'pos' : ''}">${R(d)}</td></tr>`; }).join('')}
        </table><div class="total ${c.diferenca < 0 ? 'neg' : c.diferenca > 0 ? 'pos' : ''}">${+c.diferenca === 0 ? '✅ Caixa batendo' : 'Diferença: ' + R(c.diferenca)}</div>
-       <div class="acts"><button class="b p" id="fOk2">OK</button></div>`);
+       <div class="acts"><button class="b" id="fPr">🖨 Imprimir para conferir</button><button class="b p" id="fOk2">OK</button></div>`);
       $('fOk2').onclick = () => { fecharDlg(); refresh(); };
+      $('fPr').onclick = () => imprimirFechamento(c);
       await refresh();
     });
   };
@@ -557,8 +558,18 @@ function comprovante(m) {
 }
 function resumoCaixa(c) {
   const ks = ['dinheiro', 'pix', 'credito', 'debito'];
-  return cab() + `<div class="c">FECHAMENTO DE CAIXA</div><hr>Funcionário: ${esc(c.operador_nome)}<br>Abertura: ${dtl(c.abertura)}<br>Fechamento: ${dtl(c.fechamento)}<hr>
-   ${ks.map(k => `${PAGTOS[k]}: ${R(c.esperado[k])} / ${R(c.informado[k])}`).join('<br>')}<hr><b>Diferença: ${R(c.diferenca)}</b><br><br>Assinatura: ____________<br><br>`;
+  const sg = c.sangrias || [], totSg = sg.reduce((x, y) => x + +y.valor, 0);
+  const linha = (a, b) => `<div style="display:flex;justify-content:space-between"><span>${a}</span><span>${b}</span></div>`;
+  return cab() + `<div class="c"><b>FECHAMENTO DE CAIXA</b></div><hr>Funcionário: ${esc(c.operador_nome)}<br>Abertura:   ${dtl(c.abertura)}<br>Fechamento: ${dtl(c.fechamento)}<br>Fundo de troco: ${R(c.fundo)}<hr>
+   ${linha('', 'SISTEMA / CONTADO')}
+   ${ks.map(k => { const d = +c.informado[k] - +c.esperado[k]; return linha(PAGTOS[k], `${R(c.esperado[k])} / ${R(c.informado[k])}`) + (Math.abs(d) > 0.004 ? linha('&nbsp;&nbsp;diferença', `<b>${R(d)}</b>`) : ''); }).join('')}
+   <hr>${sg.length ? `Sangrias (${sg.length}): ${R(totSg)}<br>${sg.map(x => `- ${R(x.valor)} ${esc(x.motivo || '')}`).join('<br>')}<hr>` : ''}
+   <div class="c" style="font-size:15px"><b>${+c.diferenca === 0 ? 'CAIXA BATENDO' : (c.diferenca < 0 ? 'FALTANDO ' : 'SOBRANDO ') + R(Math.abs(c.diferenca))}</b></div><hr>
+   Impresso em ${dtl(new Date())}<br><br><br>Funcionário: ____________________<br><br><br>Conferido por: __________________<br><br>`;
+}
+async function imprimirFechamento(c) {
+  if (!c.sangrias) { const r = await sb.from('sangrias').select('valor,motivo').eq('caixa', c.id); c = { ...c, sangrias: r.data || [] }; }
+  imprimir(resumoCaixa(c));
 }
 
 // ---------- render pátio/caixa ----------
@@ -599,7 +610,7 @@ $('rDe').value = $('rAte').value = hojeISO();
 $('rDe').onchange = $('rAte').onchange = $('bFinRef').onclick = () => renderFin();
 function periodo() { return [new Date($('rDe').value + 'T00:00:00').toISOString(), new Date($('rAte').value + 'T23:59:59.999').toISOString()]; }
 async function todos(q) { let out = [], i = 0; for (;;) { const { data, error } = await q().range(i, i + 999); if (error) throw error; out = out.concat(data); if (data.length < 1000) return out; i += 1000; } }
-let finMov = [];
+let finMov = [], finCx = [];
 async function renderResumo() {
   $('finSimples').style.display = ''; $('finCompleto').style.display = 'none';
   $('rsFechar').style.display = caixa ? '' : 'none';
@@ -618,12 +629,12 @@ async function renderFin() {
   try {
     const [mv, cxs, ab, lg] = await Promise.all([
       todos(() => sb.from('movs').select('*').or(`and(entrada.gte.${a},entrada.lte.${b}),and(saida.gte.${a},saida.lte.${b})`).order('entrada', { ascending: false })),
-      todos(() => sb.from('caixas').select('*').gte('fechamento', a).lte('fechamento', b).order('fechamento', { ascending: false })),
+      todos(() => sb.from('caixas').select('*, sangrias(valor,motivo)').gte('fechamento', a).lte('fechamento', b).order('fechamento', { ascending: false })),
       sb.from('caixas').select('*, sangrias(valor)').is('fechamento', null),
       sb.from('auditoria').select('*').gte('ts', a).lte('ts', b).order('ts', { ascending: false }).limit(500)
     ]);
     if (ab.error) throw ab.error; if (lg.error) throw lg.error;
-    finMov = mv;
+    finMov = mv; finCx = cxs;
     // caixas abertos agora (ao vivo)
     const abertos = ab.data;
     let movAb = [];
@@ -659,7 +670,7 @@ async function renderFin() {
     const soma = o => o ? Object.values(o).reduce((x, y) => x + +y, 0) : 0;
     $('rCx').innerHTML = cxs.length ? cxs.map(c => `<div class="li"><div class="l"><b>${esc(c.operador_nome)}</b><div class="mut">${dt(c.abertura)} → ${dt(c.fechamento)}</div>
       <div class="mini"><span>Sistema</span><b>${R(soma(c.esperado))}</b><span>Contado</span><b>${R(soma(c.informado))}</b></div></div>
-      <div class="r"><span class="mut">Diferença</span><div class="val ${c.diferenca < 0 ? 'neg' : c.diferenca > 0 ? 'pos' : ''}">${+c.diferenca === 0 ? '✅ ' : ''}${R(c.diferenca)}</div></div></div>`).join('') : '<div class="empty">Nenhum caixa fechado no período</div>';
+      <div class="r"><span class="mut">Diferença</span><div class="val ${c.diferenca < 0 ? 'neg' : c.diferenca > 0 ? 'pos' : ''}">${+c.diferenca === 0 ? '✅ ' : ''}${R(c.diferenca)}</div><button class="b sm" style="margin-top:6px" onclick="imprimirFechamento(finCx.find(x=>x.id==='${c.id}'))">🖨 Imprimir</button></div></div>`).join('') : '<div class="empty">Nenhum caixa fechado no período</div>';
     $('rMov').innerHTML = mv.length ? mv.map(m => `<tr class="${m.cancelado ? 'canc' : ''}"><td><b>${esc(m.placa)}</b> ${m.tipo === 'moto' ? '🏍️' : ''}</td><td>${esc(m.modelo || '')}</td><td>${dt(m.entrada)}</td><td>${m.saida ? dt(m.saida) : '<span class="tag">no pátio</span>'}</td><td>${dur(m.minutos)}</td><td>${esc(m.convenio || '')}</td><td class="n">${m.saida ? R(m.valor) : ''}</td><td>${PAGTOS[m.pagamento] || ''}</td><td>${esc(m.op_saida_nome || m.op_entrada_nome || '')}</td><td style="text-decoration:none">${m.cancelado ? '<span class="tag e">Cancelado</span> ' + esc(m.motivo) + ' (' + esc(m.cancelado_por) + ')' : ''}</td></tr>`).join('') : '<tr><td colspan="10" class="empty">Sem movimentos</td></tr>';
     $('rLog').innerHTML = lg.data.map(l => `<tr><td>${dt(l.ts)}</td><td>${esc(l.quem)}</td><td>${/CANCEL|Senha/.test(l.acao) ? `<span class="tag e">${esc(l.acao)}</span>` : esc(l.acao)}</td><td>${esc(l.det)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">—</td></tr>';
   } catch (e) { toast(traduz(e.message), 'err'); }
