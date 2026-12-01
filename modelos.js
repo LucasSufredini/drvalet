@@ -18,7 +18,8 @@ window.MODELOS_CARRO = {
   'BYD': 'Dolphin,Dolphin Mini,Dolphin GS,Seal,Sealion 6,Sealion 7,Song Plus,Song Pro,Yuan Plus,Yuan Pro,Atto 8,King,Shark,Tan,Han,Seagull',
   'GWM': 'Haval H6,Haval H6 GT,Haval H9,Haval Jolion,Ora 03,Ora 5,Tank 300,Wey 07,Poer',
   'Caoa Chery': 'Tiggo 5X,Tiggo 7,Tiggo 7 Sport,Tiggo 8,Tiggo 8 PHEV,Arrizo 6,iCar',
-  'Omoda & Jaecoo': 'Omoda 5,Omoda E5,Jaecoo 7,Jaecoo 7 SHS',
+  'Omoda': '5,E5',
+  'Jaecoo': '7,7 SHS',
   'Geely': 'EX5,EX2,Geometry E',
   'Leapmotor': 'C10,B10,T03',
   'Zeekr': '001,X,7X',
@@ -52,8 +53,8 @@ window.MODELOS_CARRO = {
   'Iveco': 'Daily',
   'Lifan': 'X60,X80',
   'Effa': 'M100',
-  'Kia Bongo': 'Bongo K2500',
-  'Hyundai HR': 'HR'
+  'Kia Bongo': 'K2500',
+  'Hyundai HR': 'Baú,Carroceria'
 };
 window.MODELOS_MOTO = {
   'Honda': 'CG 160 Fan,CG 160 Titan,CG 160 Start,Pop 110i,Biz 125,Elite 125,PCX 160,ADV 160,NXR 160 Bros,XRE 190,XRE 300 Sahara,Sahara 300,CB 300F Twister,CB 500F,CB 500X,NX 500,CB 650R,CBR 650R,XR 300L Tornado,Africa Twin,NC 750X,X-ADV',
