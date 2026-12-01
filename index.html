@@ -221,7 +221,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <button class="b d big" id="bFechar">Fechar caixa</button>
   </div>
   <div class="card" style="margin-top:16px">
-    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:11px">Versão do app: 10</div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
+    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:11px">Versão do app: 11</div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
   </div>
 </section>
 
@@ -554,7 +554,7 @@ const tabelaTxt = () => cfg ? `Carro ${R(cfg.hora_carro)}/h · Moto ${R(cfg.hora
 function ticketEntrada(m) {
   return cab() + `<div class="c">TICKET DE ENTRADA<br>Nº ${String(m.codigo).padStart(5, '0')}</div><hr>
    <div class="c big">${esc(m.placa)}</div><div class="c">${m.tipo === 'moto' ? 'MOTO' : 'CARRO'}${m.modelo ? ' · ' + esc(m.modelo) : ''}</div><hr>
-   Entrada: ${dtl(m.entrada)}<br>Atendente: ${esc(m.op_entrada_nome || '')}<hr>
+   Entrada: ${dtl(m.entrada)}<hr>
    <div class="c" style="font-size:11px">${tabelaTxt()}</div>
    <div class="vazio">CARIMBO DO CONVÊNIO</div>
    <div class="c" style="font-size:11px">Apresente este ticket na retirada.</div><br>`;
@@ -567,7 +567,7 @@ function comprovante(m) {
    ${m.convenio ? `<div class="carimbo">✔ CONVÊNIO<b>${esc(m.convenio.toUpperCase())}</b>${cv ? descConv(cv) : ''}<br><span style="font-size:10px">${dtl(m.saida)}</span></div>` : '<hr>'}
    <div class="c" style="font-size:18px"><b>TOTAL: ${R(m.valor)}</b></div>
    <div class="c">${PAGTOS[m.pagamento] || ''}${m.troco != null ? `<br>Recebido ${R(m.recebido)} · Troco ${R(m.troco)}` : ''}</div><hr>
-   Atendente: ${esc(m.op_saida_nome || '')}<br><div class="c">Obrigado e volte sempre!</div><br>`;
+   <div class="c">Obrigado e volte sempre!</div><br>`;
 }
 function resumoCaixa(c) {
   const ks = ['dinheiro', 'pix', 'credito', 'debito'];
