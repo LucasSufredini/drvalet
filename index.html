@@ -168,6 +168,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <button data-t="cfg" class="sodono">⚙️ Ajustes</button>
 </nav>
 <main>
+<div id="pedidosBox"></div>
 <!-- PÁTIO -->
 <section id="patio" class="on">
   <div class="card">
@@ -220,7 +221,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <button class="b d big" id="bFechar">Fechar caixa</button>
   </div>
   <div class="card" style="margin-top:16px">
-    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:11px">Versão do app: 9</div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
+    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:11px">Versão do app: 10</div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
   </div>
 </section>
 
@@ -276,10 +277,6 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <div id="cConvs"></div>
     <button type="button" class="b sm" id="bAddConv">+ Adicionar convênio</button>
   </div>
-  <div class="card">
-    <h2>Senha do dono (para cancelamentos no celular dos funcionários)</h2>
-    <label>Nova senha (deixe vazio para manter)</label><input id="cPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Senha atual de fábrica: 1234">
-  </div>
   <button class="b p big">Salvar ajustes</button>
   </form>
   <div class="card" style="margin-top:16px">
@@ -310,6 +307,7 @@ const PAGTOS = { dinheiro: 'Dinheiro', pix: 'Pix', credito: 'Crédito', debito: 
 const PAPEIS = { pendente: 'Pendente', operador: 'Funcionário', supervisor: 'Supervisor', gerente: 'Gerente', dono: 'Dono', bloqueado: 'Bloqueado' };
 const gestor = () => ['dono', 'gerente'].includes(me?.papel);        // financeiro completo
 const autoriza = () => ['dono', 'gerente', 'supervisor'].includes(me?.papel); // cancela sem senha, reimprime ticket
+let pedidos = [], pend = new Set();
 let me = null, user = null, cfg = null, caixa = null, patio = [], saidas = [], tipoEnt = 'carro', aba = 'patio', modoCriar = false;
 
 // ---------- utilidades ----------
@@ -405,14 +403,15 @@ async function iniciar() {
 // ---------- dados ----------
 async function refresh() {
   try {
-    const [c, cx, p, s] = await Promise.all([
+    const [c, cx, p, s, pd] = await Promise.all([
       sb.from('config').select('*').eq('id', 1).single(),
       sb.from('caixas').select('*').eq('operador', me.id).is('fechamento', null).maybeSingle(),
       sb.from('movs').select('*').is('saida', null).is('cancelado', null).order('entrada'),
-      sb.from('movs').select('*').not('saida', 'is', null).order('saida', { ascending: false }).limit(15)
+      sb.from('movs').select('*').not('saida', 'is', null).order('saida', { ascending: false }).limit(15),
+      sb.from('pedidos_cancel').select('*, movs(placa,tipo,valor,saida)').eq('status', 'pendente').order('criado')
     ]);
-    for (const r of [c, cx, p, s]) if (r.error) throw r.error;
-    cfg = c.data; caixa = cx.data; patio = p.data; saidas = s.data;
+    for (const r of [c, cx, p, s, pd]) if (r.error) throw r.error;
+    cfg = c.data; caixa = cx.data; patio = p.data; saidas = s.data; pedidos = pd.data; pend = new Set(pedidos.map(x => x.mov));
     document.documentElement.style.setProperty('--pw', cfg.papel_mm == 58 ? '48mm' : '72mm');
     online(true); render();
     if (aba === 'fin' && !gestor()) renderResumo();
@@ -495,10 +494,24 @@ function abrirSaida(id) {
 
 async function cancelar(id) {
   const m = patio.concat(saidas).find(x => x.id === id); if (!m) return;
-  const motivo = await pedirTexto(`Cancelar ${m.saida ? 'saída' : 'entrada'} de ${m.placa}`, 'Motivo do cancelamento'); if (!motivo) return;
-  let pin = '';
-  if (!autoriza()) { pin = await pedirTexto('🔒 Senha do dono', 'Cancelamento precisa da senha do dono', 'password'); if (!pin) return; }
-  await ocupado(null, async () => { await rpc('cancelar_mov', { p_id: id, p_motivo: motivo, p_pin: pin }); toast('Cancelado e registrado na auditoria'); await refresh(); });
+  const dono = me.papel === 'dono';
+  const motivo = await pedirTexto(`${dono ? 'Cancelar' : 'Pedir para cancelar'} ${m.saida ? 'saída' : 'entrada'} — ${m.placa}`, 'Justificativa (ex: cliente desistiu)'); if (!motivo) return;
+  await ocupado(null, async () => {
+    const r = await rpc('pedir_cancelamento', { p_id: id, p_motivo: motivo });
+    toast(r === 'cancelado' ? 'Cancelado e registrado na auditoria' : 'Pedido enviado. Aguardando o dono aprovar.', 'ok'); await refresh();
+  });
+}
+function decidir(id, aprovar) {
+  ocupado(null, async () => { const r = await rpc('decidir_cancelamento', { p_pedido: id, p_aprovar: aprovar }); toast(r === 'aprovado' ? 'Cancelamento aprovado' : 'Cancelamento recusado', 'ok'); await refresh(); });
+}
+function renderPedidos() {
+  const box = $('pedidosBox'), n = pedidos.length;
+  document.title = (me?.papel === 'dono' && n ? `(${n}) ` : '') + 'Dr. Valet';
+  if (me?.papel !== 'dono' || !n) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="card" style="border-color:var(--warn);box-shadow:inset 4px 0 0 var(--warn)"><h2>🔔 Pedidos de cancelamento (${n})</h2>` +
+    pedidos.map(p => { const m = p.movs || {}; return `<div class="li"><div class="l"><b>${esc(p.pedido_nome)}</b> pediu para cancelar <b>${m.tipo === 'moto' ? '🏍️' : '🚗'} ${esc(m.placa || '')}</b>
+      <div class="mut">${m.saida ? 'Saída de ' + R(m.valor) : 'Entrada (ainda no pátio)'} · ${dt(p.criado)}</div><div style="margin-top:4px">“${esc(p.motivo)}”</div></div>
+      <div class="r" style="display:flex;flex-direction:column;gap:6px"><button class="b p sm" onclick="decidir('${p.id}',true)">Aprovar</button><button class="b d sm" onclick="decidir('${p.id}',false)">Recusar</button></div></div>`; }).join('') + '</div>';
 }
 
 // ---------- caixa ----------
@@ -589,11 +602,11 @@ function renderPatio() {
     return `<div class="carro ${mn > c.fracao_min + c.tolerancia ? 'alerta' : ''}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pl">${m.tipo === 'moto' ? '🏍️' : '🚗'} ${esc(m.placa)}</span>${tag}</div>
      <div class="mut">${esc(m.modelo) || '&nbsp;'}</div><div class="mut">Entrou ${hm(m.entrada)} · há ${dur(mn)} · ${esc(m.op_entrada_nome || '')}</div>
      <div class="val">${R(v)} <span class="mut">sem convênio</span></div>
-     <div class="acoes"><button class="b p" onclick="abrirSaida('${m.id}')">Saída</button>${autoriza() ? `<button class="b ic" title="Reimprimir ticket" onclick="imprimir(ticketEntrada(patio.find(x=>x.id==='${m.id}')))">🖨</button>` : ''}<button class="b d ic" title="Cancelar entrada" onclick="cancelar('${m.id}')">✕</button></div></div>`;
+     <div class="acoes"><button class="b p" onclick="abrirSaida('${m.id}')">Saída</button>${autoriza() ? `<button class="b ic" title="Reimprimir ticket" onclick="imprimir(ticketEntrada(patio.find(x=>x.id==='${m.id}')))">🖨</button>` : ''}${pend.has(m.id) ? '' : `<button class="b d ic" title="Cancelar entrada" onclick="cancelar('${m.id}')">✕</button>`}</div>${pend.has(m.id) ? '<span class="tag w">⏳ cancelamento aguardando o dono</span>' : ''}</div>`;
   }).join('') : `<div class="empty">Nenhum veículo no pátio</div>`;
   $('lSaidas').innerHTML = saidas.length ? saidas.map(m => `<div class="li ${m.cancelado ? 'canc' : ''}"><div class="l"><b>${m.tipo === 'moto' ? '🏍️' : '🚗'} ${esc(m.placa)}</b> <span class="mut">${hm(m.entrada)} → ${hm(m.saida)} · ${dur(m.minutos)}</span>
     <div class="mut">${m.convenio ? 'Convênio ' + esc(m.convenio) + (m.valor > 0 ? ' · ' + PAGTOS[m.pagamento] : '') : PAGTOS[m.pagamento] || ''}</div></div>
-    <div class="r"><b>${R(m.valor)}</b><div style="margin-top:4px">${m.cancelado ? '<span class="tag e">cancelado</span>' : `<button class="b sm d" onclick="cancelar('${m.id}')">Cancelar</button>`}</div></div></div>`).join('') : '<div class="empty">Nenhuma saída nas últimas horas</div>';
+    <div class="r"><b>${R(m.valor)}</b><div style="margin-top:4px">${m.cancelado ? '<span class="tag e">cancelado</span>' : (pend.has(m.id) ? '<span class="tag w">⏳ aguardando dono</span>' : `<button class="b sm d" onclick="cancelar('${m.id}')">Cancelar</button>`)}</div></div></div>`).join('') : '<div class="empty">Nenhuma saída nas últimas horas</div>';
 }
 function renderCaixa() {
   $('cxFechado').style.display = caixa ? 'none' : 'block'; $('cxAberto').style.display = caixa ? 'block' : 'none';
@@ -602,7 +615,7 @@ function renderCaixa() {
     $('cxInfo').innerHTML = `<div class="line"><span>Funcionário</span><b>${esc(caixa.operador_nome)}</b></div><div class="line"><span>Aberto em</span><b>${dtl(caixa.abertura)}</b></div><div class="line"><span>Fundo de troco</span><b>${R(caixa.fundo)}</b></div><div class="line"><span>Veículos no pátio</span><b>${patio.length}</b></div>`;
   }
 }
-function render() { renderStatus(); renderPatio(); renderCaixa(); }
+function render() { renderStatus(); renderPedidos(); renderPatio(); renderCaixa(); }
 
 // ---------- financeiro (dono) ----------
 function hojeISO() { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
@@ -692,7 +705,7 @@ function convRow(c = { nome: '', horas_gratis: 1, gratis: false }) {
 $('bAddConv').onclick = () => $('cConvs').appendChild(convRow());
 async function renderCfg() {
   if (me?.papel !== 'dono' || !cfg) return;
-  const c = cfg; $('cCarro').value = c.hora_carro; $('cMoto').value = c.hora_moto; $('cTol').value = c.tolerancia; $('cFra').value = c.fracao_min; $('cTeto').value = c.teto; $('cPapel').value = c.papel_mm; $('cPin').value = '';
+  const c = cfg; $('cCarro').value = c.hora_carro; $('cMoto').value = c.hora_moto; $('cTol').value = c.tolerancia; $('cFra').value = c.fracao_min; $('cTeto').value = c.teto; $('cPapel').value = c.papel_mm;
   $('cConvs').innerHTML = '<div class="conv-row mut" style="font-size:12px"><span>Nome</span><span>Horas grátis</span><span></span><span></span></div>';
   (c.convenios || []).forEach(x => $('cConvs').appendChild(convRow(x)));
   $('cSim').innerHTML = 'Exemplos com a tabela salva: ' + [7, 8, 67, 68, 127, 128, 187].map(m => `<b>${dur(m)}</b> = ${R(calc(m, 'carro', null))}`).join(' · ') + ' · <b>moto 2h</b> = ' + R(calc(120, 'moto', null));
@@ -707,7 +720,7 @@ $('fCfg').onsubmit = e => {
   e.preventDefault();
   const convs = [...document.querySelectorAll('#cConvs .conv-row')].filter(r => r.querySelector('.cvN')).map(r => ({ nome: r.querySelector('.cvN').value.trim(), horas_gratis: +r.querySelector('.cvH').value || 0, gratis: r.querySelector('.cvG').checked })).filter(c => c.nome);
   ocupado(e.submitter, async () => {
-    cfg = await rpc('salvar_config', { p: { tolerancia: +$('cTol').value, fracao_min: +$('cFra').value, hora_carro: +$('cCarro').value, hora_moto: +$('cMoto').value, teto: +$('cTeto').value, papel_mm: +$('cPapel').value, convenios: convs }, p_pin: $('cPin').value });
+    cfg = await rpc('salvar_config', { p: { tolerancia: +$('cTol').value, fracao_min: +$('cFra').value, hora_carro: +$('cCarro').value, hora_moto: +$('cMoto').value, teto: +$('cTeto').value, papel_mm: +$('cPapel').value, convenios: convs }, p_pin: '' });
     toast('Ajustes salvos', 'ok'); await refresh(); renderCfg();
   });
 };
