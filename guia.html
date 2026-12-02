@@ -3,44 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guia rápido — Dr. Valet</title>
+<title>Manual do sistema — Dr. Valet</title>
 <style>
-:root{--pri:#e30613;--head:#2d2d2d;--text:#1b1f24;--muted:#5f6670;--line:#e1e4e8;--bg:#f4f5f7;--card:#fff;--ok:#1a7f37;--warn:#9a6400}
-@media (prefers-color-scheme: dark){:root:not(.print){--text:#eee;--muted:#a0a0a0;--line:#333;--bg:#121212;--card:#1c1c1c;--ok:#3fb950;--warn:#d29922}}
+:root{--pri:#e30613;--head:#2d2d2d;--text:#1b1f24;--muted:#5f6670;--line:#e1e4e8;--bg:#f4f5f7;--card:#fff;--ok:#1a7f37;--warn:#9a6400;--code:rgba(127,127,127,.13)}
+@media (prefers-color-scheme: dark){:root{--text:#eee;--muted:#a0a0a0;--line:#333;--bg:#121212;--card:#1c1c1c;--ok:#3fb950;--warn:#d29922}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:var(--head);border-bottom:4px solid var(--pri);padding:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-header svg{height:46px}
-header h1{color:#fff;font-size:20px;margin:0;flex:1;min-width:200px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--head);border-bottom:4px solid var(--pri);padding:18px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header svg{height:50px}
+header .t{flex:1;min-width:200px;color:#fff}
+header .t h1{font-size:22px;margin:0}
+header .t p{margin:2px 0 0;color:#ccc;font-size:14px}
 header a{color:#fff;font-size:14px}
-main{max-width:860px;margin:0 auto;padding:16px}
-.parte{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px;margin-bottom:18px;break-inside:avoid-page}
-.parte>h2{margin:0 0 4px;font-size:20px;display:flex;align-items:center;gap:10px}
+main{max-width:880px;margin:0 auto;padding:16px}
+.parte{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px;margin-bottom:18px}
+.parte>h2{margin:0 0 4px;font-size:21px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.parte>h2 .num{color:var(--pri)}
 .parte>p.sub{margin:0 0 12px;color:var(--muted)}
 .selo{font-size:12px;padding:2px 10px;border-radius:99px;background:var(--pri);color:#fff;text-transform:uppercase;font-weight:700}
 .passo{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);break-inside:avoid}
-.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-.passo h3{margin:2px 0 4px;font-size:16px}
-.passo p,.passo ul{margin:0 0 4px}
-.passo ul{padding-left:18px}
-.btn{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--pri);color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.passo>div:last-child{min-width:0;flex:1}
+.passo h3{margin:2px 0 4px;font-size:16.5px}
+.passo p,.passo ul,.passo ol{margin:0 0 6px}
+.passo ul,.passo ol{padding-left:20px}
+.btn{display:inline-block;padding:0 8px;border-radius:6px;background:var(--pri);color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
 .btn.c{background:transparent;color:var(--text);border:1px solid var(--muted)}
-.dica{border-left:4px solid var(--ok);background:rgba(26,127,55,.08);padding:8px 12px;border-radius:6px;margin:8px 0}
-.alerta{border-left:4px solid var(--warn);background:rgba(183,121,31,.1);padding:8px 12px;border-radius:6px;margin:8px 0}
+.dica{border-left:4px solid var(--ok);background:rgba(26,127,55,.09);padding:8px 12px;border-radius:6px;margin:8px 0}
+.alerta{border-left:4px solid var(--warn);background:rgba(183,121,31,.11);padding:8px 12px;border-radius:6px;margin:8px 0}
+.cod{font:13px/1.45 ui-monospace,Consolas,monospace;background:var(--code);padding:8px 10px;border-radius:6px;word-break:break-all;margin:6px 0}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
 th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 th{font-size:12px;text-transform:uppercase;color:var(--muted)}
-.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 18px}
+td.c,th.c{text-align:center}
+.sim{color:var(--ok);font-weight:700}.nao{color:var(--pri);font-weight:700}
+.indice{columns:2;column-gap:28px;margin:4px 0 6px;padding-left:20px}
+.indice li{margin:3px 0;break-inside:avoid}
+.indice a{color:var(--text);text-decoration:none;border-bottom:1px dotted var(--muted)}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:0 18px}
+.fluxo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.fluxo span{background:var(--code);border-radius:8px;padding:4px 10px;font-weight:600;font-size:14px}
+.fluxo b{color:var(--pri)}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
+@media (max-width:600px){.indice{columns:1}}
 @media print{
-  body{background:#fff;font-size:12.5px}
-  header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  :root{--text:#111;--muted:#555;--line:#ccc;--card:#fff;--bg:#fff}
+  body{background:#fff;font-size:11.5px;line-height:1.45}
+  header,.n,.btn,.selo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   header a{display:none}
-  main{padding:8px 0}
-  .parte{border:1px solid #ccc;padding:12px 14px 4px;margin-bottom:10px}
-  .n,.btn,.selo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{padding:6px 0;max-width:none}
+  .parte{border:1px solid #ccc;padding:10px 14px 4px;margin-bottom:10px;break-inside:auto}
+  .parte>h2{break-after:avoid}
   .quebra{break-before:page}
-  @page{size:A4;margin:12mm}
+  table{font-size:11px}
+  .indice a{border:0}
+  @page{size:A4;margin:11mm}
 }
 </style>
 </head>
@@ -55,142 +72,296 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
     <text x="217" y="42" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="31" fill="#fff">T</text>
     <text x="58" y="66" font-family="Arial,sans-serif" font-size="18" fill="#fff" textLength="174" lengthAdjust="spacingAndGlyphs">estacionamentos</text>
   </svg>
-  <h1>Guia rápido do sistema</h1>
+  <div class="t"><h1>Manual do sistema</h1><p>Tudo o que a equipe e o dono precisam saber</p></div>
   <a href="./">← Voltar ao sistema</a>
 </header>
 <main>
 
 <div class="parte">
-  <h2>📲 Primeiro acesso</h2>
-  <p class="sub">Endereço do sistema: <b>drvalet.pages.dev</b> — funciona no PC, Android e iPhone.</p>
-  <div class="passo"><div class="n">1</div><div><h3>Criar a conta</h3>
-    <p>Abra o endereço, toque em <span class="btn c">Criar conta</span> e coloque seu <b>nome</b>, <b>e-mail</b> e uma <b>senha</b> (mínimo 6 letras/números).</p>
-    <p>Funcionário: vai aparecer <b>"Aguardando liberação"</b>. Avise o dono para liberar. Depois toque em <span class="btn">Já liberou, entrar</span>.</p></div></div>
-  <div class="passo"><div class="n">2</div><div><h3>Instalar como aplicativo (ícone na tela)</h3>
-    <table><tr><th>Aparelho</th><th>Como fazer</th></tr>
-      <tr><td><b>Android</b></td><td>No <b>Chrome</b>: menu ⋮ → <b>Instalar app</b> (ou "Adicionar à tela inicial")</td></tr>
-      <tr><td><b>iPhone</b></td><td>No <b>Safari</b>: botão Compartilhar <b>□↑</b> → <b>Adicionar à Tela de Início</b></td></tr>
-      <tr><td><b>PC</b></td><td>No <b>Chrome</b> ou <b>Edge</b>: ícone de instalar na barra de endereço (ou menu ⋮ → Instalar)</td></tr></table></div></div>
-  <div class="passo"><div class="n">3</div><div><h3>Esqueceu a senha?</h3>
-    <p>Na tela de entrada, digite o e-mail e toque em <b>"Esqueci minha senha"</b>. Funcionário: se o e-mail não chegar, peça ao dono para bloquear a conta antiga e crie uma nova.</p></div></div>
+  <h2>📋 Índice</h2>
+  <ol class="indice">
+    <li><a href="#s1">O que é o sistema</a></li>
+    <li><a href="#s2">O que precisa para usar</a></li>
+    <li><a href="#s3">Instalar no celular (Android e iPhone)</a></li>
+    <li><a href="#s4">Instalar no PC do balcão (com a impressora)</a></li>
+    <li><a href="#s5">Instalar em outro PC</a></li>
+    <li><a href="#s6">Contas, cargos e acessos</a></li>
+    <li><a href="#s7">Rotina do funcionário</a></li>
+    <li><a href="#s8">Preços, tolerância e convênios</a></li>
+    <li><a href="#s9">Caixa: abrir, sangria e fechar</a></li>
+    <li><a href="#s10">Cancelamentos</a></li>
+    <li><a href="#s11">Área do dono (Diego)</a></li>
+    <li><a href="#s12">E-mails automáticos</a></li>
+    <li><a href="#s13">Segurança e controle contra furto</a></li>
+    <li><a href="#s14">Problemas comuns e perguntas</a></li>
+  </ol>
 </div>
 
-<div class="parte">
-  <h2>👤 Funcionário <span class="selo">dia a dia</span></h2>
-  <p class="sub">A rotina completa, do início ao fim do turno.</p>
-
-  <div class="passo"><div class="n">1</div><div><h3>Abrir o caixa (início do turno)</h3>
-    <p>Aba <b>💵 Caixa</b> → informe o <b>fundo de troco</b> que está na gaveta → <span class="btn">Abrir caixa</span>.</p>
-    <p>Sem caixa aberto o sistema não deixa registrar entrada nem saída.</p></div></div>
-
-  <div class="passo"><div class="n">2</div><div><h3>Entrada do veículo</h3>
+<!-- 1 -->
+<div class="parte" id="s1">
+  <h2><span class="num">1.</span> O que é o sistema</h2>
+  <p class="sub">Substitui o papel: registra cada veículo, calcula o valor, controla o caixa e mostra tudo para o dono.</p>
+  <div class="passo"><div class="n">✓</div><div>
     <ul>
-      <li>Aba <b>🚗 Pátio</b> → escolha <b>Carro</b> ou <b>Moto</b>.</li>
-      <li><b>Placa:</b> pode digitar só o final (3 ou 4 últimos). Ex.: <b>1D23</b>.</li>
-      <li><b>Modelo:</b> comece a digitar e escolha da lista (ou escreva do seu jeito).</li>
-      <li>Toque em <span class="btn">Registrar entrada</span> — o <b>ticket sai na impressora</b> automaticamente.</li>
+      <li><b>Um sistema só, na internet:</b> o endereço é <b>drvalet.pages.dev</b>. Todos os aparelhos usam o mesmo sistema e veem os mesmos dados, na hora.</li>
+      <li><b>Funciona em qualquer aparelho:</b> PC, celular Android e iPhone. Não precisa baixar nada da loja de aplicativos — ele é instalado pelo próprio navegador e vira um ícone na tela, como um app.</li>
+      <li><b>Cada pessoa tem o seu login</b> (e-mail e senha). Tudo o que alguém faz fica registrado com o nome dela.</li>
+      <li><b>Os dados ficam guardados na nuvem</b>, com segurança. Se um celular quebrar ou for roubado, nada se perde.</li>
     </ul>
-    <div class="dica">O ticket tem o espaço <b>"Carimbo do convênio"</b> para o restaurante/loja carimbar.</div></div></div>
-
-  <div class="passo"><div class="n">3</div><div><h3>Saída do veículo</h3>
-    <ul>
-      <li>Ache o carro no pátio (use <b>🔍 Buscar placa</b>) → <span class="btn">Saída</span>.</li>
-      <li>O sistema mostra o <b>tempo</b> e calcula o <b>valor sozinho</b>.</li>
-      <li><b>Convênio:</b> só escolha se o cliente trouxe o ticket <b>carimbado</b> (Japonês, Outlet, Casa Pavão).</li>
-      <li>Escolha a forma de pagamento: <b>Dinheiro, Pix, Crédito ou Débito</b>. No dinheiro, digite o valor recebido para ver o <b>troco</b>.</li>
-      <li><span class="btn">Confirmar saída</span>.</li>
-    </ul></div></div>
-
-  <div class="passo"><div class="n">4</div><div><h3>Errou alguma coisa? Pedir cancelamento</h3>
-    <p>Toque no <b>✕</b> (no carro do pátio) ou em <b>Cancelar</b> (nas últimas saídas) → escreva o <b>motivo</b> → enviar.</p>
-    <p>O pedido vai para o <b>dono aprovar</b>. Enquanto isso aparece <b>"⏳ aguardando o dono"</b>.</p></div></div>
-
-  <div class="passo"><div class="n">5</div><div><h3>Sangria (tirar dinheiro da gaveta)</h3>
-    <p>Aba <b>💵 Caixa</b> → <b>Sangria</b> → valor e motivo (ex.: "entregue ao Diego") → registrar.</p></div></div>
-
-  <div class="passo"><div class="n">6</div><div><h3>Fechar o caixa (fim do turno)</h3>
-    <ul>
-      <li>Aba <b>💵 Caixa</b> → <span class="btn c">Fechar caixa</span>.</li>
-      <li><b>Conte o dinheiro da gaveta</b> (com o fundo de troco) e confira na maquininha os totais de <b>crédito</b> e <b>débito</b>, e o <b>Pix</b> recebido.</li>
-      <li>Digite o que você <b>contou</b> → o sistema mostra se o caixa <b>bateu</b> ou a diferença.</li>
-      <li>Se quiser, toque em <b>🖨 Imprimir para conferir</b>.</li>
-      <li>Depois, <b>Sair da conta</b> (aba Caixa) se outra pessoa for usar o aparelho.</li>
-    </ul>
-    <div class="alerta">Carros que ficaram no pátio continuam lá para o próximo turno — não precisa fazer nada.</div></div></div>
+    <div class="fluxo"><span>🚗 Entrada</span><b>→</b><span>🖨 Ticket</span><b>→</b><span>🅿️ Pátio</span><b>→</b><span>💳 Saída e pagamento</span><b>→</b><span>💵 Fechamento do caixa</span><b>→</b><span>📊 Financeiro e e-mail do dono</span></div>
+  </div></div>
 </div>
 
-<div class="parte quebra">
-  <h2>⭐ Dono <span class="selo">Diego</span></h2>
-  <p class="sub">Tudo o que o funcionário faz, mais o controle total.</p>
+<!-- 2 -->
+<div class="parte" id="s2">
+  <h2><span class="num">2.</span> O que precisa para usar</h2>
+  <table>
+    <tr><th>Item</th><th>Para quê</th></tr>
+    <tr><td><b>Internet</b> (Wi-Fi ou 4G)</td><td>O sistema funciona online. Se o Wi-Fi cair, use os dados do celular.</td></tr>
+    <tr><td><b>Navegador</b></td><td>Chrome ou Edge no PC e no Android; Safari no iPhone.</td></tr>
+    <tr><td><b>PC no balcão + impressora térmica</b><br>(Bematech MP-4200 TH)</td><td>Para imprimir o ticket de entrada. A impressora é ligada por cabo no PC — por isso <b>a entrada do veículo com ticket é feita no PC do balcão</b>.</td></tr>
+    <tr><td><b>Celulares</b> (opcional)</td><td>Para saídas, consulta do pátio, caixa e, para o dono, acompanhar tudo de qualquer lugar.</td></tr>
+  </table>
+</div>
 
-  <div class="passo"><div class="n">1</div><div><h3>Liberar e gerenciar a equipe</h3>
-    <p>Aba <b>⚙️ Ajustes → Equipe</b>. Para cada pessoa escolha o cargo:</p>
-    <table><tr><th>Cargo</th><th>O que pode</th></tr>
-      <tr><td><b>Funcionário</b></td><td>Entrada, saída, o próprio caixa e o resumo do dia</td></tr>
-      <tr><td><b>Supervisor</b></td><td>O mesmo do funcionário + reimprimir ticket</td></tr>
-      <tr><td><b>Gerente</b></td><td>+ Financeiro completo (relatórios, caixas, auditoria)</td></tr>
-      <tr><td><b>Dono</b></td><td>Tudo: preços, convênios, equipe e aprovar cancelamentos</td></tr>
-      <tr><td><b>Bloqueado</b></td><td>Saiu da empresa — perde o acesso na hora (o histórico fica)</td></tr></table></div></div>
+<!-- 3 -->
+<div class="parte quebra" id="s3">
+  <h2><span class="num">3.</span> Instalar no celular</h2>
+  <p class="sub">Faz aparecer o ícone do Dr. Valet na tela do celular. Leva 1 minuto.</p>
+  <div class="duas">
+    <div class="passo"><div class="n">🤖</div><div><h3>Android</h3>
+      <ol>
+        <li>Abra o <b>Chrome</b>.</li>
+        <li>Digite <b>drvalet.pages.dev</b> e abra.</li>
+        <li>Toque no menu <b>⋮</b> (três pontinhos, em cima à direita).</li>
+        <li>Toque em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>) → <b>Instalar</b>.</li>
+        <li>Pronto: o ícone <b>Dr. Valet</b> aparece na tela. Abra sempre por ele.</li>
+      </ol></div></div>
+    <div class="passo"><div class="n"></div><div><h3>iPhone</h3>
+      <ol>
+        <li>Abra o <b>Safari</b> (tem que ser o Safari).</li>
+        <li>Digite <b>drvalet.pages.dev</b> e abra.</li>
+        <li>Toque no botão <b>Compartilhar</b> (quadrado com seta para cima <b>□↑</b>, embaixo).</li>
+        <li>Role e toque em <b>Adicionar à Tela de Início</b> → <b>Adicionar</b>.</li>
+        <li>Pronto: o ícone aparece na tela. Abra sempre por ele.</li>
+      </ol></div></div>
+  </div>
+  <div class="dica">Depois de instalar, abra pelo ícone e entre com seu e-mail e senha (ou crie a conta — veja a seção 6). Não precisa entrar de novo toda vez.</div>
+</div>
 
-  <div class="passo"><div class="n">2</div><div><h3>Aprovar cancelamentos</h3>
-    <p>Quando alguém pede, aparece no topo do <b>Pátio</b>: <b>🔔 Pedidos de cancelamento</b>, com quem pediu, o carro, o valor e o motivo. Toque em <span class="btn">Aprovar</span> ou <span class="btn c">Recusar</span>.</p>
-    <div class="alerta">O aviso aparece com o app <b>aberto</b> (atualiza a cada 15 segundos). Dê uma olhada de tempos em tempos.</div></div></div>
+<!-- 4 -->
+<div class="parte" id="s4">
+  <h2><span class="num">4.</span> Instalar no PC do balcão (com a impressora)</h2>
+  <p class="sub">Fazer uma vez só. Depois disso o ticket sai sozinho na impressora a cada entrada.</p>
 
-  <div class="passo"><div class="n">3</div><div><h3>Financeiro</h3>
+  <div class="passo"><div class="n">1</div><div><h3>Impressora instalada no Windows</h3>
+    <p>Ligue a <b>Bematech MP-4200 TH</b> no PC (cabo USB) e na tomada. Se ela ainda não imprime pelo Windows, baixe e instale o <b>driver da MP-4200 TH para Windows</b> no site da <b>Elgin/Bematech</b>. Se ela já imprime cupom de outro programa, já está instalada.</p></div></div>
+
+  <div class="passo"><div class="n">2</div><div><h3>Deixar a MP-4200 como impressora padrão</h3>
+    <p>Windows → <b>Configurações</b> → <b>Bluetooth e dispositivos</b> → <b>Impressoras e scanners</b> → clique na <b>MP-4200 TH</b> → <b>Definir como padrão</b>.</p>
+    <p>Na mesma tela, abra <b>Preferências de impressão</b> e confira: papel <b>80 mm</b>, margens <b>mínimas</b> e <b>corte automático</b> (guilhotina) ligado.</p></div></div>
+
+  <div class="passo"><div class="n">3</div><div><h3>Criar o atalho "Dr. Valet" na área de trabalho</h3>
+    <p>É ele que faz o ticket sair <b>direto</b>, sem abrir a janela de impressão. O atalho <b>não é o sistema</b> — ele só abre o mesmo sistema (drvalet.pages.dev) numa janela própria, preparada para imprimir direto.</p>
+    <p><b>Jeito 1 — arquivo pronto:</b> copie o arquivo <b>Dr-Valet-Balcao.bat</b> para a área de trabalho e dê dois cliques nele para abrir o sistema.</p>
+    <p><b>Jeito 2 — criar na mão:</b> botão direito na área de trabalho → <b>Novo</b> → <b>Atalho</b> → cole a linha abaixo → <b>Avançar</b> → nome <b>Dr. Valet</b> → <b>Concluir</b>.</p>
+    <div class="cod">"C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk-printing --user-data-dir="C:\DrValet" --app=https://drvalet.pages.dev</div>
+    <div class="alerta">Se o Windows mostrar um aviso ao abrir o .bat, clique em <b>Mais informações → Executar assim mesmo</b>. Se o Chrome não estiver nesse caminho, use o Jeito 1 (o arquivo procura o Chrome sozinho e, se não achar, usa o Edge).</div></div></div>
+
+  <div class="passo"><div class="n">4</div><div><h3>Primeira vez</h3>
+    <p>Abra pelo atalho, entre com a conta de quem trabalha no balcão e faça um teste: registre uma entrada com <b>Imprimir ticket</b> marcado. O ticket deve sair cortado, com a placa grande e o espaço do carimbo.</p>
+    <div class="dica">Use <b>sempre o atalho</b> no balcão. Se abrir pelo Chrome comum, funciona igual, mas a janela de impressão aparece e precisa clicar em <b>Imprimir</b>.</div>
+    <p><b>Se sair muito papel em branco</b> depois do ticket: nas Preferências da impressora, procure a opção de ajustar o papel ao conteúdo (ou crie um tamanho de papel de 80 × 120 mm).</p></div></div>
+</div>
+
+<!-- 5 -->
+<div class="parte" id="s5">
+  <h2><span class="num">5.</span> Instalar em outro PC</h2>
+  <p class="sub">Exemplo: o computador do Diego em casa. Não precisa de impressora nem do atalho especial.</p>
+  <div class="passo"><div class="n">1</div><div>
+    <p>Abra o <b>Chrome</b> ou o <b>Edge</b> → <b>drvalet.pages.dev</b> → clique no ícone de <b>instalar</b> que aparece no canto direito da barra de endereço (ou menu <b>⋮</b> → <b>Instalar Dr. Valet</b>). O sistema ganha um ícone na área de trabalho e no menu Iniciar.</p></div></div>
+</div>
+
+<!-- 6 -->
+<div class="parte quebra" id="s6">
+  <h2><span class="num">6.</span> Contas, cargos e acessos</h2>
+
+  <div class="passo"><div class="n">1</div><div><h3>Primeira conta = dono</h3>
+    <p>Quando o sistema é entregue, ele começa vazio. <b>A primeira conta criada vira automaticamente a do dono</b> — por isso o <b>Diego cria a conta dele primeiro</b>, antes de qualquer funcionário.</p></div></div>
+
+  <div class="passo"><div class="n">2</div><div><h3>Criar conta (todo mundo)</h3>
+    <p>Abra o sistema → <span class="btn c">Criar conta</span> → nome, e-mail e senha (mínimo 6 caracteres) → <span class="btn">Criar conta</span>.</p>
+    <p>O funcionário vê <b>"Aguardando liberação"</b>. Depois que o dono liberar, ele toca em <span class="btn">Já liberou, entrar</span>.</p></div></div>
+
+  <div class="passo"><div class="n">3</div><div><h3>Liberar e escolher o cargo (dono)</h3>
+    <p><b>⚙️ Ajustes → 👥 Equipe</b> → ao lado do nome da pessoa, escolha o cargo. Vale na hora.</p>
+    <table>
+      <tr><th>O que pode</th><th class="c">Funcionário</th><th class="c">Supervisor</th><th class="c">Gerente</th><th class="c">Dono</th></tr>
+      <tr><td>Entrada, saída, pátio</td><td class="c sim">✔</td><td class="c sim">✔</td><td class="c sim">✔</td><td class="c sim">✔</td></tr>
+      <tr><td>Abrir, sangria e fechar o próprio caixa</td><td class="c sim">✔</td><td class="c sim">✔</td><td class="c sim">✔</td><td class="c sim">✔</td></tr>
+      <tr><td>Resumo de hoje (faturamento do dia e contagens)</td><td class="c sim">✔</td><td class="c sim">✔</td><td class="c sim">✔</td><td class="c sim">✔</td></tr>
+      <tr><td>Pedir cancelamento</td><td class="c sim">✔</td><td class="c sim">✔</td><td class="c sim">✔</td><td class="c">cancela direto</td></tr>
+      <tr><td>Reimprimir ticket</td><td class="c nao">✘</td><td class="c sim">✔</td><td class="c sim">✔</td><td class="c sim">✔</td></tr>
+      <tr><td>Financeiro completo, relatórios, auditoria</td><td class="c nao">✘</td><td class="c nao">✘</td><td class="c sim">✔</td><td class="c sim">✔</td></tr>
+      <tr><td>Aprovar cancelamentos</td><td class="c nao">✘</td><td class="c nao">✘</td><td class="c nao">✘</td><td class="c sim">✔</td></tr>
+      <tr><td>Preços, convênios, equipe, e-mails</td><td class="c nao">✘</td><td class="c nao">✘</td><td class="c nao">✘</td><td class="c sim">✔</td></tr>
+    </table>
+    <p><b>Pendente:</b> ainda não liberado, não vê nada. <b>Bloqueado:</b> saiu da empresa — perde o acesso na hora, mas tudo o que fez continua no histórico.</p></div></div>
+
+  <div class="passo"><div class="n">4</div><div><h3>Trocar de pessoa no mesmo aparelho</h3>
+    <p>Aba <b>💵 Caixa</b> → <b>Sair da conta</b> (embaixo). A próxima pessoa entra com o login dela. Cada um usa <b>sempre o seu</b> login — é assim que o sistema sabe quem fez o quê.</p></div></div>
+
+  <div class="passo"><div class="n">5</div><div><h3>Esqueci a senha</h3>
+    <p>Na tela de entrada, digite o e-mail e toque em <b>Esqueci minha senha</b>: chega um link para criar uma senha nova. <b>Funcionário:</b> se o e-mail não chegar, o dono bloqueia a conta antiga e a pessoa cria uma nova.</p></div></div>
+</div>
+
+<!-- 7 -->
+<div class="parte quebra" id="s7">
+  <h2><span class="num">7.</span> Rotina do funcionário <span class="selo">dia a dia</span></h2>
+
+  <div class="passo"><div class="n">1</div><div><h3>Início do turno: abrir o caixa</h3>
+    <p>Aba <b>💵 Caixa</b> → informe o <b>fundo de troco</b> (o dinheiro que já está na gaveta) → <span class="btn">Abrir caixa</span>. Sem caixa aberto o sistema não deixa registrar entrada nem saída.</p></div></div>
+
+  <div class="passo"><div class="n">2</div><div><h3>Chegou um veículo: entrada</h3>
+    <ol>
+      <li>Aba <b>🚗 Pátio</b> → toque em <b>Carro</b> ou <b>Moto</b>.</li>
+      <li><b>Placa:</b> digite a placa toda ou só os <b>3 ou 4 últimos</b> caracteres (ex.: <b>1D23</b>).</li>
+      <li><b>Modelo:</b> comece a digitar (ex.: "onix", "dolphin") e escolha na lista — ou escreva do seu jeito.</li>
+      <li>Deixe <b>Imprimir ticket</b> marcado → <span class="btn">Registrar entrada</span>.</li>
+      <li>Entregue o ticket ao cliente. Ele traz o ticket na volta (carimbado, se tiver convênio).</li>
+    </ol>
+    <div class="alerta">Se aparecer <b>"já está no pátio"</b>, essa placa já tem entrada aberta. Procure-a no pátio.</div></div></div>
+
+  <div class="passo"><div class="n">3</div><div><h3>Acompanhar o pátio</h3>
+    <p>Cada veículo aparece num cartão com a hora que entrou, há quanto tempo está e quanto já está custando. O cartão fica <b>amarelo</b> quando passa da 1ª hora. Use <b>🔍 Buscar placa</b> para achar rápido.</p></div></div>
+
+  <div class="passo"><div class="n">4</div><div><h3>Cliente voltou: saída</h3>
+    <ol>
+      <li>Ache o veículo → <span class="btn">Saída</span>.</li>
+      <li>O sistema mostra o <b>tempo</b> e o <b>valor</b> (calculado sozinho).</li>
+      <li><b>Convênio:</b> só toque se o ticket veio <b>carimbado</b> (Japonês, Outlet, Casa Pavão). O valor muda na hora.</li>
+      <li>Escolha a forma de pagamento: <b>Dinheiro</b>, <b>Pix</b>, <b>Crédito</b> ou <b>Débito</b>. No dinheiro, digite quanto recebeu para ver o <b>troco</b>.</li>
+      <li><span class="btn">Confirmar saída</span>. Na saída não imprime nada.</li>
+    </ol></div></div>
+
+  <div class="passo"><div class="n">5</div><div><h3>Resumo de hoje</h3>
+    <p>Aba <b>💰 Financeiro</b>: faturamento do dia, veículos no pátio, entradas e saídas de hoje, saídas com e sem convênio e cancelamentos.</p></div></div>
+
+  <div class="passo"><div class="n">6</div><div><h3>Fim do turno: fechar o caixa</h3>
+    <p>Veja a seção 9. Depois de fechar, toque em <b>Sair da conta</b> se outra pessoa for usar o aparelho.</p></div></div>
+</div>
+
+<!-- 8 -->
+<div class="parte" id="s8">
+  <h2><span class="num">8.</span> Preços, tolerância e convênios</h2>
+  <p class="sub">O sistema calcula sozinho. A cobrança é por hora iniciada, com 7 minutos de tolerância em cada hora.</p>
+  <table>
+    <tr><th>Tempo no pátio</th><th>Carro</th><th>Moto</th><th>Convênio Japonês (carro)</th></tr>
+    <tr><td>até 7 min</td><td>grátis</td><td>grátis</td><td>grátis</td></tr>
+    <tr><td>8 min a 1h07</td><td>R$ 8,00</td><td>R$ 4,00</td><td>grátis</td></tr>
+    <tr><td>1h08 a 2h07</td><td>R$ 16,00</td><td>R$ 8,00</td><td>R$ 8,00</td></tr>
+    <tr><td>2h08 a 3h07</td><td>R$ 24,00</td><td>R$ 12,00</td><td>R$ 16,00</td></tr>
+    <tr><td>e assim por diante</td><td>+ R$ 8/h</td><td>+ R$ 4/h</td><td>+ R$ 8/h</td></tr>
+  </table>
+  <p><b>Outlet</b> e <b>Casa Pavão</b>: grátis, qualquer tempo. O <b>ticket impresso</b> mostra só "Carro R$ 8,00/h · Moto R$ 4,00/h" — a tolerância não aparece para o cliente.</p>
+  <div class="dica">O dono pode mudar valores, tolerância, criar convênios novos ou colocar um valor máximo (diária) em <b>⚙️ Ajustes</b>. Vale na hora para todos.</div>
+</div>
+
+<!-- 9 -->
+<div class="parte quebra" id="s9">
+  <h2><span class="num">9.</span> Caixa: abrir, sangria e fechar</h2>
+  <div class="passo"><div class="n">1</div><div><h3>Abrir</h3>
+    <p>Aba <b>💵 Caixa</b> → fundo de troco → <span class="btn">Abrir caixa</span>. Cada pessoa tem o seu caixa — o que ela recebe nas saídas entra no caixa dela.</p></div></div>
+  <div class="passo"><div class="n">2</div><div><h3>Sangria (tirar dinheiro da gaveta)</h3>
+    <p>Quando o dono recolhe dinheiro no meio do turno: aba <b>Caixa</b> → <b>Sangria</b> → valor e motivo (ex.: "entregue ao Diego") → <b>Registrar sangria</b>. O sistema desconta isso do dinheiro esperado na gaveta.</p></div></div>
+  <div class="passo"><div class="n">3</div><div><h3>Fechar (às cegas)</h3>
+    <ol>
+      <li>Aba <b>Caixa</b> → <span class="btn c">Fechar caixa</span>.</li>
+      <li><b>Conte o dinheiro da gaveta</b> (com o fundo de troco).</li>
+      <li>Na <b>maquininha</b>, veja o total de <b>crédito</b> e de <b>débito</b> do turno; no app do banco, o <b>Pix</b> recebido.</li>
+      <li>Digite o que você <b>contou</b> → <span class="btn">Fechar caixa</span>.</li>
+      <li>Só então o sistema mostra a conferência: <b>sistema × contado</b> em cada forma e se o caixa <b>bateu</b>, <b>faltou</b> ou <b>sobrou</b>.</li>
+      <li>Se quiser, <b>🖨 Imprimir para conferir</b> — sai um papel com tudo e linhas para assinatura do funcionário e de quem conferiu.</li>
+    </ol>
+    <div class="alerta">Veículos que ficaram no pátio continuam lá para o próximo turno — não precisa fazer nada com eles.</div></div></div>
+</div>
+
+<!-- 10 -->
+<div class="parte" id="s10">
+  <h2><span class="num">10.</span> Cancelamentos</h2>
+  <p class="sub">Ninguém apaga nada sozinho. Só o dono aprova — e tudo fica registrado.</p>
+  <div class="fluxo"><span>Funcionário toca ✕ ou "Cancelar"</span><b>→</b><span>Escreve o motivo</span><b>→</b><span>Diego recebe aviso (app e e-mail)</span><b>→</b><span>Aprovar ou Recusar</span></div>
+  <div class="passo"><div class="n">1</div><div><h3>Pedir</h3>
+    <p>Entrada errada: <b>✕</b> no cartão do veículo no pátio. Saída errada: <b>Cancelar</b> na lista de Últimas saídas. Escreva a justificativa e envie. Aparece <b>"⏳ aguardando o dono"</b>.</p></div></div>
+  <div class="passo"><div class="n">2</div><div><h3>Aprovar (dono)</h3>
+    <p>No topo do <b>Pátio</b> aparece <b>🔔 Pedidos de cancelamento</b> (e chega e-mail, se estiver ligado). Toque em <span class="btn">Aprovar</span> ou <span class="btn c">Recusar</span>. Aprovado: o registro é cancelado e sai do caixa. Recusado: continua valendo.</p></div></div>
+</div>
+
+<!-- 11 -->
+<div class="parte quebra" id="s11">
+  <h2><span class="num">11.</span> Área do dono <span class="selo">Diego</span></h2>
+  <div class="passo"><div class="n">1</div><div><h3>💰 Financeiro</h3>
     <ul>
-      <li><b>🟢 Caixas abertos agora (ao vivo):</b> quanto cada funcionário já recebeu, por forma de pagamento.</li>
-      <li>Escolha as datas <b>De / Até</b> para ver: faturamento, veículos, ticket médio, permanência, por forma de pagamento, por convênio e <b>por funcionário</b> (saídas, convênios grátis e cancelamentos).</li>
-      <li><b>Fechamentos de caixa:</b> sistema × contado e a diferença de cada um. Botão <b>🖨 Imprimir</b> para conferir e assinar.</li>
-      <li><b>Exportar planilha:</b> baixa tudo para abrir no Excel.</li>
+      <li><b>🟢 Caixas abertos agora (ao vivo):</b> quanto cada funcionário já recebeu em dinheiro, Pix, crédito e débito.</li>
+      <li><b>De / Até:</b> escolha o período (um dia, uma semana, um mês).</li>
+      <li><b>Números:</b> veículos que entraram e saíram, faturamento, ticket médio, permanência média, saídas com e sem convênio, cancelamentos.</li>
+      <li><b>📈 Gráficos:</b> faturamento por dia (ou por hora, num dia só) e entradas por horário — mostra os horários de pico.</li>
+      <li><b>Por forma de pagamento</b>, <b>por convênio</b> e <b>por funcionário</b> (saídas, convênios grátis dados e cancelamentos de cada um).</li>
+      <li><b>Fechamentos de caixa:</b> sistema × contado e a diferença de cada um, com botão <b>🖨 Imprimir</b>.</li>
+      <li><b>Movimentos:</b> lista de todos os veículos do período. <b>Exportar planilha</b> baixa tudo para o Excel.</li>
       <li><b>Registro de atividades:</b> tudo o que cada pessoa fez e quando.</li>
     </ul></div></div>
-
-  <div class="passo"><div class="n">4</div><div><h3>Funcionário foi embora sem fechar o caixa?</h3>
-    <p><b>Financeiro → Caixas abertos</b> → <span class="btn c">Fechar este caixa</span>. Conte a gaveta e feche no lugar dele (fica registrado que foi você).</p></div></div>
-
-  <div class="passo"><div class="n">5</div><div><h3>Preços e convênios</h3>
-    <p><b>⚙️ Ajustes</b>: valor por hora de carro e moto, tolerância, valor máximo (diária) e convênios — dá para criar novos, mudar as horas grátis ou marcar "tudo grátis".</p>
-    <table><tr><th>Regra atual</th><th>Valor</th></tr>
-      <tr><td>Carro / Moto (por hora iniciada)</td><td>R$ 8,00 / R$ 4,00</td></tr>
-      <tr><td>Tolerância (vale a cada hora)</td><td>7 min — até 67 min cobra 1h, 68 min cobra 2h</td></tr>
-      <tr><td>Japonês</td><td>1ª hora grátis, depois R$ 8/h</td></tr>
-      <tr><td>Outlet e Casa Pavão</td><td>Grátis</td></tr></table></div></div>
+  <div class="passo"><div class="n">2</div><div><h3>Funcionário foi embora sem fechar o caixa</h3>
+    <p><b>Financeiro → Caixas abertos</b> → <span class="btn c">Fechar este caixa</span>. Conte a gaveta e feche no lugar dele (fica registrado que foi o dono).</p></div></div>
+  <div class="passo"><div class="n">3</div><div><h3>⚙️ Ajustes</h3>
+    <p>Preços (carro, moto, tolerância, valor máximo), convênios, largura do papel da impressora, e-mails e a <b>equipe</b>.</p></div></div>
 </div>
 
-<div class="parte">
-  <h2>🖨️ PC do balcão (impressora térmica)</h2>
-  <p class="sub">Faz o ticket sair direto na impressora, sem abrir a janela de impressão. Fazer uma vez só.</p>
-  <div class="passo"><div class="n">1</div><div><h3>Deixar a térmica como impressora padrão</h3>
-    <p>Windows: <b>Configurações → Impressoras</b> → escolha a térmica → <b>Definir como padrão</b>. Nas <b>Preferências de impressão</b> dela, deixe o papel em <b>80 mm</b> (ou 58 mm) e margens mínimas.</p></div></div>
-  <div class="passo"><div class="n">2</div><div><h3>Criar o atalho "Dr. Valet" na área de trabalho</h3>
-    <p>Clique com o botão direito na área de trabalho → <b>Novo → Atalho</b> → cole isto e avance:</p>
-    <p style="font:12px monospace;background:rgba(127,127,127,.12);padding:8px;border-radius:6px;word-break:break-all">"C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk-printing --user-data-dir="C:\DrValet" --app=https://drvalet.pages.dev</p>
-    <p>Dê o nome <b>Dr. Valet</b>. (Ou use o arquivo <b>Dr-Valet-Balcao.bat</b>, que faz o mesmo.)</p></div></div>
-  <div class="passo"><div class="n">3</div><div><h3>Usar sempre por esse atalho</h3>
-    <p>Abra o sistema pelo atalho e entre com a sua conta (só na primeira vez). A partir daí o ticket sai direto ao registrar a entrada.</p>
-    <div class="alerta">Se abrir o sistema pelo Chrome normal, a janela de impressão volta a aparecer — é só usar o atalho.</div></div></div>
+<!-- 12 -->
+<div class="parte" id="s12">
+  <h2><span class="num">12.</span> E-mails automáticos</h2>
+  <p class="sub">Configurar em <b>⚙️ Ajustes → 📧 E-mails para o dono</b>: coloque o e-mail, salve e toque em <b>Enviar e-mail de teste</b>.</p>
+  <div class="passo"><div class="n">📊</div><div><h3>Resumo do dia — todo dia às 7h</h3>
+    <p>O dia anterior completo: faturamento, entradas e saídas, por forma de pagamento, por convênio, por funcionário, fechamentos de caixa com as diferenças (falta em vermelho), cancelamentos, caixas que ficaram abertos e pedidos esperando aprovação.</p></div></div>
+  <div class="passo"><div class="n">🔔</div><div><h3>Pedido de cancelamento — na hora</h3>
+    <p>Quem pediu, qual veículo, valor e motivo, com botão para abrir o sistema e aprovar. <b>Ative as notificações do app de e-mail</b> no celular para ser avisado mesmo com o sistema fechado.</p></div></div>
+  <div class="dica">O envio de e-mails é configurado uma única vez na entrega do sistema. Os dois avisos podem ser ligados ou desligados a qualquer momento.</div>
 </div>
 
-<div class="parte">
-  <h2>📧 E-mails do dono</h2>
-  <p class="sub">Em <b>⚙️ Ajustes → E-mails para o dono</b>: coloque o e-mail, salve e toque em <b>Enviar e-mail de teste</b>.</p>
-  <div class="passo"><div class="n">1</div><div><h3>Resumo do dia — todo dia às 7h</h3>
-    <p>Faturamento do dia anterior, entradas e saídas, por forma de pagamento, por convênio, por funcionário, fechamentos de caixa com as diferenças, cancelamentos e caixas que ficaram abertos.</p></div></div>
-  <div class="passo"><div class="n">2</div><div><h3>Pedido de cancelamento — na hora</h3>
-    <p>Quando um funcionário pede para cancelar, chega um e-mail com quem pediu, o carro, o valor e o motivo, e o botão para abrir o sistema e aprovar. Ative as notificações do app de e-mail no celular para ser avisado mesmo com o sistema fechado.</p></div></div>
+<!-- 13 -->
+<div class="parte quebra" id="s13">
+  <h2><span class="num">13.</span> Segurança e controle contra furto</h2>
+  <table>
+    <tr><th>Proteção</th><th>Como funciona</th></tr>
+    <tr><td><b>Valor calculado pelo sistema</b></td><td>Ninguém digita o preço. O horário da saída é o do servidor — mudar o relógio do celular não adianta.</td></tr>
+    <tr><td><b>Fechamento às cegas</b></td><td>O funcionário informa o que contou <b>antes</b> de ver o que o sistema esperava. Diferenças aparecem para o dono, por funcionário e por dia.</td></tr>
+    <tr><td><b>Cancelamento só com o dono</b></td><td>Nenhum funcionário apaga um registro. Pedidos ficam registrados mesmo quando recusados.</td></tr>
+    <tr><td><b>Tudo registrado</b></td><td>Entradas, saídas, sangrias, cancelamentos, mudanças de preço e de equipe — com nome, data e hora.</td></tr>
+    <tr><td><b>Ticket na entrada</b></td><td>Todo cliente recebe ticket. Veículo sem registro no sistema é fácil de perceber.</td></tr>
+    <tr><td><b>Convênios por funcionário</b></td><td>O Financeiro mostra quantos convênios grátis cada um deu — abuso aparece.</td></tr>
+    <tr><td><b>Acesso por cargo</b></td><td>Funcionário não vê relatórios, outros caixas nem a auditoria, e não muda preços.</td></tr>
+  </table>
+  <div class="alerta"><b>Celular perdido ou funcionário que saiu:</b> em <b>Ajustes → Equipe</b>, coloque como <b>Bloqueado</b>. O acesso acaba na hora.</div>
 </div>
 
-<div class="parte">
-  <h2>🛟 Problemas comuns</h2>
+<!-- 14 -->
+<div class="parte" id="s14">
+  <h2><span class="num">14.</span> Problemas comuns e perguntas</h2>
   <div class="duas">
-    <div class="passo"><div class="n">?</div><div><h3>"Sem internet" no topo</h3><p>Verifique o Wi-Fi ou use os dados do celular. Nada se perde: é só tentar de novo quando voltar.</p></div></div>
-    <div class="passo"><div class="n">?</div><div><h3>A tela parece antiga</h3><p>Feche o app e abra de novo. A versão aparece na aba <b>Caixa</b>, embaixo.</p></div></div>
-    <div class="passo"><div class="n">?</div><div><h3>Ticket não imprimiu</h3><p>Confira se a impressora está ligada e com papel. Supervisor, gerente ou dono podem tocar no <b>🖨</b> do carro para reimprimir.</p></div></div>
-    <div class="passo"><div class="n">?</div><div><h3>"Já está no pátio"</h3><p>Essa placa já tem entrada aberta. Procure-a no pátio antes de registrar de novo.</p></div></div>
+    <div class="passo"><div class="n">?</div><div><h3>Apareceu "Sem internet"</h3><p>Confira o Wi-Fi ou ligue os dados do celular e tente de novo. Nada do que já foi salvo se perde.</p></div></div>
+    <div class="passo"><div class="n">?</div><div><h3>A tela parece antiga</h3><p>Feche o app e abra de novo. O sistema se atualiza sozinho. A versão aparece na aba <b>Caixa</b>, embaixo.</p></div></div>
+    <div class="passo"><div class="n">?</div><div><h3>O ticket não saiu</h3><p>Impressora ligada, com papel e tampa fechada? Ela é a padrão do Windows? Abriu pelo atalho? Supervisor, gerente ou dono podem tocar no <b>🖨</b> do veículo para reimprimir.</p></div></div>
+    <div class="passo"><div class="n">?</div><div><h3>Abriu a janela de impressão</h3><p>O sistema foi aberto pelo Chrome comum. Clique em Imprimir (com a MP-4200 escolhida) ou feche e abra pelo atalho do balcão.</p></div></div>
+    <div class="passo"><div class="n">?</div><div><h3>"Abra o caixa antes de começar"</h3><p>Aba <b>Caixa</b> → <b>Abrir caixa</b>. Cada pessoa abre o seu.</p></div></div>
+    <div class="passo"><div class="n">?</div><div><h3>Registrei a placa errada</h3><p>Toque no <b>✕</b> do veículo, escreva o motivo e peça o cancelamento; registre de novo com a placa certa.</p></div></div>
+    <div class="passo"><div class="n">?</div><div><h3>Escolhi a forma de pagamento errada</h3><p>Peça o cancelamento da saída explicando ("era Pix, marquei dinheiro"). O dono aprova e registra corretamente.</p></div></div>
+    <div class="passo"><div class="n">?</div><div><h3>Funcionário novo</h3><p>Ele cria a conta no celular dele; o dono libera em <b>Ajustes → Equipe</b>.</p></div></div>
+    <div class="passo"><div class="n">?</div><div><h3>Mais de um aparelho ao mesmo tempo?</h3><p>Sim. PC do balcão, celulares da equipe e do dono — tudo atualiza junto em poucos segundos.</p></div></div>
+    <div class="passo"><div class="n">?</div><div><h3>Precisa pagar mensalidade?</h3><p>Não. O sistema roda em serviços gratuitos. Só não pode ficar mais de 7 dias seguidos sem ninguém usar (com uso diário, isso nunca acontece).</p></div></div>
   </div>
 </div>
 
-<footer>Dr. Valet Estacionamentos · drvalet.pages.dev</footer>
+<footer>Dr. Valet Estacionamentos · sistema em <b>drvalet.pages.dev</b></footer>
 </main>
 </body>
 </html>
