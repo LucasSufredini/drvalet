@@ -161,16 +161,21 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
     <p>Windows → <b>Configurações</b> → <b>Bluetooth e dispositivos</b> → <b>Impressoras e scanners</b> → clique na <b>MP-4200 TH</b> → <b>Definir como padrão</b>.</p>
     <p>Na mesma tela, abra <b>Preferências de impressão</b> e confira: papel <b>80 mm</b>, margens <b>mínimas</b> e <b>corte automático</b> (guilhotina) ligado.</p></div></div>
 
-  <div class="passo"><div class="n">3</div><div><h3>Criar o atalho "Dr. Valet" na área de trabalho</h3>
-    <p>É ele que faz o ticket sair <b>direto</b>, sem abrir a janela de impressão. O atalho <b>não é o sistema</b> — ele só abre o mesmo sistema (drvalet.pages.dev) numa janela própria, preparada para imprimir direto.</p>
-    <p><b>Jeito 1 — arquivo pronto:</b> copie o arquivo <b>Dr-Valet-Balcao.bat</b> para a área de trabalho e dê dois cliques nele para abrir o sistema.</p>
-    <p><b>Jeito 2 — criar na mão:</b> botão direito na área de trabalho → <b>Novo</b> → <b>Atalho</b> → cole a linha abaixo → <b>Avançar</b> → nome <b>Dr. Valet</b> → <b>Concluir</b>.</p>
-    <div class="cod">"C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk-printing --user-data-dir="C:\DrValet" --app=https://drvalet.pages.dev</div>
-    <div class="alerta">Se o Windows mostrar um aviso ao abrir o .bat, clique em <b>Mais informações → Executar assim mesmo</b>. Se o Chrome não estiver nesse caminho, use o Jeito 1 (o arquivo procura o Chrome sozinho e, se não achar, usa o Edge).</div></div></div>
+  <div class="passo"><div class="n">3</div><div><h3>Instalar o Dr. Valet no PC (ícone na área de trabalho)</h3>
+    <ol>
+      <li>No PC do balcão, abra no Chrome: <b>drvalet.pages.dev/Instalar-Dr-Valet.bat</b> — o arquivo baixa.</li>
+      <li>Se o Chrome avisar que o arquivo "pode ser perigoso", clique em <b>Manter</b>.</li>
+      <li>Abra a pasta <b>Downloads</b> e dê <b>dois cliques</b> em <b>Instalar-Dr-Valet</b>.</li>
+      <li>Se aparecer <b>"O Windows protegeu o computador"</b>, clique em <b>Mais informações</b> → <b>Executar assim mesmo</b>.</li>
+      <li>Uma janela preta mostra <b>PRONTO!</b> e o sistema abre sozinho.</li>
+    </ol>
+    <p>Pronto: o ícone <b>Dr. Valet</b>, com a logo, fica na <b>área de trabalho</b> e no <b>menu Iniciar</b>. Abra o sistema <b>sempre por ele</b> — ele já vem preparado para o ticket sair <b>direto</b> na impressora, sem a janela de impressão.</p>
+    <div class="alerta">Os avisos do Chrome e do Windows aparecem porque o instalador foi feito sob medida (não vem de uma loja de aplicativos). Ele só cria o ícone — não instala nada além disso.</div>
+    <p><b>Sem instalador também funciona:</b> abra <b>drvalet.pages.dev</b> no Chrome. A única diferença é que, ao imprimir, aparece a janela de impressão e é só clicar em <b>Imprimir</b>.</p></div></div>
 
   <div class="passo"><div class="n">4</div><div><h3>Primeira vez</h3>
-    <p>Abra pelo atalho, entre com a conta de quem trabalha no balcão e faça um teste: registre uma entrada com <b>Imprimir ticket</b> marcado. O ticket deve sair cortado, com a placa grande e o espaço do carimbo.</p>
-    <div class="dica">Use <b>sempre o atalho</b> no balcão. Se abrir pelo Chrome comum, funciona igual, mas a janela de impressão aparece e precisa clicar em <b>Imprimir</b>.</div>
+    <p>Abra pelo ícone, entre com a conta de quem trabalha no balcão e faça um teste: registre uma entrada com <b>Imprimir ticket</b> marcado. O ticket deve sair cortado, com a placa grande e o espaço do carimbo.</p>
+    <div class="dica">Use <b>sempre o ícone Dr. Valet</b> no balcão. Se abrir pelo Chrome comum, funciona igual, mas a janela de impressão aparece e precisa clicar em <b>Imprimir</b>.</div>
     <p><b>Se sair muito papel em branco</b> depois do ticket: nas Preferências da impressora, procure a opção de ajustar o papel ao conteúdo (ou crie um tamanho de papel de 80 × 120 mm).</p></div></div>
 </div>
 
@@ -350,8 +355,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
   <div class="duas">
     <div class="passo"><div class="n">?</div><div><h3>Apareceu "Sem internet"</h3><p>Confira o Wi-Fi ou ligue os dados do celular e tente de novo. Nada do que já foi salvo se perde.</p></div></div>
     <div class="passo"><div class="n">?</div><div><h3>A tela parece antiga</h3><p>Feche o app e abra de novo. O sistema se atualiza sozinho. A versão aparece na aba <b>Caixa</b>, embaixo.</p></div></div>
-    <div class="passo"><div class="n">?</div><div><h3>O ticket não saiu</h3><p>Impressora ligada, com papel e tampa fechada? Ela é a padrão do Windows? Abriu pelo atalho? Supervisor, gerente ou dono podem tocar no <b>🖨</b> do veículo para reimprimir.</p></div></div>
-    <div class="passo"><div class="n">?</div><div><h3>Abriu a janela de impressão</h3><p>O sistema foi aberto pelo Chrome comum. Clique em Imprimir (com a MP-4200 escolhida) ou feche e abra pelo atalho do balcão.</p></div></div>
+    <div class="passo"><div class="n">?</div><div><h3>O ticket não saiu</h3><p>Impressora ligada, com papel e tampa fechada? Ela é a padrão do Windows? Abriu pelo ícone Dr. Valet? Supervisor, gerente ou dono podem tocar no <b>🖨</b> do veículo para reimprimir.</p></div></div>
+    <div class="passo"><div class="n">?</div><div><h3>Abriu a janela de impressão</h3><p>O sistema foi aberto pelo Chrome comum. Clique em Imprimir (com a MP-4200 escolhida) ou feche e abra pelo ícone Dr. Valet.</p></div></div>
     <div class="passo"><div class="n">?</div><div><h3>"Abra o caixa antes de começar"</h3><p>Aba <b>Caixa</b> → <b>Abrir caixa</b>. Cada pessoa abre o seu.</p></div></div>
     <div class="passo"><div class="n">?</div><div><h3>Registrei a placa errada</h3><p>Toque no <b>✕</b> do veículo, escreva o motivo e peça o cancelamento; registre de novo com a placa certa.</p></div></div>
     <div class="passo"><div class="n">?</div><div><h3>Escolhi a forma de pagamento errada</h3><p>Peça o cancelamento da saída explicando ("era Pix, marquei dinheiro"). O dono aprova e registra corretamente.</p></div></div>
