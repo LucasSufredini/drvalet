@@ -158,6 +158,29 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 </div>
 
 <div class="parte">
+  <h2>🖨️ PC do balcão (impressora térmica)</h2>
+  <p class="sub">Faz o ticket sair direto na impressora, sem abrir a janela de impressão. Fazer uma vez só.</p>
+  <div class="passo"><div class="n">1</div><div><h3>Deixar a térmica como impressora padrão</h3>
+    <p>Windows: <b>Configurações → Impressoras</b> → escolha a térmica → <b>Definir como padrão</b>. Nas <b>Preferências de impressão</b> dela, deixe o papel em <b>80 mm</b> (ou 58 mm) e margens mínimas.</p></div></div>
+  <div class="passo"><div class="n">2</div><div><h3>Criar o atalho "Dr. Valet" na área de trabalho</h3>
+    <p>Clique com o botão direito na área de trabalho → <b>Novo → Atalho</b> → cole isto e avance:</p>
+    <p style="font:12px monospace;background:rgba(127,127,127,.12);padding:8px;border-radius:6px;word-break:break-all">"C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk-printing --user-data-dir="C:\DrValet" --app=https://drvalet.pages.dev</p>
+    <p>Dê o nome <b>Dr. Valet</b>. (Ou use o arquivo <b>Dr-Valet-Balcao.bat</b>, que faz o mesmo.)</p></div></div>
+  <div class="passo"><div class="n">3</div><div><h3>Usar sempre por esse atalho</h3>
+    <p>Abra o sistema pelo atalho e entre com a sua conta (só na primeira vez). A partir daí o ticket sai direto ao registrar a entrada.</p>
+    <div class="alerta">Se abrir o sistema pelo Chrome normal, a janela de impressão volta a aparecer — é só usar o atalho.</div></div></div>
+</div>
+
+<div class="parte">
+  <h2>📧 E-mails do dono</h2>
+  <p class="sub">Em <b>⚙️ Ajustes → E-mails para o dono</b>: coloque o e-mail, salve e toque em <b>Enviar e-mail de teste</b>.</p>
+  <div class="passo"><div class="n">1</div><div><h3>Resumo do dia — todo dia às 7h</h3>
+    <p>Faturamento do dia anterior, entradas e saídas, por forma de pagamento, por convênio, por funcionário, fechamentos de caixa com as diferenças, cancelamentos e caixas que ficaram abertos.</p></div></div>
+  <div class="passo"><div class="n">2</div><div><h3>Pedido de cancelamento — na hora</h3>
+    <p>Quando um funcionário pede para cancelar, chega um e-mail com quem pediu, o carro, o valor e o motivo, e o botão para abrir o sistema e aprovar. Ative as notificações do app de e-mail no celular para ser avisado mesmo com o sistema fechado.</p></div></div>
+</div>
+
+<div class="parte">
   <h2>🛟 Problemas comuns</h2>
   <div class="duas">
     <div class="passo"><div class="n">?</div><div><h3>"Sem internet" no topo</h3><p>Verifique o Wi-Fi ou use os dados do celular. Nada se perde: é só tentar de novo quando voltar.</p></div></div>

@@ -92,6 +92,11 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
 .papel{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--pri);color:#fff;font-weight:700;text-transform:uppercase}
 @media (max-width:600px){nav button{font-size:14px;padding:12px 6px} main{padding:12px} .card{padding:14px} header{padding-left:12px;padding-right:12px} .logo{height:38px} #relogio{display:none}}
+.graf{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:4px}
+.graf .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;height:100%}
+.graf .bar i{display:block;width:100%;max-width:38px;background:var(--pri);border-radius:4px 4px 0 0;min-height:2px}
+.graf .bar b{font-size:10px;color:var(--muted);white-space:nowrap;font-weight:600;margin-bottom:2px}
+.graf .bar span{font-size:10px;color:var(--muted);margin-top:4px;white-space:nowrap}
 .conv-row{display:grid;grid-template-columns:2fr 1fr auto auto;gap:8px;align-items:center;margin-bottom:8px}
 /* impressão térmica */
 #print{display:none}
@@ -223,7 +228,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <button class="b d big" id="bFechar">Fechar caixa</button>
   </div>
   <div class="card" style="margin-top:16px">
-    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:11px">Versão do app: 15 · <a href="guia.html" style="color:inherit">📖 Guia rápido</a></div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
+    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:11px">Versão do app: 16 · <a href="guia.html" style="color:inherit">📖 Guia rápido</a></div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
   </div>
 </section>
 
@@ -245,6 +250,10 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   </div>
   <div class="card"><h2>🟢 Caixas abertos agora (ao vivo)</h2><div id="rAbertos"></div></div>
   <div class="kpis" id="rKpis"></div>
+  <div class="row2">
+    <div class="card"><h2 id="g1t">📈 Faturamento</h2><div id="g1"></div></div>
+    <div class="card"><h2>🕒 Entradas por horário</h2><div id="g2"></div></div>
+  </div>
   <div class="row2">
     <div class="card"><h2>Por forma de pagamento</h2><table><thead><tr><th>Forma</th><th class="n">Qtd</th><th class="n">Valor</th></tr></thead><tbody id="rPag"></tbody></table></div>
     <div class="card"><h2>Por convênio</h2><table><thead><tr><th>Convênio</th><th class="n">Qtd</th><th class="n">Valor</th></tr></thead><tbody id="rConv"></tbody></table></div>
@@ -278,6 +287,14 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <p class="mut">"Horas grátis" = quantas horas o convênio paga. Marque "Tudo grátis" para não cobrar nada.</p>
     <div id="cConvs"></div>
     <button type="button" class="b sm" id="bAddConv">+ Adicionar convênio</button>
+  </div>
+  <div class="card">
+    <h2>📧 E-mails para o dono</h2>
+    <label>E-mail que recebe os avisos</label><input id="cEmail" type="email" placeholder="diego@exemplo.com" autocomplete="email">
+    <label style="display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--text)"><input type="checkbox" id="cEmailResumo"> Resumo do dia, todo dia às 7h (faturamento, caixas, diferenças, cancelamentos)</label>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:8px;color:var(--text)"><input type="checkbox" id="cEmailPedidos"> Avisar na hora quando alguém pedir cancelamento</label>
+    <div class="row" style="margin-top:12px"><button type="button" class="b sm" id="bTesteEmail">Enviar e-mail de teste</button><button type="button" class="b sm" id="bTesteResumo">Enviar resumo de hoje agora</button></div>
+    <p class="mut" style="margin:8px 0 0">Salve os ajustes antes de testar.</p>
   </div>
   <button class="b p big">Salvar ajustes</button>
   </form>
@@ -655,6 +672,32 @@ async function renderResumo() {
       .map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v}</b></div>`).join('');
   } catch (e) { toast(traduz(e.message), 'err'); }
 }
+function grafico(itens, fmt, mostrarValor) {
+  const max = Math.max(1, ...itens.map(x => x.v));
+  if (!itens.some(x => x.v > 0)) return '<div class="empty">Sem movimento no período</div>';
+  return '<div class="graf">' + itens.map(x => `<div class="bar" title="${esc(x.r)}: ${fmt(x.v)}">${mostrarValor && x.v ? `<b>${fmt(x.v)}</b>` : ''}<i style="height:${Math.round(x.v / max * 100)}%"></i><span>${x.l ?? ''}</span></div>`).join('') + '</div>';
+}
+function desenharGraficos(sai, ents) {
+  const de = new Date($('rDe').value + 'T00:00:00'), ate = new Date($('rAte').value + 'T00:00:00');
+  const dias = Math.round((ate - de) / 864e5) + 1;
+  const curto = v => v >= 1000 ? 'R$' + (v / 1000).toFixed(1).replace('.', ',') + 'k' : 'R$' + Math.round(v);
+  if (dias <= 1) {
+    $('g1t').textContent = '📈 Faturamento por hora';
+    const h = Array.from({ length: 24 }, (_, i) => ({ r: i + 'h', l: i % 3 === 0 ? i + 'h' : '', v: 0 }));
+    sai.forEach(m => h[new Date(m.saida).getHours()].v += +m.valor);
+    $('g1').innerHTML = grafico(h, R, false);
+  } else {
+    $('g1t').textContent = '📈 Faturamento por dia';
+    const n = Math.min(dias, 62), lista = [], idx = {};
+    for (let i = 0; i < n; i++) { const d = new Date(de); d.setDate(d.getDate() + i); const k = d.toDateString(); idx[k] = lista.length;
+      lista.push({ r: d.toLocaleDateString('pt-BR'), l: n <= 14 || i % Math.ceil(n / 10) === 0 ? d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '', v: 0 }); }
+    sai.forEach(m => { const k = new Date(m.saida).toDateString(); if (idx[k] != null) lista[idx[k]].v += +m.valor; });
+    $('g1').innerHTML = grafico(lista, curto, n <= 14);
+  }
+  const hs = Array.from({ length: 24 }, (_, i) => ({ r: i + 'h', l: i % 3 === 0 ? i + 'h' : '', v: 0 }));
+  ents.forEach(m => hs[new Date(m.entrada).getHours()].v++);
+  $('g2').innerHTML = grafico(hs, v => v + ' veíc.', false);
+}
 async function renderFin() {
   if (!me) return;
   if (!gestor()) return renderResumo();
@@ -691,6 +734,7 @@ async function renderFin() {
     $('rKpis').innerHTML = [['Veículos que entraram', ent], ['Veículos que saíram', sai.length], ['Faturamento', R(fat)], ['Ticket médio', R(sai.length ? fat / sai.length : 0)], ['Permanência média', dur(tm)], ['Saídas com convênio', conv], ['Saídas sem convênio', sai.length - conv], ['Cancelamentos', canc], ['No pátio agora', patio.length]]
       .map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v}</b></div>`).join('');
     const agrupa = (arr, f) => { const o = {}; arr.forEach(m => { const k = f(m); o[k] = o[k] || { q: 0, v: 0 }; o[k].q++; o[k].v += +m.valor; }); return o; };
+    desenharGraficos(sai, mv.filter(m => m.entrada >= a && m.entrada <= b && !m.cancelado));
     const pg = agrupa(sai, m => m.pagamento);
     $('rPag').innerHTML = Object.entries(pg).map(([k, o]) => `<tr><td>${PAGTOS[k] || k}</td><td class="n">${o.q}</td><td class="n">${R(o.v)}</td></tr>`).join('') + `<tr><td><b>Total</b></td><td class="n"><b>${sai.length}</b></td><td class="n"><b>${R(fat)}</b></td></tr>`;
     const cv = agrupa(sai, m => m.convenio || 'Sem convênio');
@@ -723,10 +767,13 @@ function convRow(c = { nome: '', horas_gratis: 1, gratis: false }) {
    <label style="display:flex;gap:4px;align-items:center;margin:0;white-space:nowrap"><input type="checkbox" class="cvG" ${c.gratis ? 'checked' : ''}> Tudo grátis</label><button type="button" class="b sm d">✕</button>`;
   d.querySelector('button').onclick = () => d.remove(); return d;
 }
+const testeEmail = (tipo, btn) => ocupado(btn, async () => { const r = await rpc('testar_email', { p_tipo: tipo }); toast(r === 'enviado' ? 'Enviado! Confira a caixa de entrada (e o spam) em 1 minuto.' : r, r === 'enviado' ? 'ok' : 'err'); });
+$('bTesteEmail').onclick = () => testeEmail('teste', $('bTesteEmail'));
+$('bTesteResumo').onclick = () => testeEmail('resumo', $('bTesteResumo'));
 $('bAddConv').onclick = () => $('cConvs').appendChild(convRow());
 async function renderCfg() {
   if (me?.papel !== 'dono' || !cfg) return;
-  const c = cfg; $('cCarro').value = c.hora_carro; $('cMoto').value = c.hora_moto; $('cTol').value = c.tolerancia; $('cFra').value = c.fracao_min; $('cTeto').value = c.teto; $('cPapel').value = c.papel_mm;
+  const c = cfg; $('cCarro').value = c.hora_carro; $('cMoto').value = c.hora_moto; $('cTol').value = c.tolerancia; $('cFra').value = c.fracao_min; $('cTeto').value = c.teto; $('cPapel').value = c.papel_mm; $('cEmail').value = c.email_dono || ''; $('cEmailResumo').checked = c.email_resumo !== false; $('cEmailPedidos').checked = c.email_pedidos !== false;
   $('cConvs').innerHTML = '<div class="conv-row mut" style="font-size:12px"><span>Nome</span><span>Horas grátis</span><span></span><span></span></div>';
   (c.convenios || []).forEach(x => $('cConvs').appendChild(convRow(x)));
   $('cSim').innerHTML = 'Exemplos com a tabela salva: ' + [7, 8, 67, 68, 127, 128, 187].map(m => `<b>${dur(m)}</b> = ${R(calc(m, 'carro', null))}`).join(' · ') + ' · <b>moto 2h</b> = ' + R(calc(120, 'moto', null));
@@ -741,7 +788,7 @@ $('fCfg').onsubmit = e => {
   e.preventDefault();
   const convs = [...document.querySelectorAll('#cConvs .conv-row')].filter(r => r.querySelector('.cvN')).map(r => ({ nome: r.querySelector('.cvN').value.trim(), horas_gratis: +r.querySelector('.cvH').value || 0, gratis: r.querySelector('.cvG').checked })).filter(c => c.nome);
   ocupado(e.submitter, async () => {
-    cfg = await rpc('salvar_config', { p: { tolerancia: +$('cTol').value, fracao_min: +$('cFra').value, hora_carro: +$('cCarro').value, hora_moto: +$('cMoto').value, teto: +$('cTeto').value, papel_mm: +$('cPapel').value, convenios: convs }, p_pin: '' });
+    cfg = await rpc('salvar_config', { p: { tolerancia: +$('cTol').value, fracao_min: +$('cFra').value, hora_carro: +$('cCarro').value, hora_moto: +$('cMoto').value, teto: +$('cTeto').value, papel_mm: +$('cPapel').value, convenios: convs, email_dono: $('cEmail').value.trim(), email_resumo: $('cEmailResumo').checked, email_pedidos: $('cEmailPedidos').checked }, p_pin: '' });
     toast('Ajustes salvos', 'ok'); await refresh(); renderCfg();
   });
 };
