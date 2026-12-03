@@ -13,12 +13,12 @@
 <style>
 :root{
   --bg:#f4f5f7;--card:#fff;--text:#1b1f24;--muted:#6a737d;--line:#e1e4e8;
-  --pri:#e30613;--pri-t:#fff;--ok:#1a7f37;--warn:#b7791f;--err:#b4000c;--chip:#eef1f4;--head:#2d2d2d;
+  --pri:#e30613;--pri-txt:#c8050f;--pri-t:#fff;--ok:#1a7f37;--warn:#b7791f;--err:#b4000c;--chip:#eef1f4;--head:#2d2d2d;
   --pw:72mm;
 }
 @media (prefers-color-scheme: dark){
   :root{--bg:#121212;--card:#1c1c1c;--text:#eee;--muted:#9a9a9a;--line:#333;
-  --pri:#ff2a36;--ok:#3fb950;--warn:#d29922;--err:#ff6b6b;--chip:#2a2a2a;--head:#0a0a0a;}
+  --pri:#e30613;--pri-txt:#ff6b72;--ok:#3fb950;--warn:#d29922;--err:#ff6b6b;--chip:#2a2a2a;--head:#0a0a0a;}
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -30,21 +30,24 @@ header .esp{flex:1}
 #relogio{font-variant-numeric:tabular-nums;font-weight:600}
 nav{display:flex;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
 nav button{flex:1;border:0;background:none;padding:14px 10px;font-size:15px;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
-nav button.on{color:var(--pri);border-color:var(--pri);font-weight:600}
+nav button.on{color:var(--pri-txt);border-color:var(--pri);font-weight:600}
 main{max-width:1000px;margin:0 auto;padding:16px}
 section{display:none}section.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
 h2{font-size:16px;margin:0 0 12px}
 label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
 input,select{width:100%;padding:12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
-input[type=checkbox]{width:auto}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--pri);flex:none}
 .placa-in{font-size:26px;text-transform:uppercase;letter-spacing:3px;font-weight:700;text-align:center}
 .row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
 button.b{padding:12px 18px;font-size:16px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--text);cursor:pointer;font-weight:600}
 button.p{background:var(--pri);color:var(--pri-t);border-color:var(--pri)}
+a.b{color:var(--text);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 button.d{background:none;color:var(--err);border-color:var(--err)}
 button.big{width:100%;padding:16px;font-size:18px}
-button.sm{padding:6px 10px;font-size:13px}
+button.sm{padding:8px 12px;font-size:14px;min-height:40px}
+@media (pointer:coarse){button.sm{min-height:44px}}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 button:disabled{opacity:.5;cursor:wait}
 .seg{display:flex;gap:8px}.seg button{flex:1;padding:12px;font-size:16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text);font-weight:700;cursor:pointer}
 .seg button.on{border-color:var(--pri);background:var(--pri);color:#fff}
@@ -55,7 +58,7 @@ button:disabled{opacity:.5;cursor:wait}
 .mut{color:var(--muted);font-size:13px}
 .val{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--text)}
-.tag.w{background:var(--warn);color:#fff}.tag.e{background:var(--err);color:#fff}.tag.o{background:var(--ok);color:#fff}
+.tag.w{background:#f5c451;color:#3a2a00}.tag.e{background:#b4000c;color:#fff}.tag.o{background:#1a7f37;color:#fff}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
 .kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
@@ -196,7 +199,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
       <h2 style="margin:0">No pátio agora: <span id="qPatio">0</span></h2>
-      <input id="busca" placeholder="🔍 Buscar placa..." style="max-width:220px">
+      <input id="busca" placeholder="🔍 Buscar placa..." aria-label="Buscar placa no pátio" style="max-width:220px">
     </div>
     <div id="lPatio" class="grid"></div>
   </div>
@@ -228,7 +231,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <button class="b d big" id="bFechar">Fechar caixa</button>
   </div>
   <div class="card" style="margin-top:16px">
-    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:11px">Versão do app: 16 · <a href="guia.html" style="color:inherit">📖 Guia rápido</a></div></div><button class="b" id="bSair" style="flex:none">Sair da conta</button></div>
+    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:12px">Versão do app: 17</div></div></div>
+    <div class="row" style="margin-top:12px"><a class="b" href="guia.html" style="text-align:center;text-decoration:none">📖 Manual do sistema</a><button class="b" id="bTrocarSenha" type="button">🔑 Trocar minha senha</button><button class="b d" id="bSair" type="button">Sair da conta</button></div>
   </div>
 </section>
 
@@ -419,8 +423,20 @@ function pedirNovaSenha() {
     fecharDlg(); toast('Senha alterada!', 'ok'); history.replaceState(null, '', location.pathname); await iniciar();
   }); };
 }
-$('bSair').onclick = async () => { await sb.auth.signOut(); location.reload(); };
-$('bPendSair').onclick = $('bSair').onclick;
+async function sair() { await sb.auth.signOut(); location.reload(); }
+$('bSair').onclick = async () => {
+  const msg = caixa ? 'Seu caixa continua ABERTO. Se for embora, feche o caixa antes. Sair mesmo assim?' : 'Sair da sua conta neste aparelho?';
+  if (await confirmar('Sair da conta', msg, 'Sair')) sair();
+};
+$('bPendSair').onclick = sair;
+$('bTrocarSenha').onclick = () => pedirNovaSenha();
+function confirmar(titulo, texto, botao = 'Confirmar', perigo = false) {
+  return new Promise(res => {
+    abrirDlg(`<h3>${esc(titulo)}</h3><p>${texto}</p><div class="acts"><button type="button" class="b" id="cfN">Voltar</button><button type="button" class="b ${perigo ? 'd' : 'p'}" id="cfS">${esc(botao)}</button></div>`);
+    $('cfN').onclick = () => { fecharDlg(); res(false); };
+    $('cfS').onclick = () => { fecharDlg(); res(true); };
+  });
+}
 $('bPendRef').onclick = () => iniciar();
 
 async function iniciar() {
@@ -557,7 +573,7 @@ $('fSangria').onsubmit = e => {
   ocupado(e.submitter, async () => { await rpc('registrar_sangria', { p_valor: +$('iSangV').value, p_motivo: $('iSangM').value.trim() }); e.target.reset(); toast('Sangria registrada', 'ok'); await refresh(); });
 };
 function abrirFechamento(cxDono) {
-  abrirDlg(`<h3>${cxDono ? 'Fechar caixa de ' + esc(cxDono.operador_nome) : 'Fechamento de caixa'}</h3><p class="mut">Conte o dinheiro da gaveta e confira os totais da maquininha e do Pix. Digite o que você <b>contou</b> — o sistema só mostra a conferência depois.</p>
+  abrirDlg(`<h3>${cxDono ? 'Fechar caixa de ' + esc(cxDono.operador_nome) : 'Fechamento de caixa'}</h3><p class="mut">Conte o dinheiro da gaveta e confira os totais da maquininha e do Pix. Digite o que você <b>contou</b> — o sistema só mostra a conferência depois.</p><p class="tag w" style="display:block;border-radius:8px;padding:6px 10px">Confira antes de confirmar: depois de fechado, o caixa não pode ser alterado.</p>
    <form id="fFech">
    <label>💵 Dinheiro na gaveta (com o fundo de troco)</label><input id="fD" type="number" step="0.01" min="0" inputmode="decimal" required>
    <label style="margin-top:8px">📱 Pix recebido</label><input id="fP" type="number" step="0.01" min="0" inputmode="decimal" required>
@@ -640,7 +656,7 @@ function renderPatio() {
     return `<div class="carro ${mn > c.fracao_min + c.tolerancia ? 'alerta' : ''}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pl">${m.tipo === 'moto' ? '🏍️' : '🚗'} ${esc(m.placa)}</span>${tag}</div>
      <div class="mut">${esc(m.modelo) || '&nbsp;'}</div><div class="mut">Entrou ${hm(m.entrada)} · há ${dur(mn)} · ${esc(m.op_entrada_nome || '')}</div>
      <div class="val">${R(v)} <span class="mut">sem convênio</span></div>
-     <div class="acoes"><button class="b p" onclick="abrirSaida('${m.id}')">Saída</button>${autoriza() ? `<button class="b ic" title="Reimprimir ticket" onclick="imprimir(ticketEntrada(patio.find(x=>x.id==='${m.id}')))">🖨</button>` : ''}${pend.has(m.id) ? '' : `<button class="b d ic" title="Cancelar entrada" onclick="cancelar('${m.id}')">✕</button>`}</div>${pend.has(m.id) ? '<span class="tag w">⏳ cancelamento aguardando o dono</span>' : ''}</div>`;
+     <div class="acoes"><button class="b p" onclick="abrirSaida('${m.id}')">Saída</button>${autoriza() ? `<button class="b ic" title="Reimprimir ticket" aria-label="Reimprimir ticket" onclick="imprimir(ticketEntrada(patio.find(x=>x.id==='${m.id}')))">🖨</button>` : ''}${pend.has(m.id) ? '' : `<button class="b d ic" title="Pedir cancelamento da entrada" aria-label="Pedir cancelamento da entrada" onclick="cancelar('${m.id}')">✕</button>`}</div>${pend.has(m.id) ? '<span class="tag w">⏳ cancelamento aguardando o dono</span>' : ''}</div>`;
   }).join('') : `<div class="empty">Nenhum veículo no pátio</div>`;
   $('lSaidas').innerHTML = saidas.length ? saidas.map(m => `<div class="li ${m.cancelado ? 'canc' : ''}"><div class="l"><b>${m.tipo === 'moto' ? '🏍️' : '🚗'} ${esc(m.placa)}</b> <span class="mut">${hm(m.entrada)} → ${hm(m.saida)} · ${dur(m.minutos)}</span>
     <div class="mut">${m.convenio ? 'Convênio ' + esc(m.convenio) + (m.valor > 0 ? ' · ' + PAGTOS[m.pagamento] : '') : PAGTOS[m.pagamento] || ''}</div></div>
@@ -781,8 +797,17 @@ async function renderCfg() {
   if (error) { toast(traduz(error.message), 'err'); return; }
   $('cEquipe').innerHTML = data.map(p => `<div class="li" style="align-items:center"><div class="l"><b>${esc(p.nome)}</b>${p.id === me.id ? ' (você)' : ''}${p.papel === 'pendente' ? ' <span class="tag w">aguardando</span>' : ''}<div class="mut">Desde ${new Date(p.criado).toLocaleDateString('pt-BR')}</div></div>
     <div class="r">${p.id === me.id ? `<span class="papel">${PAPEIS[p.papel]}</span>` :
-    `<select data-u="${p.id}" style="padding:8px;width:150px">${Object.entries(PAPEIS).map(([k, n]) => `<option value="${k}" ${p.papel === k ? 'selected' : ''}>${n}</option>`).join('')}</select>`}</div></div>`).join('');
-  document.querySelectorAll('[data-u]').forEach(s => s.onchange = () => ocupado(s, async () => { const u = await rpc('definir_papel', { p_user: s.dataset.u, p_papel: s.value }); toast(`${u.nome}: ${PAPEIS[u.papel]}`, 'ok'); }));
+    `<select data-u="${p.id}" aria-label="Acesso de ${esc(p.nome)}" style="padding:10px;width:160px;min-height:44px">${Object.entries(PAPEIS).map(([k, n]) => `<option value="${k}" ${p.papel === k ? 'selected' : ''}>${n}</option>`).join('')}</select>`}</div></div>`).join('');
+  document.querySelectorAll('[data-u]').forEach(s => {
+    s.dataset.atual = s.value;
+    s.onchange = async () => {
+      const nome = s.closest('.li').querySelector('b').innerText, novo = s.value;
+      const aviso = novo === 'dono' ? '<br><b>Atenção:</b> Dono tem acesso a TUDO (preços, equipe, financeiro).' : novo === 'bloqueado' ? '<br>A pessoa perde o acesso na hora. O histórico dela continua salvo.' : '';
+      if (!await confirmar('Mudar acesso', `Mudar <b>${esc(nome)}</b> para <b>${PAPEIS[novo]}</b>?${aviso}`, 'Mudar', novo === 'bloqueado' || novo === 'dono')) { s.value = s.dataset.atual; return; }
+      await ocupado(s, async () => { const u = await rpc('definir_papel', { p_user: s.dataset.u, p_papel: novo }); s.dataset.atual = novo; toast(`${u.nome}: ${PAPEIS[u.papel]}`, 'ok'); });
+      if (s.value !== s.dataset.atual) s.value = s.dataset.atual;
+    };
+  });
 }
 $('fCfg').onsubmit = e => {
   e.preventDefault();
