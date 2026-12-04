@@ -348,7 +348,8 @@ button.it:hover{background:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"></script>
 <script src="modelos.js"></script>
 <script>
-const VERSAO = '2.2';
+const VERSAO = '2.3';
+const MENSALISTAS = false; // o dono controla os mensalistas fora do sistema; true mostra a área de novo
 const SB_URL = 'https://xmomkqhhojrkmobsyppz.supabase.co';
 const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
 const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
@@ -466,7 +467,7 @@ const ITENS = () => [
 function montarNav() {
   const dot = pedidos.length && ehDono();
   $('bNav').innerHTML = ITENS().filter(x => x[0] !== 'mens').map(([k, ic, n]) => `<button data-t="${k}" class="${aba === k || (k === 'mais' && aba === 'adm') || (k === 'patio' && aba === 'mens') ? 'on' : ''}" aria-label="${n}"><i class="ti ${ic}" aria-hidden="true"></i>${n}${k === 'patio' && dot ? '<span class="dot"></span>' : ''}</button>`).join('');
-  $('sideNav').innerHTML = ITENS().map(([k, ic, n]) => `<button data-t="${k}" class="${aba === k || (k === 'mais' && aba === 'adm') ? 'on' : ''}"><i class="ti ${ic}" aria-hidden="true"></i>${n === 'Ajustes' ? 'Configurações' : n}${k === 'patio' && dot ? '<span class="dot"></span>' : ''}</button>`).join('');
+  $('sideNav').innerHTML = ITENS().filter(x => MENSALISTAS || x[0] !== 'mens').map(([k, ic, n]) => `<button data-t="${k}" class="${aba === k || (k === 'mais' && aba === 'adm') ? 'on' : ''}"><i class="ti ${ic}" aria-hidden="true"></i>${n === 'Ajustes' ? 'Configurações' : n}${k === 'patio' && dot ? '<span class="dot"></span>' : ''}</button>`).join('');
   document.querySelectorAll('#bNav button,#sideNav button').forEach(b => b.onclick = () => ir(b.dataset.t));
   if (me) $('sideMe').innerHTML = `<span class="avatar" style="width:38px;height:38px;font-size:1rem">${esc((me.nome || '?')[0].toUpperCase())}</span><span style="text-align:left;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(me.nome)}</b><small class="mut">${PAPEIS[me.papel]}</small></span>`;
 }
@@ -719,8 +720,8 @@ let MENS = [], MF = 'todos';
 const fmtD = v => new Date(v + 'T00:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 function diasPara(v) { const a = new Date(v + 'T00:00:00'), h = new Date(); h.setHours(0, 0, 0, 0); return Math.round((a - h) / 864e5); }
 function emDia(ms) { return diasPara(ms.vence) + (+(cfg && cfg.mensal_carencia) || 0) >= 0; }
-function mensDaPlaca(pl) { if (!pl || pl.length < 3) return null; return MENS.filter(x => x.ativo && (x.placas || []).some(p => p === pl || p.endsWith(pl) || (p.length >= 3 && pl.endsWith(p)))).sort((a, b) => b.vence.localeCompare(a.vence))[0] || null; }
-function cobrancaMens(m) { const ms = (m.mensalista && MENS.find(x => x.id === m.mensalista && x.ativo)) || mensDaPlaca(m.placa); if (!ms) return null; return { ms, isento: emDia(ms) || (cfg.mensal_vencido || 'avisar') === 'avisar' }; }
+function mensDaPlaca(pl) { if (!MENSALISTAS || !pl || pl.length < 3) return null; return MENS.filter(x => x.ativo && (x.placas || []).some(p => p === pl || p.endsWith(pl) || (p.length >= 3 && pl.endsWith(p)))).sort((a, b) => b.vence.localeCompare(a.vence))[0] || null; }
+function cobrancaMens(m) { if (!MENSALISTAS) return null; const ms = (m.mensalista && MENS.find(x => x.id === m.mensalista && x.ativo)) || mensDaPlaca(m.placa); if (!ms) return null; return { ms, isento: emDia(ms) || (cfg.mensal_vencido || 'avisar') === 'avisar' }; }
 function statusMens(ms) {
   if (!ms.ativo) return ['', 'Inativo']; const d = diasPara(ms.vence);
   if (!emDia(ms)) return ['err', `Vencido há ${-d} dia${-d === 1 ? '' : 's'}`];
@@ -728,7 +729,7 @@ function statusMens(ms) {
   if (d <= 5) return ['warn', `Vence em ${d} dia${d === 1 ? '' : 's'}`]; return ['ok', 'Em dia até ' + fmtD(ms.vence).slice(0, 5)];
 }
 const somaMeses = (v, n) => { const d = new Date(v + 'T00:00:00'), dia = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(dia, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return iso(d); };
-$('bMens').onclick = () => ir('mens'); $('mensVoltar').onclick = () => ir('patio');
+$('bMens').onclick = () => ir('mens'); $('bMens').hidden = !MENSALISTAS; $('mensVoltar').onclick = () => ir('patio');
 $('mensBusca').oninput = () => renderMens(); $('bMensNovo').onclick = () => formMens(null);
 function renderMens() {
   if (!cfg) return;
@@ -1095,7 +1096,7 @@ async function renderFin(forcar) {
     $('finSub').textContent = 'Resumo de hoje';
     const r = resumo || {};
     el.innerHTML = `<div class="card"><div class="mut small">Faturamento de hoje</div><div class="num-xl">${R(r.faturamento)}</div><div class="mut small mt4">desde 00:00</div></div>
-      <div class="kpis mt12">${[['No pátio agora', r.no_patio], ['Entradas hoje', r.entradas], ['Saídas hoje', r.saidas], ['Com convênio', r.com_convenio], ['Sem convênio', r.sem_convenio], ['Cancelamentos', r.cancelamentos], ['Mensalidades hoje', R(r.mensalidades)]].map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v ?? 0}</b></div>`).join('')}</div>
+      <div class="kpis mt12">${[['No pátio agora', r.no_patio], ['Entradas hoje', r.entradas], ['Saídas hoje', r.saidas], ['Com convênio', r.com_convenio], ['Sem convênio', r.sem_convenio], ['Cancelamentos', r.cancelamentos]].concat(MENSALISTAS ? [['Mensalidades hoje', R(r.mensalidades)]] : []).map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v ?? 0}</b></div>`).join('')}</div>
       ${caixa ? '<button class="act" id="fnFech"><span class="ico red"><i class="ti ti-lock" aria-hidden="true"></i></span><span><b>Fechar meu caixa</b><small>Conferir e encerrar o turno</small></span><i class="ti ti-chevron-right chev" aria-hidden="true"></i></button>' : ''}`;
     if ($('fnFech')) $('fnFech').onclick = () => abrirFechamento(null);
     try { resumo = await rpc('resumo_dia', {}); } catch (e) {}
@@ -1171,7 +1172,7 @@ function desenharFin() {
     sai.forEach(m => { const k = m.op_saida_nome || '-'; ops[k] = ops[k] || { s: 0, g: 0, c: 0, v: 0 }; ops[k].s++; ops[k].v += +m.valor; if (m.convenio && +m.valor === 0) ops[k].g++; });
     canc.forEach(m => { const k = m.op_saida_nome || m.op_entrada_nome || '-'; ops[k] = ops[k] || { s: 0, g: 0, c: 0, v: 0 }; ops[k].c++; });
     T.innerHTML = `<div class="card"><div class="mut small">Faturamento</div><div class="num-xl">${R(fat)}</div><div class="mut small mt4">${sai.length} saída${sai.length === 1 ? '' : 's'} · ${g1t.toLowerCase()}${totMd ? ` · <b style="color:var(--text)">+ ${R(totMd)}</b> em ${mds.length} mensalidade${mds.length > 1 ? 's' : ''}` : ''}</div>${g1}</div>
-      <div class="kpis mt12">${[['Entradas', ents.length], ['Saídas', sai.length], ['Ticket médio', R(sai.length ? fat / sai.length : 0)], ['Permanência', dur(tm)], ['Com convênio', conv], ['Sem convênio', sai.length - conv], ['Cancelamentos', canc.length], ['No pátio agora', patio.length], ['Mensalidades', R(totMd)], ['Total com mensalidades', R(fat + totMd)]].map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v}</b></div>`).join('')}</div>
+      <div class="kpis mt12">${[['Entradas', ents.length], ['Saídas', sai.length], ['Ticket médio', R(sai.length ? fat / sai.length : 0)], ['Permanência', dur(tm)], ['Com convênio', conv], ['Sem convênio', sai.length - conv], ['Cancelamentos', canc.length], ['No pátio agora', patio.length]].concat(MENSALISTAS || totMd ? [['Mensalidades', R(totMd)], ['Total com mensalidades', R(fat + totMd)]] : []).map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v}</b></div>`).join('')}</div>
       <div class="sec-t"><span>Caixas abertos agora</span><span class="mut">ao vivo</span></div>
       <div class="list">${abertos.length ? abertos.map(c => { const s = { dinheiro: 0, pix: 0, credito: 0, debito: 0 }; D.movAb.filter(m => m.caixa_saida === c.id && s[m.pagamento] != null).forEach(m => s[m.pagamento] += +m.valor);
         const din = +c.fundo + s.dinheiro - (c.sangrias || []).reduce((x, y) => x + +y.valor, 0);
@@ -1228,7 +1229,7 @@ function renderMais() {
     <div class="grp">${sw('mTicket', 'ti-printer', 'Imprimir ticket na entrada', P.ticket)}${sw('mVibrar', 'ti-device-mobile-vibration', 'Vibrar ao confirmar', P.vibrar)}${sw('mSons', 'ti-volume', 'Sons', P.sons)}${sw('mTela', 'ti-device-mobile', 'Manter a tela ligada', P.tela, 'Útil no balcão')}</div>
     <div class="gtitle">Segurança</div>
     <div class="grp">${sw('mPin', 'ti-lock', 'Bloquear app com PIN', !!P.pin, 'Pede um PIN de 4 números ao abrir')}${opt('mSenha', 'ti-key', 'Trocar minha senha')}</div>
-    ${ehDono() ? `<div class="gtitle">Administração</div><div class="grp">${opt('aPrecos', 'ti-receipt-2', 'Preços e convênios', '', 'Também a regra do mensalista vencido')}${opt('aEquipe', 'ti-users', 'Equipe', '', 'Liberar acessos e cargos')}${opt('aEmails', 'ti-mail', 'E-mails do dono', '', 'Resumo diário e avisos')}${opt('aImp', 'ti-printer', 'Impressora')}</div>` : ''}
+    ${ehDono() ? `<div class="gtitle">Administração</div><div class="grp">${opt('aPrecos', 'ti-receipt-2', 'Preços e convênios', '', MENSALISTAS ? 'Também a regra do mensalista vencido' : '')}${opt('aEquipe', 'ti-users', 'Equipe', '', 'Liberar acessos e cargos')}${opt('aEmails', 'ti-mail', 'E-mails do dono', '', 'Resumo diário e avisos')}${opt('aImp', 'ti-printer', 'Impressora')}</div>` : ''}
     <div class="gtitle">Ajuda</div>
     <div class="grp">${opt('hManual', 'ti-book', 'Manual do sistema')}${opt('hInstalar', 'ti-download', 'Instalar o app')}${opt('hSobre', 'ti-info-circle', 'Sobre', 'Versão ' + VERSAO)}</div>
     <div class="grp mt16"><button class="opt dng" id="mSair"><i class="ti ti-logout" aria-hidden="true"></i><span class="grow">Sair da conta</span></button></div>
@@ -1275,18 +1276,18 @@ function abrirAdm(qual) {
   aba = 'adm'; document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === 's-adm')); montarNav(); window.scrollTo(0, 0);
   const B = $('admBody');
   if (qual === 'precos') {
-    $('admTit').textContent = 'Preços, convênios e mensalistas'; const c = cfg;
+    $('admTit').textContent = MENSALISTAS ? 'Preços, convênios e mensalistas' : 'Preços e convênios'; const c = cfg;
     B.innerHTML = `<form id="fPr"><div class="card"><div class="cta" style="margin:0"><div><label class="lbl" for="cCarro" style="margin-top:0">Carro · por hora</label><input class="inp" id="cCarro" type="number" step="0.01" min="0" value="${c.hora_carro}"></div><div><label class="lbl" for="cMoto" style="margin-top:0">Moto · por hora</label><input class="inp" id="cMoto" type="number" step="0.01" min="0" value="${c.hora_moto}"></div></div>
       <div class="cta" style="margin:0"><div><label class="lbl" for="cTol">Tolerância (min)</label><input class="inp" id="cTol" type="number" min="0" value="${c.tolerancia}"></div><div><label class="lbl" for="cFra">Cobrar a cada (min)</label><input class="inp" id="cFra" type="number" min="1" value="${c.fracao_min}"></div></div>
       <label class="lbl" for="cTeto">Valor máximo / diária (R$, 0 = sem)</label><input class="inp" id="cTeto" type="number" step="0.01" min="0" value="${c.teto}">
       <p class="mut small" style="margin:12px 2px 0">A tolerância vale a cada hora: com ${c.tolerancia} min, até ${c.fracao_min + +c.tolerancia} min cobra 1 hora.</p></div>
       <div class="sec-t"><span>Convênios</span><button type="button" class="lnk" id="cAdd">+ Adicionar</button></div>
       <div id="cConvs"></div>
-      <div class="sec-t"><span>Mensalistas</span></div>
+      <div ${MENSALISTAS ? '' : 'hidden'}><div class="sec-t"><span>Mensalistas</span></div>
       <div class="card"><span class="lbl" style="margin-top:0">Quando a mensalidade vence</span>
         <div class="seg" id="cMv">${[['avisar', 'Só avisar'], ['cobrar', 'Cobrar avulso'], ['bloquear', 'Bloquear']].map(([k, n]) => `<button type="button" data-v="${k}" class="${(c.mensal_vencido || 'avisar') === k ? 'on' : ''}">${n}</button>`).join('')}</div>
         <p class="mut small" id="cMvTxt" style="margin:10px 2px 0"></p>
-        <label class="lbl" for="cCar">Dias de tolerância depois do vencimento</label><input class="inp" id="cCar" type="number" min="0" max="31" value="${+c.mensal_carencia || 0}"></div>
+        <label class="lbl" for="cCar">Dias de tolerância depois do vencimento</label><input class="inp" id="cCar" type="number" min="0" max="31" value="${+c.mensal_carencia || 0}"></div></div>
       <button class="btn pri full mt16" id="cOk">Salvar</button></form>`;
     const linha = (cv = { nome: '', horas_gratis: 1, gratis: false }) => { const d = document.createElement('div'); d.className = 'card cv'; d.style.marginTop = '10px';
       d.innerHTML = `<div class="row"><input class="inp cvN" placeholder="Nome do convênio" value="${esc(cv.nome)}" aria-label="Nome do convênio"><button type="button" class="ibtn cvX" aria-label="Remover convênio" style="background:var(--err-bg);color:var(--err);flex:none"><i class="ti ti-trash" aria-hidden="true"></i></button></div>

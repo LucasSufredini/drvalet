@@ -72,7 +72,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
     <text x="217" y="42" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="31" fill="#fff">T</text>
     <text x="58" y="66" font-family="Arial,sans-serif" font-size="18" fill="#fff" textLength="174" lengthAdjust="spacingAndGlyphs">estacionamentos</text>
   </svg>
-  <div class="t"><h1>Manual do sistema</h1><p>Versão 2.1 · tudo o que a equipe e o dono precisam saber</p></div>
+  <div class="t"><h1>Manual do sistema</h1><p>Versão 2.3 · tudo o que a equipe e o dono precisam saber</p></div>
   <a href="./">← Voltar ao sistema</a>
 </header>
 <main>
@@ -89,7 +89,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
   <li><a href="#telas">Conhecendo as telas</a></li>
   <li><a href="#rotina">Rotina do funcionário</a></li>
   <li><a href="#precos">Preços, tolerância e convênios</a></li>
-  <li><a href="#mensalistas">Mensalistas</a></li>
   <li><a href="#caixa">Caixa: abrir, sangria, fechar e histórico</a></li>
   <li><a href="#historico">Histórico de veículos</a></li>
   <li><a href="#cancelamentos">Cancelamentos</a></li>
@@ -103,7 +102,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 
 <div class="parte" id="o-que-e">
 <h2><span class="num">1.</span> O que é o sistema</h2>
-<p class="sub">Substitui o papel: registra cada veículo, calcula o valor, controla o caixa e os mensalistas, e mostra tudo para o dono.</p>
+<p class="sub">Substitui o papel: registra cada veículo, calcula o valor, controla o caixa e mostra tudo para o dono.</p>
 <ul>
   <li><b>Um sistema só, na internet:</b> o endereço é <b>drvalet.pages.dev</b>. Todos os aparelhos usam o mesmo sistema e veem os mesmos dados, na hora.</li>
   <li><b>Funciona em qualquer aparelho:</b> PC, celular Android e iPhone. Não precisa baixar nada da loja de aplicativos: ele é instalado pelo próprio navegador e vira um ícone na tela, como um app.</li>
@@ -111,7 +110,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
   <li><b>Os dados ficam guardados na nuvem.</b> Se um celular quebrar ou for roubado, nada se perde.</li>
 </ul>
 <div class="fluxo"><span>Entrada</span><b>→</b><span>Ticket</span><b>→</b><span>Pátio</span><b>→</b><span>Saída e pagamento</span><b>→</b><span>Fechamento do caixa</span><b>→</b><span>Financeiro e e-mail do dono</span></div>
-<div class="dica"><b>Novo na versão 2.1:</b> visual novo (escuro, com opção de tema claro), tempo de cada carro contando ao vivo, <b>mensalistas</b>, histórico com filtros por dia, mês e horário, histórico de caixas, bloqueio com PIN e outras opções do aparelho.</div>
+<div class="dica"><b>Novidades da versão 2:</b> visual novo (escuro, com opção de tema claro), tempo de cada carro contando ao vivo, o quadro "Hoje já entrou" no caixa, histórico com filtros por dia, mês e horário, histórico de caixas, bloqueio com PIN e outras opções do aparelho.</div>
 </div>
 
 <div class="parte" id="precisa">
@@ -188,15 +187,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
   <tr><th>O que pode</th><th class="c">Funcionário</th><th class="c">Supervisor</th><th class="c">Gerente</th><th class="c">Dono</th></tr>
   <tr><td>Entrada, saída, pátio</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td></tr>
   <tr><td>Abrir, sangria e fechar o próprio caixa</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td></tr>
-  <tr><td>Receber mensalidade</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td></tr>
   <tr><td>Resumo de hoje</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td></tr>
   <tr><td>Histórico de veículos</td><td class="c">12 horas</td><td class="c">12 horas</td><td class="c sim">completo</td><td class="c sim">completo</td></tr>
   <tr><td>Histórico de caixas</td><td class="c">só os seus</td><td class="c">só os seus</td><td class="c sim">todos</td><td class="c sim">todos</td></tr>
   <tr><td>Pedir cancelamento</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c">cancela direto</td></tr>
-  <tr><td>Reimprimir ticket, cadastrar e editar mensalista</td><td class="c nao">não</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td></tr>
+  <tr><td>Reimprimir ticket</td><td class="c nao">não</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td></tr>
   <tr><td>Financeiro completo, relatórios, auditoria</td><td class="c nao">não</td><td class="c nao">não</td><td class="c sim">sim</td><td class="c sim">sim</td></tr>
-  <tr><td>Aprovar cancelamentos, cancelar mensalidade</td><td class="c nao">não</td><td class="c nao">não</td><td class="c nao">não</td><td class="c sim">sim</td></tr>
-  <tr><td>Preços, convênios, regra do mensalista, equipe, e-mails</td><td class="c nao">não</td><td class="c nao">não</td><td class="c nao">não</td><td class="c sim">sim</td></tr>
+  <tr><td>Aprovar cancelamentos</td><td class="c nao">não</td><td class="c nao">não</td><td class="c nao">não</td><td class="c sim">sim</td></tr>
+  <tr><td>Preços, convênios, equipe, e-mails</td><td class="c nao">não</td><td class="c nao">não</td><td class="c nao">não</td><td class="c sim">sim</td></tr>
 </table>
 <p><b>Pendente:</b> ainda não liberado, não vê nada. <b>Bloqueado:</b> saiu da empresa; perde o acesso na hora, mas tudo o que fez continua no histórico.</p></div></div>
 <div class="passo"><div class="n">4</div><div><h3>Trocar de pessoa no mesmo aparelho</h3>
@@ -210,13 +208,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 <p class="sub">No celular o menu fica embaixo; no computador, na lateral esquerda.</p>
 <table>
   <tr><th>Menu</th><th>O que tem</th></tr>
-  <tr><td><b>Pátio</b></td><td>Veículos no pátio agora, com o tempo contando ao vivo e o valor. Botões <b>Entrada</b>, <b>Saída</b> e <b>Mensalistas</b>.</td></tr>
+  <tr><td><b>Pátio</b></td><td>Veículos no pátio agora, com o tempo contando ao vivo e o valor. Botões <b>Entrada</b> e <b>Saída</b>.</td></tr>
   <tr><td><b>Histórico</b></td><td>Veículos que passaram, com busca por placa, dia, mês e horário.</td></tr>
   <tr><td><b>Caixa</b></td><td>Abrir, sangria e fechar o caixa, e o histórico de caixas.</td></tr>
   <tr><td><b>Financeiro</b></td><td>Funcionário: resumo de hoje. Dono e gerente: relatórios completos.</td></tr>
   <tr><td><b>Ajustes</b></td><td>Sua conta, tema, tamanho do texto, PIN, impressão do ticket. Para o dono: preços, equipe, e-mails e impressora.</td></tr>
 </table>
-<div class="dica">No computador, <b>Mensalistas</b> também aparece direto no menu da lateral.</div>
 </div>
 
 <div class="parte" id="rotina">
@@ -231,10 +228,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
   <li><b>Modelo:</b> comece a digitar (ex.: "onix") e escolha na lista, ou escreva do seu jeito.</li>
   <li>Deixe <b>Imprimir ticket</b> ligado → <b>Registrar entrada</b>. Entregue o ticket ao cliente.</li>
 </ol>
-<p>Se a placa for de um <b>mensalista</b>, aparece um aviso com o nome dele e se está em dia (veja a seção 10).</p>
 <div class="alerta">Se aparecer "já está no pátio", essa placa já tem entrada aberta. Procure-a no pátio.</div></div></div>
 <div class="passo"><div class="n">3</div><div><h3>Acompanhar o pátio</h3>
-<p>Cada veículo mostra a hora que entrou, o tempo contando ao vivo e quanto já está custando. Etiquetas: <b>Tolerância</b> (ainda grátis), <b>2ª hora</b>, <b>3ª hora</b>..., <b>Mensalista</b>. No celular, a lupa em cima busca a placa.</p></div></div>
+<p>Cada veículo mostra a hora que entrou, o tempo contando ao vivo e quanto já está custando. Etiquetas: <b>Tolerância</b> (ainda grátis), <b>2ª hora</b>, <b>3ª hora</b>... No celular, a lupa em cima busca a placa.</p></div></div>
 <div class="passo"><div class="n">4</div><div><h3>Cliente voltou: saída</h3>
 <ol>
   <li>Toque no veículo na lista, ou em <b>Saída</b> e digite a placa.</li>
@@ -245,9 +241,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
   <li><b>Confirmar saída</b>. Na saída não imprime nada.</li>
 </ol></div></div>
 <div class="passo"><div class="n">5</div><div><h3>Resumo de hoje</h3>
-<p><b>Financeiro</b>: faturamento do dia, veículos no pátio, entradas e saídas, saídas com e sem convênio, cancelamentos e mensalidades recebidas hoje.</p></div></div>
+<p><b>Financeiro</b>: faturamento do dia, veículos no pátio, entradas e saídas, saídas com e sem convênio e cancelamentos.</p></div></div>
 <div class="passo"><div class="n">6</div><div><h3>Fim do turno: fechar o caixa</h3>
-<p>Veja a seção 11. Depois, <b>Ajustes → Sair da conta</b> se outra pessoa for usar o aparelho.</p></div></div>
+<p>Veja a seção 10. Depois, <b>Ajustes → Sair da conta</b> se outra pessoa for usar o aparelho.</p></div></div>
 </div>
 
 <div class="parte" id="precos">
@@ -265,64 +261,22 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 <div class="dica">O dono muda valores, tolerância, convênios e o valor máximo (diária) em <b>Ajustes → Preços e convênios</b>. Vale na hora para todos.</div>
 </div>
 
-<div class="parte" id="mensalistas">
-<h2><span class="num">10.</span> Mensalistas</h2>
-<p class="sub">Clientes que pagam por mês. O sistema reconhece a placa, não cobra a saída de quem está em dia e avisa quem venceu.</p>
-<div class="passo"><div class="n">1</div><div><h3>Onde fica</h3>
-<p><b>Pátio → Mensalistas</b> (no computador, também no menu da lateral). A lista mostra cada mensalista com as placas, o plano, o valor e a situação: <b>Em dia</b>, <b>Vence em X dias</b> ou <b>Vencido</b>. As abas em cima filtram: Ativos, Em dia, Vencendo, Vencidos e Inativos. A busca acha por nome ou placa.</p></div></div>
-<div class="passo"><div class="n">2</div><div><h3>Cadastrar (supervisor, gerente ou dono)</h3>
-<ol>
-  <li><b>Mensalistas → Novo</b>.</li>
-  <li>Nome, telefone (WhatsApp) e as <b>placas</b>, separadas por vírgula (pode ter mais de um carro).</li>
-  <li>Carro ou moto, <b>plano</b> (ex.: Integral, Diurno, Noturno: escreva o que quiser) e o <b>valor por mês</b>.</li>
-  <li><b>Primeiro vencimento:</b> a data em que a mensalidade vence. Cada mensalista pode ter o seu dia; para todos vencerem juntos, use o mesmo dia.</li>
-  <li><b>Cadastrar</b>. Se a mensalidade vence hoje, o sistema pergunta se quer receber agora.</li>
-</ol></div></div>
-<div class="passo"><div class="n">3</div><div><h3>Receber a mensalidade (qualquer funcionário, com o caixa aberto)</h3>
-<ol>
-  <li>Toque no mensalista → <b>Receber mensalidade</b>.</li>
-  <li>Escolha quantos meses (1, 2, 3 ou 6). O valor é preenchido sozinho, mas pode ser alterado.</li>
-  <li>O sistema mostra o vencimento atual e o novo vencimento.</li>
-  <li>Forma de pagamento; no dinheiro, o troco aparece igual à saída.</li>
-  <li><b>Confirmar recebimento</b>. Se quiser, <b>Imprimir recibo</b>.</li>
-</ol>
-<p>O dinheiro da mensalidade entra no <b>caixa de quem recebeu</b> e é conferido no fechamento, junto com as saídas.</p></div></div>
-<div class="passo"><div class="n">4</div><div><h3>Entrada e saída do mensalista</h3>
-<p>Na entrada é só digitar a placa como sempre (pode ser só o final). O sistema mostra o nome do mensalista e se está em dia. No pátio aparece a etiqueta <b>Mensalista</b>, e na saída de quem está em dia o valor é <b>R$ 0,00</b>, sem escolher pagamento.</p></div></div>
-<div class="passo"><div class="n">5</div><div><h3>Mensalidade vencida: a regra é do dono</h3>
-<p><b>Ajustes → Preços e convênios → Mensalistas</b>:</p>
-<table>
-  <tr><th>Opção</th><th>O que acontece com o mensalista vencido</th></tr>
-  <tr><td><b>Só avisar</b> (padrão)</td><td>Continua saindo sem pagar; o sistema só mostra o aviso de vencido.</td></tr>
-  <tr><td><b>Cobrar avulso</b></td><td>Paga a hora normal, como um cliente comum, até acertar a mensalidade.</td></tr>
-  <tr><td><b>Bloquear</b></td><td>O sistema não deixa dar entrada até receber a mensalidade.</td></tr>
-</table>
-<p>Também dá para definir <b>dias de tolerância</b> depois do vencimento antes de valer a regra. Em qualquer opção, a tela de entrada e de saída mostra o botão <b>Receber mensalidade</b>.</p></div></div>
-<div class="passo"><div class="n">6</div><div><h3>Lembrar, editar, desativar e corrigir</h3>
-<ul>
-  <li><b>Lembrar pelo WhatsApp:</b> abre o WhatsApp com a mensagem pronta do vencimento.</li>
-  <li><b>Editar:</b> muda placas, valor, plano ou vencimento.</li>
-  <li><b>Desativar:</b> em Editar, desligue <b>Ativo</b> quando a pessoa deixar de ser mensalista. O histórico continua salvo.</li>
-  <li><b>Pagamento lançado errado:</b> só o dono cancela, no histórico de pagamentos do mensalista (botão X). O vencimento volta ao que era.</li>
-</ul></div></div>
-</div>
-
 <div class="parte" id="caixa">
-<h2><span class="num">11.</span> Caixa: abrir, sangria, fechar e histórico</h2>
+<h2><span class="num">10.</span> Caixa: abrir, sangria, fechar e histórico</h2>
 <div class="passo"><div class="n">1</div><div><h3>Abrir</h3>
-<p><b>Caixa</b> → fundo de troco → <b>Abrir caixa</b>. Cada pessoa tem o seu caixa: o que ela recebe nas saídas e nas mensalidades entra no caixa dela.</p></div></div>
+<p><b>Caixa</b> → fundo de troco → <b>Abrir caixa</b>. Se outro caixa já foi fechado hoje, aparece em cima o quadro <b>Hoje já entrou</b>, com o que entrou nele por forma de pagamento. Cada pessoa tem o seu caixa: o que ela recebe nas saídas entra no caixa dela.</p></div></div>
 <div class="passo"><div class="n">2</div><div><h3>Sangria (tirar dinheiro da gaveta)</h3>
 <p><b>Caixa → Sangria</b> → valor e motivo (ex.: "entregue ao Diego") → <b>Registrar sangria</b>. O sistema desconta isso do dinheiro esperado na gaveta.</p></div></div>
 <div class="passo"><div class="n">3</div><div><h3>Fechar (às cegas)</h3>
 <ol>
-  <li><b>Caixa → Fechar caixa</b>. Em cima aparece o horário do seu turno ("hoje, das 10:38 até agora").</li>
+  <li><b>Caixa → Fechar caixa</b>. Em cima aparece o horário do seu turno ("hoje, das 10:38 até agora") e o quadro <b>Hoje já entrou</b>, com o que os caixas anteriores do dia receberam.</li>
   <li>Conte <b>todo</b> o dinheiro da gaveta, <b>incluindo o fundo de troco</b>.</li>
   <li>Na maquininha, veja crédito e débito <b>só do seu turno</b>; no app do banco, o Pix do seu turno.</li>
   <li>Digite o que contou → <b>Fechar caixa</b>.</li>
   <li>Só então o sistema mostra a conferência: sistema × contado em cada forma e se o caixa <b>bateu</b>, <b>faltou</b> ou <b>sobrou</b>.</li>
   <li>Se quiser, <b>Imprimir para conferir</b>: sai um papel com tudo e linhas para assinatura.</li>
 </ol>
-<div class="alerta">Dois turnos no mesmo dia: cada um digita só o que entrou no <b>seu</b> turno. Não digite o total do dia inteiro da maquininha.</div>
+<div class="alerta">Dois turnos no mesmo dia: cada um digita só o que entrou no <b>seu</b> turno. Se a maquininha mostra o total do dia, <b>desconte o que aparece no quadro "Hoje já entrou"</b>.</div>
 <p>Veículos que ficaram no pátio continuam lá para o próximo turno.</p></div></div>
 <div class="passo"><div class="n">4</div><div><h3>Histórico de caixas</h3>
 <p>Embaixo da tela <b>Caixa</b>. Escolha o período (Hoje, Ontem, 7 dias, Este mês, Mês passado ou <b>Escolher datas</b>) e, para o dono e o gerente, o funcionário. Cada caixa mostra o dia da semana, o horário de abertura e fechamento e se bateu.</p>
@@ -330,7 +284,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 </div>
 
 <div class="parte" id="historico">
-<h2><span class="num">12.</span> Histórico de veículos</h2>
+<h2><span class="num">11.</span> Histórico de veículos</h2>
 <p class="sub">Menu <b>Histórico</b>. Para achar qualquer carro que passou pelo valet.</p>
 <ul>
   <li><b>Placa:</b> completa ou só o final.</li>
@@ -343,7 +297,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 </div>
 
 <div class="parte" id="cancelamentos">
-<h2><span class="num">13.</span> Cancelamentos</h2>
+<h2><span class="num">12.</span> Cancelamentos</h2>
 <p class="sub">Ninguém apaga nada sozinho. Só o dono aprova, e tudo fica registrado.</p>
 <div class="fluxo"><span>Funcionário pede</span><b>→</b><span>Escreve o motivo</span><b>→</b><span>Diego recebe aviso (app e e-mail)</span><b>→</b><span>Aprovar ou Recusar</span></div>
 <div class="passo"><div class="n">1</div><div><h3>Pedir</h3>
@@ -353,11 +307,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 </div>
 
 <div class="parte" id="dono">
-<h2><span class="num">14.</span> Área do dono</h2>
+<h2><span class="num">13.</span> Área do dono</h2>
 <div class="passo"><div class="n">1</div><div><h3>Financeiro</h3>
 <ul>
   <li><b>Período:</b> Hoje, 7 dias, 30 dias ou Período (escolher datas), e o filtro por <b>funcionário</b>.</li>
-  <li><b>Resumo:</b> faturamento com gráfico (por hora ou por dia), mensalidades recebidas, entradas, saídas, ticket médio, permanência média, convênios, cancelamentos.</li>
+  <li><b>Resumo:</b> faturamento com gráfico (por hora ou por dia), entradas, saídas, ticket médio, permanência média, convênios, cancelamentos.</li>
   <li><b>Caixas abertos agora</b> (ao vivo): quanto cada funcionário já recebeu e quanto deve ter na gaveta.</li>
   <li>Por forma de pagamento, por convênio, por funcionário e entradas por horário (horários de pico).</li>
   <li><b>Movimentos:</b> todos os veículos do período, com busca e botão <b>Planilha</b> (Excel).</li>
@@ -367,11 +321,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 <div class="passo"><div class="n">2</div><div><h3>Funcionário foi embora sem fechar o caixa</h3>
 <p><b>Financeiro → Caixas abertos agora → Fechar este caixa</b> (ou pelo histórico de caixas). Conte a gaveta e feche no lugar dele; fica registrado que foi o dono.</p></div></div>
 <div class="passo"><div class="n">3</div><div><h3>Administração</h3>
-<p><b>Ajustes → Administração</b>: <b>Preços e convênios</b> (e a regra do mensalista vencido), <b>Equipe</b>, <b>E-mails do dono</b> e <b>Impressora</b> (papel 80 ou 58 mm, ticket de teste e instalador do balcão).</p></div></div>
+<p><b>Ajustes → Administração</b>: <b>Preços e convênios</b>, <b>Equipe</b>, <b>E-mails do dono</b> e <b>Impressora</b> (papel 80 ou 58 mm, ticket de teste e instalador do balcão).</p></div></div>
 </div>
 
 <div class="parte" id="config">
-<h2><span class="num">15.</span> Configurações do aparelho</h2>
+<h2><span class="num">14.</span> Configurações do aparelho</h2>
 <p class="sub">Menu <b>Ajustes</b>. Valem só para o aparelho onde foram feitas.</p>
 <table>
   <tr><th>Opção</th><th>Para quê</th></tr>
@@ -385,23 +339,22 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 </div>
 
 <div class="parte" id="emails">
-<h2><span class="num">16.</span> E-mails automáticos</h2>
+<h2><span class="num">15.</span> E-mails automáticos</h2>
 <p class="sub">Configurar em <b>Ajustes → E-mails do dono</b>: coloque o e-mail, salve e toque em <b>Enviar teste</b>.</p>
 <p><b>Resumo do dia, todo dia às 7h:</b> o dia anterior completo: faturamento, entradas e saídas, por forma de pagamento, por convênio, por funcionário, fechamentos de caixa com as diferenças, cancelamentos, caixas que ficaram abertos e pedidos esperando aprovação.</p>
 <p><b>Backup automático, junto com o resumo:</b> 2 planilhas anexadas (abrem no Excel): todos os veículos do dia e os fechamentos de caixa. <b>Não apague esses e-mails</b>: eles são a cópia de segurança do sistema, dia por dia.</p>
 <p><b>Pedido de cancelamento, na hora:</b> quem pediu, qual veículo, valor e motivo.</p>
-<div class="alerta">As mensalidades ainda não aparecem no e-mail das 7h. Elas ficam no Financeiro e no fechamento de cada caixa.</div>
+<p><b>Por turno:</b> o resumo mostra cada caixa do dia separado (Manhã, Tarde, Noite), com dinheiro, Pix, crédito, débito e total de cada turno.</p>
 </div>
 
 <div class="parte" id="seguranca">
-<h2><span class="num">17.</span> Segurança e controle contra furto</h2>
+<h2><span class="num">16.</span> Segurança e controle contra furto</h2>
 <table>
   <tr><th>Proteção</th><th>Como funciona</th></tr>
   <tr><td>Valor calculado pelo sistema</td><td>Ninguém digita o preço. O horário da saída é o do servidor: mudar o relógio do celular não adianta.</td></tr>
   <tr><td>Fechamento às cegas</td><td>O funcionário informa o que contou antes de ver o que o sistema esperava. Diferenças aparecem para o dono, por funcionário e por dia.</td></tr>
   <tr><td>Cancelamento só com o dono</td><td>Nenhum funcionário apaga um registro. Pedidos ficam registrados mesmo quando recusados.</td></tr>
-  <tr><td>Mensalista só pelo sistema</td><td>A saída grátis do mensalista é decidida pelo sistema, pela placa cadastrada. O funcionário não consegue "dar" mensalista para outro carro. Cadastro só por supervisor, gerente ou dono, e fica registrado.</td></tr>
-  <tr><td>Tudo registrado</td><td>Entradas, saídas, sangrias, mensalidades, cancelamentos, mudanças de preço e de equipe, com nome, data e hora.</td></tr>
+  <tr><td>Tudo registrado</td><td>Entradas, saídas, sangrias, cancelamentos, mudanças de preço e de equipe, com nome, data e hora.</td></tr>
   <tr><td>Convênios por funcionário</td><td>O Financeiro mostra quantos convênios grátis cada um deu: abuso aparece.</td></tr>
   <tr><td>Acesso por cargo</td><td>Funcionário não vê relatórios, caixas de outros, histórico antigo nem a auditoria, e não muda preços.</td></tr>
 </table>
@@ -409,7 +362,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 </div>
 
 <div class="parte" id="problemas">
-<h2><span class="num">18.</span> Problemas comuns e perguntas</h2>
+<h2><span class="num">17.</span> Problemas comuns e perguntas</h2>
 <table>
   <tr><th>Situação</th><th>O que fazer</th></tr>
   <tr><td>Apareceu "Sem internet"</td><td>Confira o Wi-Fi ou ligue os dados do celular. Nada do que já foi salvo se perde.</td></tr>
@@ -419,8 +372,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
   <tr><td>"Abra o caixa antes de começar"</td><td><b>Caixa → Abrir caixa</b>. Cada pessoa abre o seu.</td></tr>
   <tr><td>Registrei a placa errada</td><td>Toque no veículo → <b>Pedir cancelamento</b> com o motivo; registre de novo com a placa certa.</td></tr>
   <tr><td>Escolhi a forma de pagamento errada</td><td>Peça o cancelamento da saída explicando ("era Pix, marquei dinheiro").</td></tr>
-  <tr><td>"Mensalidade vencida... Receba antes da entrada"</td><td>A regra do dono está em "Bloquear". Toque em <b>Receber agora</b>, receba a mensalidade e registre a entrada.</td></tr>
-  <tr><td>Mensalista trocou de carro</td><td>Supervisor, gerente ou dono: <b>Mensalistas</b> → toque nele → <b>Editar</b> → corrija as placas.</td></tr>
   <tr><td>Funcionário novo</td><td>Ele cria a conta no celular dele; o dono libera em <b>Ajustes → Equipe</b>.</td></tr>
   <tr><td>Mais de um aparelho ao mesmo tempo?</td><td>Sim. PC do balcão, celulares da equipe e do dono: tudo atualiza junto em poucos segundos.</td></tr>
   <tr><td>E se perder os dados?</td><td>Todo dia às 7h chega no e-mail do dono uma cópia do dia anterior em planilha. O Financeiro também tem o botão <b>Planilha</b> para qualquer período.</td></tr>
@@ -428,7 +379,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 </table>
 </div>
 
-<footer>Dr. Valet Estacionamentos · sistema em drvalet.pages.dev · manual da versão 2.1</footer>
+<footer>Dr. Valet Estacionamentos · sistema em drvalet.pages.dev · manual da versão 2.3</footer>
 </main>
 </body>
 </html>
