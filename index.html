@@ -348,7 +348,7 @@ button.it:hover{background:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"></script>
 <script src="modelos.js"></script>
 <script>
-const VERSAO = '2.1';
+const VERSAO = '2.2';
 const SB_URL = 'https://xmomkqhhojrkmobsyppz.supabase.co';
 const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
 const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
@@ -566,6 +566,7 @@ async function refresh() {
     cfg = c.data; caixa = cx.data; patio = p.data; saidas = s.data; pedidos = pd.data; pend = new Set(pedidos.map(x => x.mov));
     document.documentElement.style.setProperty('--pw', cfg.papel_mm == 58 ? '48mm' : '72mm');
     try { resumo = await rpc('resumo_dia', {}); } catch (e) {}
+    try { HOJE = await rpc('caixas_hoje', {}) || []; } catch (e) {}
     online(true); render();
     if (aba === 'fin' && !gestor()) renderFin();
   } catch (e) { online(false); if (/JWT|session/i.test(e.message || '')) { await sb.auth.signOut(); tela('tLogin'); } }
@@ -939,7 +940,7 @@ function renderCaixa() {
   const el = $('cxBody');
   $('cxSub').textContent = caixa ? 'Aberto' : 'Fechado';
   if (!caixa) {
-    el.innerHTML = `<div class="card" style="text-align:center;padding:24px 18px"><div class="ico" style="width:60px;height:60px;border-radius:18px;background:var(--card2);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:1.8rem"><i class="ti ti-cash-register" aria-hidden="true"></i></div>
+    el.innerHTML = hojeHtml(false) + `<div class="card" style="text-align:center;padding:24px 18px"><div class="ico" style="width:60px;height:60px;border-radius:18px;background:var(--card2);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:1.8rem"><i class="ti ti-cash-register" aria-hidden="true"></i></div>
       <h2 style="margin:12px 0 4px;font-size:1.25rem">Abrir caixa</h2><p class="mut" style="margin:0">Informe quanto de troco está na gaveta agora.</p>
       <form id="fAbrir" style="text-align:left"><label class="lbl" for="iFundo">Fundo de troco (R$)</label><input class="inp" id="iFundo" type="number" inputmode="decimal" step="0.01" min="0" value="0" required>
       <button class="btn pri full mt16" id="bAbrir">Abrir caixa</button></form></div>` + CXH_HTML;
@@ -951,7 +952,7 @@ function renderCaixa() {
       <div class="mt12"><div class="kv"><span class="mut">Aberto em</span><b>${dtl(caixa.abertura)}</b></div><div class="kv"><span class="mut">Fundo de troco</span><b>${R(caixa.fundo)}</b></div>
       <div class="kv"><span class="mut">Saídas neste caixa</span><b>${n}</b></div><div class="kv"><span class="mut">Veículos no pátio</span><b>${patio.length}</b></div></div></div>
     <button class="act" id="bSangria"><span class="ico"><i class="ti ti-arrow-bar-up" aria-hidden="true"></i></span><span><b>Sangria</b><small>Tirar dinheiro da gaveta</small></span><i class="ti ti-chevron-right chev" aria-hidden="true"></i></button>
-    <button class="act" id="bFechar"><span class="ico red"><i class="ti ti-lock" aria-hidden="true"></i></span><span><b>Fechar caixa</b><small>Conferir e encerrar o turno</small></span><i class="ti ti-chevron-right chev" aria-hidden="true"></i></button>` + CXH_HTML;
+    <button class="act" id="bFechar"><span class="ico red"><i class="ti ti-lock" aria-hidden="true"></i></span><span><b>Fechar caixa</b><small>Conferir e encerrar o turno</small></span><i class="ti ti-chevron-right chev" aria-hidden="true"></i></button>` + hojeHtml(false) + CXH_HTML;
   $('bSangria').onclick = abrirSangria; $('bFechar').onclick = () => abrirFechamento(null);
   renderCxHist();
 }
@@ -1013,6 +1014,20 @@ function detalheCaixa(c) {
     $('dcVolta').onclick = () => detalheCaixa(c);
   });
 }
+// ---------- o que já entrou hoje em caixas fechados (para o próximo turno) ----------
+let HOJE = [];
+function hojeHtml(noFechamento) {
+  const l = (HOJE || []).filter(c => !caixa || c.abertura !== caixa.abertura);
+  if (!l.length) return '';
+  const k = ['dinheiro', 'pix', 'credito', 'debito'];
+  const bloco = c => `<div style="padding:12px 0;border-top:1px solid var(--line)"><div class="row"><b>${esc(c.turno)} · ${esc(c.operador_nome)}</b><span class="mut small">${hm(c.abertura)} → ${hm(c.fechamento)}</span></div>
+    <div class="kpis mt8" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">${k.map(x => `<div class="kpi" style="padding:8px 10px;background:var(--card2)"><span>${PAG[x]}</span><b style="font-size:1.05rem">${R(c.recebido[x])}</b></div>`).join('')}</div>
+    <div class="row mt8"><span class="mut small">${c.recebido.saidas} saídas${+c.recebido.mensalidades ? ' · ' + R(c.recebido.mensalidades) + ' de mensalidades' : ''}</span><b>Total ${R(c.recebido.total)}</b></div></div>`;
+  return `<div class="card ${noFechamento ? 'mt12' : ''}" style="${noFechamento ? 'background:var(--card2);padding:12px 14px' : ''}">
+    <div class="row"><b style="font-size:1.05rem">Hoje já entrou</b><span class="badge">${l.length} caixa${l.length > 1 ? 's' : ''} fechado${l.length > 1 ? 's' : ''}</span></div>
+    ${l.map(bloco).join('')}
+    <div class="note warn" style="margin-top:4px"><i class="ti ti-info-circle" aria-hidden="true"></i><span>${noFechamento ? 'Se a maquininha ou o app do banco mostram o <b>total do dia</b>, desconte esses valores e digite só o que é do seu turno.' : 'Isso já foi fechado. No seu caixa conta <b>só o que entrar a partir de agora</b>. Na hora de fechar, se a maquininha mostrar o total do dia, desconte esses valores.'}</span></div></div>`;
+}
 function abrirSangria() {
   abrirSheet(`<h3 class="sh-t">Sangria</h3><p class="mut" style="margin:2px 0 4px">Registre sempre que tirar dinheiro da gaveta.</p>
     <form id="fSg"><label class="lbl" for="sgV">Valor (R$)</label><input class="inp" id="sgV" type="number" inputmode="decimal" step="0.01" min="0.01" required autofocus>
@@ -1026,6 +1041,7 @@ function abrirFechamento(cxDono) {
   abrirSheet(`<h3 class="sh-t">${cxDono ? 'Fechar caixa de ' + esc(cxDono.operador_nome) : 'Fechar caixa'}</h3>
     ${ab ? `<div class="note warn"><i class="ti ti-clock" aria-hidden="true"></i><span>Turno: <b>${hojeEh(ab) ? 'hoje, das ' + hm(ab) : 'desde ' + dt(ab)} até agora</b>. Digite só o que entrou nesse período.</span></div>` : ''}
     <form id="fFech">
+      ${cxDono ? '' : hojeHtml(true)}
       <label class="lbl" for="fD">Dinheiro na gaveta · conte <b>tudo, com o troco de ${R(cxa.fundo || 0)}</b></label><input class="inp" id="fD" type="number" step="0.01" min="0" inputmode="decimal" required autofocus>
       <label class="lbl" for="fP">Pix · só o que entrou desde ${desde}</label><input class="inp" id="fP" type="number" step="0.01" min="0" inputmode="decimal" required>
       <label class="lbl" for="fC">Crédito · na maquininha, desde ${desde}</label><input class="inp" id="fC" type="number" step="0.01" min="0" inputmode="decimal" required>
