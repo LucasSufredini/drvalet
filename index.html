@@ -231,7 +231,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <button class="b d big" id="bFechar">Fechar caixa</button>
   </div>
   <div class="card" style="margin-top:16px">
-    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:12px">Versão do app: 18</div></div></div>
+    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:12px">Versão do app: 19</div></div></div>
     <div class="row" style="margin-top:12px"><a class="b" href="guia.html" style="text-align:center;text-decoration:none">📖 Manual do sistema</a><button class="b" id="bTrocarSenha" type="button">🔑 Trocar minha senha</button><button class="b d" id="bSair" type="button">Sair da conta</button></div>
   </div>
 </section>
@@ -248,9 +248,11 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <div class="row" style="align-items:flex-end">
       <div><label>De</label><input type="date" id="rDe"></div>
       <div><label>Até</label><input type="date" id="rAte"></div>
+      <div><label for="rFunc">Funcionário</label><select id="rFunc"><option value="">Todos</option></select></div>
       <div><button class="b" id="bFinRef" style="width:100%">🔄 Atualizar</button></div>
       <div><button class="b" id="bCsv" style="width:100%">Exportar planilha</button></div>
     </div>
+    <p id="rFiltroAviso" class="tag w" style="display:none;border-radius:8px;padding:8px 10px;margin:12px 0 0;font-size:14px"></p>
   </div>
   <div class="card"><h2>🟢 Caixas abertos agora (ao vivo)</h2><div id="rAbertos"></div></div>
   <div class="kpis" id="rKpis"></div>
@@ -681,10 +683,10 @@ function render() { renderStatus(); renderPedidos(); renderPatio(); renderCaixa(
 // ---------- financeiro (dono) ----------
 function hojeISO() { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
 $('rDe').value = $('rAte').value = hojeISO();
-$('rDe').onchange = $('rAte').onchange = $('bFinRef').onclick = () => renderFin();
+$('rDe').onchange = $('rAte').onchange = $('rFunc').onchange = $('bFinRef').onclick = () => renderFin();
 function periodo() { return [new Date($('rDe').value + 'T00:00:00').toISOString(), new Date($('rAte').value + 'T23:59:59.999').toISOString()]; }
 async function todos(q) { let out = [], i = 0; for (;;) { const { data, error } = await q().range(i, i + 999); if (error) throw error; out = out.concat(data); if (data.length < 1000) return out; i += 1000; } }
-let finMov = [], finCx = [], finAb = [];
+let finMov = [], finCx = [], finAb = [], finFiltro = '';
 async function renderResumo() {
   $('finSimples').style.display = ''; $('finCompleto').style.display = 'none';
   $('rsFechar').style.display = caixa ? '' : 'none';
@@ -727,16 +729,30 @@ async function renderFin() {
   $('finSimples').style.display = 'none'; $('finCompleto').style.display = '';
   const [a, b] = periodo();
   try {
-    const [mv, cxs, ab, lg] = await Promise.all([
+    const [mv0, cxs0, ab, lg] = await Promise.all([
       todos(() => sb.from('movs').select('*').or(`and(entrada.gte.${a},entrada.lte.${b}),and(saida.gte.${a},saida.lte.${b})`).order('entrada', { ascending: false })),
       todos(() => sb.from('caixas').select('*, sangrias(valor,motivo)').gte('fechamento', a).lte('fechamento', b).order('fechamento', { ascending: false })),
       sb.from('caixas').select('*, sangrias(valor)').is('fechamento', null),
       sb.from('auditoria').select('*').gte('ts', a).lte('ts', b).order('ts', { ascending: false }).limit(500)
     ]);
     if (ab.error) throw ab.error; if (lg.error) throw lg.error;
-    finMov = mv; finCx = cxs;
+    // filtro por funcionário (nomes que aparecem no período)
+    const nomes = new Set();
+    mv0.forEach(m => { if (m.op_entrada_nome) nomes.add(m.op_entrada_nome); if (m.op_saida_nome) nomes.add(m.op_saida_nome); });
+    cxs0.forEach(c => c.operador_nome && nomes.add(c.operador_nome)); ab.data.forEach(c => c.operador_nome && nomes.add(c.operador_nome));
+    lg.data.forEach(l => l.quem && l.quem !== '-' && nomes.add(l.quem));
+    const selF = $('rFunc'), fSel = selF.value;
+    selF.innerHTML = '<option value="">Todos</option>' + [...nomes].sort((x, y) => x.localeCompare(y, 'pt-BR')).map(n => `<option ${n === fSel ? 'selected' : ''}>${esc(n)}</option>`).join('');
+    if (fSel && !nomes.has(fSel)) selF.insertAdjacentHTML('beforeend', `<option selected>${esc(fSel)}</option>`);
+    const f = selF.value;
+    const mv = f ? mv0.filter(m => m.op_entrada_nome === f || m.op_saida_nome === f) : mv0;
+    const cxs = f ? cxs0.filter(c => c.operador_nome === f) : cxs0;
+    lg.data = f ? lg.data.filter(l => l.quem === f) : lg.data;
+    finMov = mv; finCx = cxs; finFiltro = f;
+    $('rFiltroAviso').innerHTML = f ? `Mostrando só o que <b>${esc(f)}</b> fez neste período. <button type="button" class="b sm" onclick="$('rFunc').value='';renderFin()">Ver todos</button>` : '';
+    $('rFiltroAviso').style.display = f ? '' : 'none';
     // caixas abertos agora (ao vivo)
-    const abertos = ab.data; finAb = abertos;
+    const abertos = f ? ab.data.filter(c => c.operador_nome === f) : ab.data; finAb = abertos;
     let movAb = [];
     if (abertos.length) { const r = await sb.from('movs').select('caixa_saida,valor,pagamento').in('caixa_saida', abertos.map(c => c.id)).is('cancelado', null); if (r.error) throw r.error; movAb = r.data; }
     $('rAbertos').innerHTML = abertos.length ? abertos.map(c => {
@@ -748,8 +764,8 @@ async function renderFin() {
         <div class="r"><span class="mut">Recebido</span><div class="val">${R(s.dinheiro + s.pix + s.credito + s.debito)}</div>${me.papel === 'dono' && c.operador !== me.id ? `<button class="b sm d" style="margin-top:6px" onclick="abrirFechamento(finAb.find(x=>x.id==='${c.id}'))">Fechar este caixa</button>` : ''}</div></div>`;
     }).join('') : '<div class="empty">Nenhum caixa aberto</div>';
 
-    const sai = mv.filter(m => m.saida && m.saida >= a && m.saida <= b && !m.cancelado);
-    const ent = mv.filter(m => m.entrada >= a && m.entrada <= b && !m.cancelado).length;
+    const sai = mv.filter(m => m.saida && m.saida >= a && m.saida <= b && !m.cancelado && (!f || m.op_saida_nome === f));
+    const ent = mv.filter(m => m.entrada >= a && m.entrada <= b && !m.cancelado && (!f || m.op_entrada_nome === f)).length;
     const fat = sai.reduce((s, m) => s + +m.valor, 0);
     const tm = sai.length ? Math.round(sai.reduce((s, m) => s + m.minutos, 0) / sai.length) : 0;
     const canc = mv.filter(m => m.cancelado && m.cancelado >= a && m.cancelado <= b).length;
@@ -757,7 +773,7 @@ async function renderFin() {
     $('rKpis').innerHTML = [['Veículos que entraram', ent], ['Veículos que saíram', sai.length], ['Faturamento', R(fat)], ['Ticket médio', R(sai.length ? fat / sai.length : 0)], ['Permanência média', dur(tm)], ['Saídas com convênio', conv], ['Saídas sem convênio', sai.length - conv], ['Cancelamentos', canc], ['No pátio agora', patio.length]]
       .map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v}</b></div>`).join('');
     const agrupa = (arr, f) => { const o = {}; arr.forEach(m => { const k = f(m); o[k] = o[k] || { q: 0, v: 0 }; o[k].q++; o[k].v += +m.valor; }); return o; };
-    desenharGraficos(sai, mv.filter(m => m.entrada >= a && m.entrada <= b && !m.cancelado));
+    desenharGraficos(sai, mv.filter(m => m.entrada >= a && m.entrada <= b && !m.cancelado && (!f || m.op_entrada_nome === f)));
     const pg = agrupa(sai, m => m.pagamento);
     $('rPag').innerHTML = Object.entries(pg).map(([k, o]) => `<tr><td>${PAGTOS[k] || k}</td><td class="n">${o.q}</td><td class="n">${R(o.v)}</td></tr>`).join('') + `<tr><td><b>Total</b></td><td class="n"><b>${sai.length}</b></td><td class="n"><b>${R(fat)}</b></td></tr>`;
     const cv = agrupa(sai, m => m.convenio || 'Sem convênio');
@@ -780,7 +796,7 @@ $('bCsv').onclick = () => {
   const linhas = [['Nº', 'Placa', 'Tipo', 'Modelo', 'Entrada', 'Saída', 'Minutos', 'Convênio', 'Valor', 'Pagamento', 'Funcionário', 'Status']];
   finMov.forEach(m => linhas.push([m.codigo, m.placa, m.tipo, m.modelo, dtl(m.entrada), m.saida ? dtl(m.saida) : '', m.minutos ?? '', m.convenio || '', m.valor != null ? String(m.valor).replace('.', ',') : '', PAGTOS[m.pagamento] || '', m.op_saida_nome || m.op_entrada_nome, m.cancelado ? 'CANCELADO: ' + m.motivo : (m.saida ? 'OK' : 'No pátio')]));
   const csv = '﻿' + linhas.map(l => l.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `drvalet_${$('rDe').value}_a_${$('rAte').value}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `drvalet_${$('rDe').value}_a_${$('rAte').value}${finFiltro ? '_' + finFiltro.replace(/[^\w-]+/g, '-') : ''}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 
 // ---------- ajustes (dono) ----------
