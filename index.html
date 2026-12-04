@@ -348,7 +348,7 @@ button.it:hover{background:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"></script>
 <script src="modelos.js"></script>
 <script>
-const VERSAO = '2.3';
+const VERSAO = '2.4';
 const MENSALISTAS = false; // o dono controla os mensalistas fora do sistema; true mostra a área de novo
 const SB_URL = 'https://xmomkqhhojrkmobsyppz.supabase.co';
 const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
@@ -1248,13 +1248,42 @@ function renderMais() {
   $('hSobre').onclick = () => abrirSheet(`<div style="text-align:center"><svg class="logo logo-big" viewBox="0 0 245 76" role="img" aria-label="Dr. Valet" style="margin:6px auto 12px"><use href="#logo"/></svg><p class="mut" style="margin:0">Sistema de pátio e caixa</p><p style="margin:6px 0 0">Versão ${VERSAO}</p></div><button class="btn sec full mt16" onclick="fecharSheet()">Fechar</button>`);
   $('mSair').onclick = async () => { const msg = caixa ? 'Seu caixa continua <b>aberto</b>. Se for embora, feche o caixa antes.' : 'Sair da sua conta neste aparelho?'; if (await confirmar('Sair da conta', msg, 'Sair', true)) sair(); };
 }
-function instalarApp() {
-  if (promptInstalar) { promptInstalar.prompt(); promptInstalar.userChoice.finally(() => promptInstalar = null); return; }
-  abrirSheet(`<h3 class="sh-t">Instalar o app</h3>
-    <div class="kv"><span><b>Android</b></span><span class="mut">Chrome → menu ⋮ → Instalar app</span></div>
-    <div class="kv"><span><b>iPhone</b></span><span class="mut">Safari → Compartilhar → Adicionar à Tela de Início</span></div>
-    <div class="kv"><span><b>PC</b></span><span class="mut">Chrome ou Edge → ícone de instalar na barra de endereço</span></div>
-    <button class="btn sec full mt16" onclick="fecharSheet()">Entendi</button>`);
+function ambienteInstalar(ua = navigator.userAgent) {
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return 'instalado';
+  if (ios) return /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua) ? 'ios-outro' : 'ios';
+  if (android) return /Firefox/.test(ua) ? 'android-firefox' : 'android';
+  if (/Firefox/.test(ua)) return 'pc-firefox';
+  if (/Edg\//.test(ua)) return 'pc-edge';
+  if (/OPR\/|Opera/.test(ua)) return 'pc-outro';
+  if (/Chrome\//.test(ua)) return 'pc-chrome';
+  return /Safari/.test(ua) ? 'pc-outro' : 'pc-outro';
+}
+function instalarApp(forcar) {
+  if (promptInstalar && !forcar) { promptInstalar.prompt(); promptInstalar.userChoice.finally(() => promptInstalar = null); return; }
+  const amb = forcar || ambienteInstalar(), url = 'drvalet.pages.dev';
+  const passos = l => `<ol style="margin:10px 0 0;padding-left:22px;line-height:1.6">${l.map(x => `<li style="margin:4px 0">${x}</li>`).join('')}</ol>`;
+  const aviso = (txt, tipo = 'warn') => `<div class="note ${tipo}" style="margin-top:8px"><i class="ti ti-${tipo === 'ok' ? 'circle-check' : 'alert-triangle'}" aria-hidden="true"></i><span>${txt}</span></div>`;
+  const copiar = `<button class="btn pri full mt16" id="instCopiar"><i class="ti ti-copy" aria-hidden="true"></i>Copiar o endereço ${url}</button>`;
+  const C = {
+    'instalado': ['Já está instalado', aviso('Você já está usando o app instalado. É só abrir sempre pelo ícone <b>Dr. Valet</b>.', 'ok'), ''],
+    'pc-firefox': ['Você está no Firefox', aviso('O <b>Firefox</b> não instala apps no computador. Use o <b>Chrome</b> ou o <b>Edge</b>.') + passos([`Abra o <b>Chrome</b> ou o <b>Edge</b>.`, `Cole o endereço <b>${url}</b> e entre com sua conta.`, `Na barra de endereço, à direita, clique no ícone de <b>instalar</b> (um monitor com uma seta).`, `Clique em <b>Instalar</b>. Pronto: o ícone Dr. Valet aparece no computador.`]), copiar],
+    'pc-chrome': ['Instalar no computador', passos([`Na barra de endereço, à direita, clique no ícone de <b>instalar</b> (um monitor com uma seta).`, `Se não aparecer: menu <b>⋮</b> → <b>Transmitir, salvar e compartilhar</b> → <b>Instalar página como app</b>.`, `Clique em <b>Instalar</b>. O Dr. Valet abre numa janela própria, com ícone.`]), ''],
+    'pc-edge': ['Instalar no computador', passos([`Na barra de endereço, à direita, clique no ícone de <b>instalar</b> (um quadrado com um +).`, `Se não aparecer: menu <b>…</b> → <b>Aplicativos</b> → <b>Instalar este site como um aplicativo</b>.`, `Clique em <b>Instalar</b>.`]), ''],
+    'pc-outro': ['Instalar no computador', aviso('Este navegador não instala apps. Use o <b>Chrome</b> ou o <b>Edge</b>.') + passos([`Abra o <b>Chrome</b> ou o <b>Edge</b> em <b>${url}</b>.`, `Clique no ícone de <b>instalar</b> na barra de endereço → <b>Instalar</b>.`]), copiar],
+    'android': ['Instalar no celular', passos([`Toque no menu <b>⋮</b> (três pontinhos, em cima à direita).`, `Toque em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).`, `Confirme em <b>Instalar</b>. O ícone aparece na tela do celular.`]), ''],
+    'android-firefox': ['Instalar no celular', passos([`Toque no menu <b>⋮</b>.`, `Toque em <b>Instalar</b> (ou <b>Adicionar à tela inicial</b>).`, `Se não aparecer, abra <b>${url}</b> no <b>Chrome</b> e use <b>⋮ → Instalar app</b>.`]), copiar],
+    'ios': ['Instalar no iPhone', passos([`Toque no botão <b>Compartilhar</b> (quadrado com seta para cima, embaixo).`, `Role e toque em <b>Adicionar à Tela de Início</b>.`, `Toque em <b>Adicionar</b>. O ícone aparece na tela.`]), ''],
+    'ios-outro': ['Abra no Safari', aviso('No iPhone, só o <b>Safari</b> instala apps.') + passos([`Abra o <b>Safari</b> e cole <b>${url}</b>.`, `Toque em <b>Compartilhar</b> → <b>Adicionar à Tela de Início</b> → <b>Adicionar</b>.`]), copiar]
+  }[amb];
+  abrirSheet(`<h3 class="sh-t">${C[0]}</h3>${C[1]}${C[2]}
+    <details class="mt16"><summary class="mut" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Outros aparelhos</summary>
+      <div class="kv"><span><b>Android</b></span><span class="mut">Chrome → menu ⋮ → Instalar app</span></div>
+      <div class="kv"><span><b>iPhone</b></span><span class="mut">Safari → Compartilhar → Adicionar à Tela de Início</span></div>
+      <div class="kv"><span><b>Computador</b></span><span class="mut">Chrome ou Edge → ícone de instalar na barra de endereço</span></div>
+      <div class="kv"><span><b>Balcão</b></span><span class="mut">Chrome → ${url}/Instalar-Dr-Valet.bat (ticket sai direto)</span></div></details>
+    <button class="btn sec full mt12" onclick="fecharSheet()">Entendi</button>`);
+  if ($('instCopiar')) $('instCopiar').onclick = async () => { try { await navigator.clipboard.writeText('https://' + url); toast('Endereço copiado. Cole no Chrome.'); } catch (e) { toast('Endereço: ' + url); } };
 }
 function definirPin() {
   let primeiro = null;
