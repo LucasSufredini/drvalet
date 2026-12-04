@@ -1,6 +1,6 @@
 // Service worker: guarda a "casca" do app para abrir rápido. Dados sempre vêm da nuvem.
 // Sempre busca a versão mais nova na rede (ignorando o cache do navegador); a cópia guardada só é usada sem internet.
-const CACHE = 'drvalet-v19';
+const CACHE = 'drvalet2-v3r';
 const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './modelos.js', './guia.html'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))));
