@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dr. Valet</title>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dr. Valet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{--red:#e30613;--red-press:#c10510;--font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--pw:72mm}
+html[data-theme=dark]{--bg:#0b0b0c;--card:#161618;--card2:#202023;--text:#f4f4f5;--mut:#9a9aa0;--line:#28282c;--red-txt:#ff5c66;--ok-bg:#0f2a18;--ok:#5fd38a;--warn-bg:#3a2a05;--warn:#f5c451;--err-bg:#3a0d10;--err:#ff7b84;--info-bg:#0e2540;--info:#8dbcff;--nav:#1a1a1d;--shadow:0 12px 36px rgba(0,0,0,.55);--overlay:rgba(0,0,0,.6);color-scheme:dark}
+html[data-theme=light]{--bg:#f3f3f5;--card:#ffffff;--card2:#eeeef1;--text:#111113;--mut:#5f5f67;--line:#e2e2e6;--red-txt:#c8050f;--ok-bg:#e4f5ea;--ok:#13652b;--warn-bg:#fff1cc;--warn:#734a00;--err-bg:#fde7e9;--err:#b4000c;--info-bg:#e5efff;--info:#1d4bb8;--nav:#ffffff;--shadow:0 12px 36px rgba(20,20,30,.14);--overlay:rgba(10,10,15,.45);color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.45 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
+body.noscroll{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #4c8dff;outline-offset:2px}
+.tela{display:none}.tela.on{display:block}
+.mut{color:var(--mut)}.small{font-size:.85rem}.tiny{font-size:.78rem}.ta-r{text-align:right}.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ok-txt{color:var(--ok)}.err-txt{color:var(--err)}
+/* ---------- marca ---------- */
+.logo{height:34px;width:auto;display:block;color:var(--text)}
+.logo-big{height:64px}
+/* ---------- layout ---------- */
+.side{display:none}
+main{max-width:620px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 120px}
+.scr{display:none;animation:fade .18s ease}.scr.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px;min-height:44px}
+.pg{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 16px}
+.pg h1{font-size:1.75rem;font-weight:700;letter-spacing:-.025em;margin:0;line-height:1.1}
+.pg .sub{font-size:.85rem;color:var(--mut);margin-bottom:4px}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--mut);height:44px;font-size:.95rem}
+.ibtn{width:44px;height:44px;border-radius:14px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:1.35rem;position:relative}
+.ibtn .dot{position:absolute;top:8px;right:8px;min-width:16px;height:16px;border-radius:99px;background:var(--red);color:#fff;font-size:.65rem;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:600}
+/* barra inferior (celular) */
+.bnav{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:66px;background:var(--nav);border:1px solid var(--line);border-radius:99px;box-shadow:var(--shadow);display:flex;justify-content:space-around;align-items:center;z-index:30;max-width:520px;margin:0 auto}
+.bnav button{flex:1;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:.7rem;font-weight:500;position:relative}
+.bnav i{font-size:1.45rem}
+.bnav .on{color:var(--text)}
+.bnav .on::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.bnav .dot{position:absolute;top:7px;left:55%;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid var(--nav)}
+@media(max-width:899px){#bPedidosD{display:none!important}}
+@media(min-width:900px){
+  .side{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:240px;background:var(--card);border-right:1px solid var(--line);padding:22px 14px;z-index:30}
+  .side .logo{margin:0 10px 26px}
+  .side nav button{display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 14px;border-radius:14px;color:var(--mut);font-weight:500;position:relative}
+  .side nav button i{font-size:1.35rem}
+  .side nav button:hover{background:var(--card2);color:var(--text)}
+  .side nav button.on{background:var(--red);color:#fff}
+  .side nav .dot{position:absolute;right:14px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+  .side nav button.on .dot{background:#fff}
+  .side .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--card2)}
+  main{margin-left:240px;max-width:none;padding:28px 40px 48px}
+  .wrap{max-width:1040px;margin:0 auto}
+  #s-mais,#s-adm,#s-caixa,#s-hist{max-width:680px}
+  .bnav{display:none}
+  .topbar.mob{display:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+}
+/* ---------- componentes ---------- */
+.card{background:var(--card);border-radius:20px;padding:16px}
+.card+.card{margin-top:12px}
+.btn{height:52px;border-radius:16px;padding:0 20px;font-weight:600;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn i{font-size:1.25rem}
+.btn.pri{background:var(--red);color:#fff}.btn.pri:hover{background:var(--red-press)}
+.btn.sec{background:var(--card2)}
+.btn.dng{background:var(--err-bg);color:var(--err)}
+.btn.full{width:100%}
+.btn:disabled{opacity:.55;cursor:wait}
+.lnk{color:var(--red-txt);font-weight:500;min-height:44px;padding:0 6px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cta .btn{height:58px;font-size:1.05rem}
+.lbl{display:block;font-size:.85rem;color:var(--mut);margin:16px 2px 8px;font-weight:500}
+.inp{width:100%;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card2);padding:0 14px;font-size:1rem;outline:none}
+.inp:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(227,6,19,.18)}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.plate-in{font:600 1.7rem var(--mono);text-align:center;letter-spacing:.22em;text-transform:uppercase;height:64px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:8px}
+.chip{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-size:.92rem;font-weight:500;padding:0 6px}
+#sCash{grid-template-columns:repeat(5,minmax(0,1fr))}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.seg{display:flex;background:var(--card2);border-radius:16px;padding:4px;gap:4px}
+.seg button{flex:1;height:44px;border-radius:12px;color:var(--mut);font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;font-size:.95rem}
+.seg button i{font-size:1.2rem}
+.seg .on{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.seg.red .on{background:var(--red);color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 14px;padding:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{height:40px;padding:0 16px;border-radius:99px;background:var(--card);color:var(--mut);font-weight:600;font-size:.9rem;white-space:nowrap;flex:none}
+.tabs .on{background:var(--text);color:var(--bg)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--card2);color:var(--mut);white-space:nowrap}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}.badge.warn{background:var(--warn-bg);color:var(--warn)}.badge.err{background:var(--err-bg);color:var(--err)}.badge.info{background:var(--info-bg);color:var(--info)}.badge.red{background:var(--red);color:#fff}
+.note{border-radius:14px;padding:12px 14px;font-size:.92rem;margin-top:12px;display:flex;gap:10px;align-items:flex-start}
+.note i{font-size:1.2rem;flex:none;margin-top:1px}
+.note.ok{background:var(--ok-bg);color:var(--ok)}.note.warn{background:var(--warn-bg);color:var(--warn)}.note.err{background:var(--err-bg);color:var(--err)}.note.info{background:var(--info-bg);color:var(--info)}
+.num-xl{font-size:2.2rem;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.num-l{font-size:1.35rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.95rem}
+.kv:first-of-type{border-top:0}
+.kv b{font-weight:600}
+/* placa Mercosul */
+.plate{display:inline-flex;flex-direction:column;background:#fff;color:#111;border:1px solid #c9c9cf;border-radius:7px;overflow:hidden;min-width:78px;text-align:center;flex:none}
+.plate span{display:block;height:6px;background:#1f4fbf}
+.plate b{font:600 .95rem/1.55 var(--mono);letter-spacing:.12em;padding:0 8px}
+.plate.lg b{font-size:1.2rem;padding:1px 12px}
+/* listas */
+.list{background:var(--card);border-radius:20px;padding:4px 14px}
+.it{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--line);text-align:left;min-height:68px}
+.it:last-child{border-bottom:0}
+.it .grow{flex:1;min-width:0}
+.it .t1{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .t2{font-size:.85rem;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.it .val{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.it .val small{display:block;font-weight:400;color:var(--mut);font-size:.78rem}
+button.it:hover{background:transparent}
+.it.canc .t1,.it.canc .val{text-decoration:line-through;color:var(--mut)}
+.sec-t{display:flex;justify-content:space-between;align-items:center;margin:22px 4px 10px;font-weight:700;font-size:1.05rem}
+.sec-t .mut{font-weight:500;font-size:.85rem}
+.empty{text-align:center;color:var(--mut);padding:36px 12px}
+.empty i{font-size:2.4rem;display:block;margin-bottom:8px;opacity:.6}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--card);border-radius:18px;padding:14px}
+.kpi span{display:block;font-size:.8rem;color:var(--mut)}
+.kpi b{font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}
+.act{display:flex;align-items:center;gap:14px;width:100%;padding:14px;background:var(--card);border-radius:18px;text-align:left;margin-top:10px;min-height:72px}
+.act .ico{width:44px;height:44px;border-radius:14px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex:none}
+.act .ico.red{background:var(--red);color:#fff}
+.act b{display:block;font-weight:600}
+.act small{color:var(--mut);font-size:.85rem}
+.act .chev{margin-left:auto;color:var(--mut);font-size:1.2rem}
+/* configurações */
+.gtitle{font-size:.78rem;color:var(--mut);margin:24px 8px 8px;text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.grp{background:var(--card);border-radius:18px;overflow:hidden}
+.opt{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;min-height:58px;border-bottom:1px solid var(--line);text-align:left}
+.opt:last-child{border-bottom:0}
+.opt>i:first-child{font-size:1.3rem;color:var(--mut);width:22px;text-align:center;flex:none}
+.opt .grow{flex:1;min-width:0}
+.opt .grow small{display:block;color:var(--mut);font-size:.82rem}
+.opt .r{margin-left:auto;color:var(--mut);display:flex;align-items:center;gap:4px;font-size:.92rem}
+.opt.dng{color:var(--err)}.opt.dng>i:first-child{color:var(--err)}
+.sw{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:99px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s;margin:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+.sw:checked{background:var(--red)}.sw:checked::after{left:23px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.15rem;flex:none}
+/* folha que sobe de baixo */
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:transparent;pointer-events:none;transition:background .22s}
+.sheet-wrap.on{background:var(--overlay);pointer-events:auto}
+.sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--card);border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .26s cubic-bezier(.2,.85,.25,1);overscroll-behavior:contain}
+.sheet-wrap.on .sheet{transform:none}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:2px auto 12px}
+.sh-t{font-size:1.3rem;font-weight:700;margin:0 0 4px;letter-spacing:-.015em}
+.sh-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sh-links{display:flex;justify-content:center;gap:16px;margin-top:10px;flex-wrap:wrap}
+.troco{border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:var(--ok-bg);color:var(--ok)}
+.troco b{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.troco.bad{background:var(--err-bg);color:var(--err)}
+@media(min-width:900px){
+  .sheet-wrap{align-items:center}
+  .sheet{border-radius:26px;max-width:480px;transform:translateY(18px) scale(.98);opacity:0;transition:transform .2s,opacity .2s}
+  .sheet-wrap.on .sheet{opacity:1;transform:none}
+  .grab{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* aviso de conexão e toast */
+.offline{position:fixed;top:0;left:0;right:0;z-index:70;background:var(--err);color:#fff;text-align:center;font-size:.85rem;font-weight:600;padding:6px calc(env(safe-area-inset-top) + 6px) 6px}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:80;background:#18181b;color:#fff;padding:13px 18px;border-radius:16px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:min(92vw,460px);display:flex;gap:10px;align-items:center;transition:transform .25s cubic-bezier(.2,.85,.25,1)}
+.toast.on{transform:translate(-50%,0)}
+.toast.ok i{color:#5fd38a}.toast.err{background:#b4000c}
+/* gráficos */
+.graf{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:14px}
+.graf .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.graf .bar i{display:block;width:100%;max-width:30px;background:var(--card2);border-radius:6px 6px 3px 3px;min-height:3px}
+.graf .bar.hi i{background:var(--red)}
+.graf .bar span{font-size:.68rem;color:var(--mut);margin-top:5px;white-space:nowrap}
+.prog{height:8px;border-radius:9px;background:var(--card2);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--red);border-radius:9px}
+/* login, bloqueio */
+.auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:420px;margin:0 auto;padding:24px 20px}
+.auth .logo{margin:0 auto 28px}
+.lock{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
+.dots{display:flex;gap:14px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--mut)}.dots i.f{background:var(--text);border-color:var(--text)}
+.dots.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,76px);gap:14px}
+.keypad button{height:76px;border-radius:50%;background:var(--card);font-size:1.6rem;font-weight:600}
+.keypad button.nb{background:none}
+/* impressão térmica */
+#print{display:none}
+.tk{font:12px/1.3 'Courier New',monospace;color:#000;background:#fff;width:var(--pw)}
+.tk .c{text-align:center}.tk .big{font-size:22px;font-weight:bold;letter-spacing:2px}
+.tk hr{border:0;border-top:1px dashed #000;margin:4px 0}
+.tk .vazio{border:1px dashed #000;height:22mm;margin:6px 0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#444}
+@media print{@page{margin:0;size:auto} body *{visibility:hidden} #print,#print *{visibility:visible} #print{display:block;position:absolute;left:0;top:0;padding:2mm} .sheet-wrap,.bnav,.side,.toast{display:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 245 76">
+    <polygon points="0,12 16,12 38,38 16,64 0,64 22,38" fill="#e30613"/>
+    <polygon points="20,18 32,18 50,38 32,58 20,58 38,38" fill="currentColor"/>
+    <text x="58" y="42" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="31" fill="currentColor" textLength="116" lengthAdjust="spacingAndGlyphs">DR.VAL</text>
+    <circle cx="196" cy="31" r="17" fill="none" stroke="#e30613" stroke-width="4"/>
+    <text x="196" y="40.5" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="26" fill="currentColor">E</text>
+    <text x="217" y="42" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="31" fill="currentColor">T</text>
+    <text x="58" y="66" font-family="Arial,sans-serif" font-size="18" fill="currentColor" textLength="174" lengthAdjust="spacingAndGlyphs">estacionamentos</text>
+  </symbol>
+</defs></svg>
+
+<div id="offline" class="offline" hidden>Sem internet — tentando reconectar…</div>
+
+<!-- ============ LOGIN ============ -->
+<div id="tLogin" class="tela">
+  <div class="auth">
+    <svg class="logo logo-big" viewBox="0 0 245 76" role="img" aria-label="Dr. Valet estacionamentos"><use href="#logo"/></svg>
+    <div class="seg red" role="tablist"><button type="button" id="abEntrar" class="on">Entrar</button><button type="button" id="abCriar">Criar conta</button></div>
+    <form id="fLogin" class="mt8">
+      <div id="campoNome" hidden><label class="lbl" for="lNome">Seu nome</label><input class="inp" id="lNome" autocomplete="name"></div>
+      <label class="lbl" for="lEmail">E-mail</label><input class="inp" id="lEmail" type="email" autocomplete="email" inputmode="email" required>
+      <label class="lbl" for="lSenha">Senha</label><input class="inp" id="lSenha" type="password" autocomplete="current-password" minlength="6" required>
+      <button class="btn pri full mt16" id="bLogin">Entrar</button>
+    </form>
+    <p class="mut small" id="lDica" style="text-align:center;margin:12px 0 0"></p>
+    <div class="sh-links mt8"><button type="button" class="lnk" id="bEsqueci">Esqueci minha senha</button><a class="lnk" href="guia.html" style="display:inline-flex;align-items:center;text-decoration:none">Manual</a></div>
+  </div>
+</div>
+
+<!-- ============ PENDENTE ============ -->
+<div id="tPendente" class="tela">
+  <div class="auth" style="text-align:center">
+    <svg class="logo logo-big" viewBox="0 0 245 76" role="img" aria-label="Dr. Valet"><use href="#logo"/></svg>
+    <div class="card"><i class="ti ti-hourglass" style="font-size:2.4rem;color:var(--warn)" aria-hidden="true"></i>
+      <h2 style="margin:8px 0 4px">Aguardando liberação</h2>
+      <p class="mut">Sua conta foi criada. Peça para o dono liberar seu acesso em <b>Configurações → Equipe</b>.</p>
+      <button class="btn pri full mt12" id="bPendRef">Já liberou, entrar</button>
+      <button class="btn sec full mt8" id="bPendSair">Sair</button></div>
+  </div>
+</div>
+
+<!-- ============ BLOQUEIO POR PIN ============ -->
+<div id="tBloq" class="tela">
+  <div class="lock">
+    <svg class="logo logo-big" viewBox="0 0 245 76" role="img" aria-label="Dr. Valet"><use href="#logo"/></svg>
+    <p style="margin:6px 0 0;font-weight:600">Digite seu PIN</p>
+    <div class="dots" id="pinDots" aria-live="polite"><i></i><i></i><i></i><i></i></div>
+    <div class="keypad" id="keypad"></div>
+    <button class="lnk" id="pinEsqueci">Esqueci o PIN</button>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="tApp" class="tela">
+  <aside class="side">
+    <svg class="logo" viewBox="0 0 245 76" role="img" aria-label="Dr. Valet"><use href="#logo"/></svg>
+    <nav id="sideNav"></nav>
+    <button class="me" id="sideMe" type="button"></button>
+  </aside>
+  <main><div class="wrap">
+
+  <!-- PÁTIO -->
+  <section class="scr on" id="s-patio">
+    <div class="topbar mob"><svg class="logo" viewBox="0 0 245 76" role="img" aria-label="Dr. Valet"><use href="#logo"/></svg><div style="display:flex;gap:8px"><button class="ibtn" id="bPedidosM" aria-label="Pedidos de cancelamento" hidden><i class="ti ti-bell" aria-hidden="true"></i><span class="dot" id="pedCountM"></span></button><button class="ibtn" id="bBuscaM" aria-label="Buscar placa"><i class="ti ti-search" aria-hidden="true"></i></button></div></div>
+    <div class="pg"><div><div class="sub" id="pStatus"></div><h1>Pátio</h1></div><div style="display:flex;gap:8px"><button class="ibtn" id="bPedidosD" aria-label="Pedidos de cancelamento" hidden><i class="ti ti-bell" aria-hidden="true"></i><span class="dot" id="pedCountD"></span></button></div></div>
+    <button class="note warn" id="pedBanner" hidden style="width:100%;text-align:left;margin:0 0 12px"><i class="ti ti-bell-ringing" aria-hidden="true"></i><span id="pedBannerTxt"></span><i class="ti ti-chevron-right" style="margin-left:auto" aria-hidden="true"></i></button>
+    <div class="grid2">
+      <div>
+        <div class="card"><div class="row"><div><div class="mut small">No pátio agora</div><div class="num-xl" id="pQtd">0</div></div><div class="ta-r"><div class="mut small">Faturamento hoje</div><div class="num-l" id="pHoje">R$ 0,00</div></div></div></div>
+        <div class="cta"><button class="btn pri" id="bEntrada"><i class="ti ti-arrow-down-left" aria-hidden="true"></i>Entrada</button><button class="btn sec" id="bSaida"><i class="ti ti-arrow-up-right" aria-hidden="true"></i>Saída</button></div>
+      </div>
+      <div>
+        <div class="sec-t" style="margin-top:18px"><span>Veículos no pátio</span><span class="mut" id="pQtd2"></span></div>
+        <div id="pBuscaBox" hidden style="margin-bottom:10px"><input class="inp" id="pBusca" placeholder="Buscar placa" aria-label="Buscar placa no pátio" autocomplete="off"></div>
+        <div class="list" id="pLista"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTÓRICO -->
+  <section class="scr" id="s-hist">
+    <div class="pg"><div><div class="sub">Saídas recentes</div><h1>Histórico</h1></div></div>
+    <input class="inp" id="hBusca" placeholder="Buscar placa" aria-label="Buscar placa no histórico" autocomplete="off">
+    <div class="list mt12" id="hLista"></div>
+  </section>
+
+  <!-- CAIXA -->
+  <section class="scr" id="s-caixa">
+    <div class="pg"><div><div class="sub" id="cxSub"></div><h1>Caixa</h1></div></div>
+    <div id="cxBody"></div>
+  </section>
+
+  <!-- FINANCEIRO -->
+  <section class="scr" id="s-fin">
+    <div class="pg"><div><div class="sub" id="finSub">Visão geral</div><h1>Financeiro</h1></div><button class="ibtn" id="bFinRef" aria-label="Atualizar"><i class="ti ti-refresh" aria-hidden="true"></i></button></div>
+    <div id="finBody"></div>
+  </section>
+
+  <!-- CONFIGURAÇÕES -->
+  <section class="scr" id="s-mais">
+    <div class="pg"><div><h1>Configurações</h1></div></div>
+    <div id="maisBody"></div>
+  </section>
+
+  <!-- ADMIN: subpáginas -->
+  <section class="scr" id="s-adm"><button class="back" id="admVoltar"><i class="ti ti-chevron-left" aria-hidden="true"></i>Configurações</button><div class="pg"><div><h1 id="admTit"></h1></div></div><div id="admBody"></div></section>
+
+  </div></main>
+  <nav class="bnav" id="bNav" aria-label="Menu principal"></nav>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><i class="ti ti-circle-check" aria-hidden="true"></i><span></span></div>
+<div id="print"></div>
+<datalist id="dlCarro"></datalist><datalist id="dlMoto"></datalist>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"></script>
+<script src="modelos.js"></script>
+<script>
+const VERSAO = '2.0 (teste)';
+const SB_URL = 'https://xmomkqhhojrkmobsyppz.supabase.co';
+const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
+const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+
+const PAG = { dinheiro: 'Dinheiro', pix: 'Pix', credito: 'Crédito', debito: 'Débito', isento: 'Isento' };
+const PAPEIS = { pendente: 'Pendente', operador: 'Funcionário', supervisor: 'Supervisor', gerente: 'Gerente', dono: 'Dono', bloqueado: 'Bloqueado' };
+let me = null, user = null, cfg = null, caixa = null, patio = [], saidas = [], pedidos = [], pend = new Set(), resumo = null, aba = 'patio';
+const gestor = () => ['dono', 'gerente'].includes(me?.papel);
+const autoriza = () => ['dono', 'gerente', 'supervisor'].includes(me?.papel);
+const ehDono = () => me?.papel === 'dono';
+
+// ---------- utilidades ----------
+const $ = id => document.getElementById(id);
+const R = v => (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const hm = t => new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+const dt = t => new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const dtl = t => new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const mins = (a, b) => Math.max(0, Math.floor((new Date(b) - new Date(a)) / 60000));
+const dur = m => m == null ? '' : m < 60 ? m + ' min' : Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const normPlaca = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const hojeEh = t => new Date(t).toDateString() === new Date().toDateString();
+const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const plate = (p, lg) => `<span class="plate${lg ? ' lg' : ''}" aria-label="Placa ${esc(p)}"><span></span><b>${esc(p)}</b></span>`;
+function toast(msg, tipo = 'ok') {
+  const t = $('toast'); t.className = 'toast on ' + tipo; t.querySelector('i').className = 'ti ' + (tipo === 'err' ? 'ti-alert-circle' : 'ti-circle-check');
+  t.querySelector('span').textContent = msg; clearTimeout(toast.t); toast.t = setTimeout(() => t.className = 'toast ' + tipo, 3200);
+}
+function traduz(m) {
+  m = String(m || 'Erro');
+  if (/Failed to fetch|NetworkError|Load failed|fetch/i.test(m)) return 'Sem conexão com a internet. Tente de novo.';
+  if (/Invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
+  if (/Email not confirmed/i.test(m)) return 'Confirme seu e-mail primeiro.';
+  if (/already registered|already been registered/i.test(m)) return 'Este e-mail já tem conta. Use "Entrar".';
+  if (/Password should be/i.test(m)) return 'A senha precisa ter pelo menos 6 caracteres.';
+  if (/rate limit/i.test(m)) return 'Muitas tentativas. Espere alguns minutos.';
+  if (/JWT|session/i.test(m)) return 'Sua sessão expirou. Entre novamente.';
+  return m;
+}
+async function rpc(fn, args) { const { data, error } = await sb.rpc(fn, args); if (error) throw new Error(traduz(error.message)); return data; }
+async function ocupado(btn, fn) { if (btn) btn.disabled = true; try { return await fn(); } catch (e) { toast(traduz(e.message), 'err'); } finally { if (btn) btn.disabled = false; } }
+function tela(id) { document.querySelectorAll('.tela').forEach(t => t.classList.toggle('on', t.id === id)); }
+function grupo(sel, fn) { document.querySelectorAll(sel).forEach(b => b.onclick = () => { b.parentElement.querySelectorAll(':scope > button').forEach(x => x.classList.toggle('on', x === b)); fn(b); }); }
+
+// ---------- preferências do aparelho ----------
+const PREF_DEF = { tema: 'escuro', texto: 'normal', vibrar: true, sons: false, tela: false, ticket: true, pin: null };
+let P = Object.assign({}, PREF_DEF, ls.get('dv_prefs', {}));
+function salvarPref(k, v) { P[k] = v; ls.set('dv_prefs', P); aplicarPrefs(); }
+const mqEscuro = matchMedia('(prefers-color-scheme: dark)');
+function aplicarPrefs() {
+  const t = P.tema === 'auto' ? (mqEscuro.matches ? 'dark' : 'light') : (P.tema === 'claro' ? 'light' : 'dark');
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0b0b0c' : '#f3f3f5';
+  document.documentElement.style.fontSize = { normal: '16px', grande: '18px', extra: '20px' }[P.texto] || '16px';
+  telaLigada();
+}
+mqEscuro.addEventListener?.('change', () => P.tema === 'auto' && aplicarPrefs());
+let actx; function beep() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 880; g.gain.value = .08; o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + .09); } catch (e) {} }
+function feedback() { if (P.vibrar && navigator.vibrate) navigator.vibrate(35); if (P.sons) beep(); }
+let wl = null;
+async function telaLigada() {
+  if (P.tela && 'wakeLock' in navigator && document.visibilityState === 'visible' && !wl) { try { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => wl = null); } catch (e) {} }
+  if (!P.tela && wl) { try { await wl.release(); } catch (e) {} wl = null; }
+}
+aplicarPrefs();
+
+// ---------- folha (bottom sheet) ----------
+let sheetFechou = null;
+function abrirSheet(html, onClose) {
+  $('sheetBody').innerHTML = html; $('sheetWrap').classList.add('on'); $('sheetWrap').setAttribute('aria-hidden', 'false'); document.body.classList.add('noscroll');
+  sheetFechou = onClose || null; $('sheet').scrollTop = 0;
+  setTimeout(() => { const f = $('sheetBody').querySelector('[autofocus]'); if (f) f.focus(); }, 260);
+}
+function fecharSheet() {
+  if (!$('sheetWrap').classList.contains('on')) return;
+  $('sheetWrap').classList.remove('on'); $('sheetWrap').setAttribute('aria-hidden', 'true'); document.body.classList.remove('noscroll');
+  const cb = sheetFechou; sheetFechou = null; if (cb) cb();
+}
+const sheetAberta = () => $('sheetWrap').classList.contains('on');
+$('sheetWrap').addEventListener('click', e => { if (e.target === $('sheetWrap')) fecharSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetAberta()) fecharSheet(); });
+function confirmar(titulo, texto, botao = 'Confirmar', perigo = false) {
+  return new Promise(res => {
+    let resp = false;
+    abrirSheet(`<h3 class="sh-t">${esc(titulo)}</h3><p class="mut" style="margin:6px 0 16px">${texto}</p>
+      <button class="btn ${perigo ? 'dng' : 'pri'} full" id="cfS">${esc(botao)}</button><button class="btn sec full mt8" id="cfN">Voltar</button>`, () => res(resp));
+    $('cfN').onclick = fecharSheet; $('cfS').onclick = () => { resp = true; fecharSheet(); };
+  });
+}
+function pedirTexto(titulo, ph, botao = 'Continuar') {
+  return new Promise(res => {
+    let v = null;
+    abrirSheet(`<h3 class="sh-t">${esc(titulo)}</h3><form id="fTx"><input class="inp mt12" id="tx" placeholder="${esc(ph)}" required autofocus autocomplete="off">
+      <button class="btn pri full mt12">${esc(botao)}</button><button type="button" class="btn sec full mt8" id="tX">Voltar</button></form>`, () => res(v));
+    $('tX').onclick = fecharSheet; $('fTx').onsubmit = e => { e.preventDefault(); v = $('tx').value.trim(); fecharSheet(); };
+  });
+}
+
+// ---------- valor (mesma regra do servidor) ----------
+function calc(min, tipo, conv) {
+  const c = cfg; let livre = 0;
+  if (conv) { const cv = (c.convenios || []).find(x => x.nome === conv); if (cv && cv.gratis) return 0; livre = Math.round((+(cv && cv.horas_gratis) || 0) * 60); }
+  const cob = min - livre; if (cob <= c.tolerancia) return 0;
+  let v = Math.ceil((cob - c.tolerancia) / c.fracao_min) * (tipo === 'moto' ? +c.hora_moto : +c.hora_carro);
+  if (+c.teto > 0) v = Math.min(v, +c.teto);
+  return Math.round(v * 100) / 100;
+}
+
+// ---------- navegação ----------
+const ITENS = () => [
+  ['patio', 'ti-car', 'Pátio'], ['hist', 'ti-history', 'Histórico'], ['caixa', 'ti-cash-register', 'Caixa'],
+  ['fin', 'ti-chart-pie', 'Financeiro'], ['mais', 'ti-settings', 'Ajustes']];
+function montarNav() {
+  const dot = pedidos.length && ehDono();
+  $('bNav').innerHTML = ITENS().map(([k, ic, n]) => `<button data-t="${k}" class="${aba === k || (k === 'mais' && aba === 'adm') ? 'on' : ''}" aria-label="${n}"><i class="ti ${ic}" aria-hidden="true"></i>${n}${k === 'patio' && dot ? '<span class="dot"></span>' : ''}</button>`).join('');
+  $('sideNav').innerHTML = ITENS().map(([k, ic, n]) => `<button data-t="${k}" class="${aba === k || (k === 'mais' && aba === 'adm') ? 'on' : ''}"><i class="ti ${ic}" aria-hidden="true"></i>${n === 'Ajustes' ? 'Configurações' : n}${k === 'patio' && dot ? '<span class="dot"></span>' : ''}</button>`).join('');
+  document.querySelectorAll('#bNav button,#sideNav button').forEach(b => b.onclick = () => ir(b.dataset.t));
+  if (me) $('sideMe').innerHTML = `<span class="avatar" style="width:38px;height:38px;font-size:1rem">${esc((me.nome || '?')[0].toUpperCase())}</span><span style="text-align:left;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(me.nome)}</b><small class="mut">${PAPEIS[me.papel]}</small></span>`;
+}
+$('sideMe').onclick = () => ir('mais');
+function ir(t) {
+  aba = t; fecharSheet();
+  document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === 's-' + t));
+  montarNav(); window.scrollTo(0, 0);
+  if (t === 'fin') renderFin(); if (t === 'mais') renderMais(); if (t === 'hist') renderHist(); if (t === 'caixa') renderCaixa();
+}
+
+// ---------- login ----------
+let modoCriar = false;
+function modoLogin(criar) {
+  modoCriar = criar; $('abEntrar').classList.toggle('on', !criar); $('abCriar').classList.toggle('on', criar);
+  $('campoNome').hidden = !criar; $('lNome').required = criar;
+  $('bLogin').textContent = criar ? 'Criar conta' : 'Entrar';
+  $('lSenha').autocomplete = criar ? 'new-password' : 'current-password';
+  $('lDica').textContent = criar ? 'Depois de criar, o dono precisa liberar o seu acesso.' : '';
+}
+$('abEntrar').onclick = () => modoLogin(false); $('abCriar').onclick = () => modoLogin(true);
+$('fLogin').onsubmit = e => {
+  e.preventDefault();
+  ocupado($('bLogin'), async () => {
+    const email = $('lEmail').value.trim(), password = $('lSenha').value;
+    if (modoCriar) {
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { nome: $('lNome').value.trim() }, emailRedirectTo: location.origin + location.pathname } });
+      if (error) throw error;
+      if (!data.session) { modoLogin(false); toast('Conta criada! Agora é só entrar.'); return; }
+    } else { const { error } = await sb.auth.signInWithPassword({ email, password }); if (error) throw error; }
+    $('lSenha').value = ''; await iniciar();
+  });
+};
+$('bEsqueci').onclick = () => ocupado($('bEsqueci'), async () => {
+  const email = $('lEmail').value.trim();
+  if (!email) throw new Error('Digite seu e-mail acima e toque de novo em "Esqueci minha senha".');
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }); if (error) throw error;
+  toast('Se o e-mail estiver cadastrado, chega um link para criar uma senha nova.');
+});
+function pedirNovaSenha() {
+  abrirSheet(`<h3 class="sh-t">Trocar senha</h3><form id="fNs"><label class="lbl" for="ns1">Nova senha (mínimo 6 caracteres)</label><input class="inp" id="ns1" type="password" minlength="6" autocomplete="new-password" required autofocus>
+    <label class="lbl" for="ns2">Repita a senha</label><input class="inp" id="ns2" type="password" minlength="6" autocomplete="new-password" required>
+    <button class="btn pri full mt16" id="nsOk">Salvar senha</button></form>`);
+  $('fNs').onsubmit = e => { e.preventDefault(); ocupado($('nsOk'), async () => {
+    if ($('ns1').value !== $('ns2').value) throw new Error('As senhas não são iguais');
+    const { error } = await sb.auth.updateUser({ password: $('ns1').value }); if (error) throw error;
+    fecharSheet(); toast('Senha alterada'); history.replaceState(null, '', location.pathname); if (!me) await iniciar();
+  }); };
+}
+async function sair() { await sb.auth.signOut(); location.reload(); }
+$('bPendSair').onclick = sair; $('bPendRef').onclick = () => iniciar();
+
+async function iniciar() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { tela('tLogin'); return; }
+  user = session.user;
+  const { data, error } = await sb.from('perfis').select('*').eq('id', user.id).maybeSingle();
+  if (error) { toast(traduz(error.message), 'err'); tela('tLogin'); return; }
+  if (!data) { await sb.auth.signOut(); tela('tLogin'); return; }
+  me = data;
+  if (!['operador', 'supervisor', 'gerente', 'dono'].includes(me.papel)) { tela('tPendente'); return; }
+  montarNav();
+  if (P.pin) bloquear(); else tela('tApp');
+  await refresh();
+}
+
+// ---------- bloqueio com PIN ----------
+async function hashPin(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('drvalet:' + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+let pinBuf = '', escondidoEm = 0;
+function desenharDots() { document.querySelectorAll('#pinDots i').forEach((d, i) => d.classList.toggle('f', i < pinBuf.length)); }
+$('keypad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map(k => k === '' ? '<span></span>' : `<button class="${k === '⌫' ? 'nb' : ''}" data-k="${k}" aria-label="${k === '⌫' ? 'Apagar' : k}">${k === '⌫' ? '<i class="ti ti-backspace" aria-hidden="true"></i>' : k}</button>`).join('');
+document.querySelectorAll('#keypad button').forEach(b => b.onclick = async () => {
+  const k = b.dataset.k; if (k === '⌫') pinBuf = pinBuf.slice(0, -1); else if (pinBuf.length < 4) pinBuf += k;
+  desenharDots();
+  if (pinBuf.length === 4) {
+    if (await hashPin(pinBuf) === P.pin) { pinBuf = ''; desenharDots(); tela('tApp'); feedback(); }
+    else { $('pinDots').classList.add('shake'); if (navigator.vibrate) navigator.vibrate([40, 40, 40]); setTimeout(() => { $('pinDots').classList.remove('shake'); pinBuf = ''; desenharDots(); }, 380); }
+  }
+});
+function bloquear() { if (!P.pin || !me) return; pinBuf = ''; desenharDots(); fecharSheet(); tela('tBloq'); }
+$('pinEsqueci').onclick = async () => { if (await confirmar('Esqueceu o PIN?', 'Você vai sair da conta neste aparelho e o PIN será apagado. Depois é só entrar de novo com e-mail e senha.', 'Sair e apagar PIN', true)) { salvarPref('pin', null); sair(); } };
+
+// ---------- dados ----------
+async function refresh() {
+  if (!me) return;
+  try {
+    const [c, cx, p, s, pd] = await Promise.all([
+      sb.from('config').select('*').eq('id', 1).single(),
+      sb.from('caixas').select('*').eq('operador', me.id).is('fechamento', null).maybeSingle(),
+      sb.from('movs').select('*').is('saida', null).is('cancelado', null).order('entrada'),
+      sb.from('movs').select('*').not('saida', 'is', null).order('saida', { ascending: false }).limit(80),
+      sb.from('pedidos_cancel').select('*, movs(placa,tipo,valor,saida,modelo)').eq('status', 'pendente').order('criado')
+    ]);
+    for (const r of [c, cx, p, s, pd]) if (r.error) throw r.error;
+    cfg = c.data; caixa = cx.data; patio = p.data; saidas = s.data; pedidos = pd.data; pend = new Set(pedidos.map(x => x.mov));
+    document.documentElement.style.setProperty('--pw', cfg.papel_mm == 58 ? '48mm' : '72mm');
+    try { resumo = await rpc('resumo_dia', {}); } catch (e) {}
+    online(true); render();
+    if (aba === 'fin' && !gestor()) renderFin();
+  } catch (e) { online(false); if (/JWT|session/i.test(e.message || '')) { await sb.auth.signOut(); tela('tLogin'); } }
+}
+function online(v) { $('offline').hidden = v; }
+function render() { renderPatio(); montarNav(); if (aba === 'hist') renderHist(); if (aba === 'caixa') renderCaixa(); }
+
+// ---------- PÁTIO ----------
+function tagTempo(m, mn) {
+  const c = cfg; if (pend.has(m.id)) return '<span class="badge warn">Cancelamento pedido</span>';
+  if (mn <= c.tolerancia) return '<span class="badge ok">Tolerância</span>';
+  const h = Math.ceil((mn - c.tolerancia) / c.fracao_min); return h >= 2 ? `<span class="badge warn">${h}ª hora</span>` : '';
+}
+function renderPatio() {
+  if (!cfg) return;
+  $('pStatus').innerHTML = caixa ? `Caixa aberto · desde ${hojeEh(caixa.abertura) ? hm(caixa.abertura) : dt(caixa.abertura)}` : '<span class="err-txt">Caixa fechado</span>';
+  $('pQtd').textContent = patio.length; $('pQtd2').textContent = patio.length ? patio.length + (patio.length === 1 ? ' veículo' : ' veículos') : '';
+  $('pHoje').textContent = R(resumo?.faturamento || 0);
+  const n = pedidos.length, d = ehDono() && n;
+  ['bPedidosM', 'bPedidosD'].forEach(id => $(id).hidden = !d); $('pedCountM').textContent = $('pedCountD').textContent = n;
+  $('pedBanner').hidden = !d; $('pedBannerTxt').innerHTML = `<b>${n} pedido${n > 1 ? 's' : ''} de cancelamento</b> aguardando você`;
+  const q = normPlaca($('pBusca').value), agora = new Date();
+  const l = patio.filter(m => !q || m.placa.includes(q)).sort((a, b) => new Date(b.entrada) - new Date(a.entrada));
+  $('pLista').innerHTML = l.length ? l.map(m => {
+    const mn = mins(m.entrada, agora), v = calc(mn, m.tipo, null);
+    return `<button class="it" onclick="abrirSaida('${m.id}')">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${m.tipo === 'moto' ? '<i class="ti ti-motorbike" aria-label="Moto"></i>' : ''}${hm(m.entrada)} · ${dur(mn)} ${tagTempo(m, mn)}</span></span><span class="val">${R(v)}</span></button>`;
+  }).join('') : `<div class="empty"><i class="ti ti-car-off" aria-hidden="true"></i>${q ? 'Nenhuma placa encontrada' : 'Nenhum veículo no pátio'}</div>`;
+}
+$('pBusca').oninput = renderPatio;
+$('bBuscaM').onclick = () => { $('pBuscaBox').hidden = !$('pBuscaBox').hidden; if (!$('pBuscaBox').hidden) $('pBusca').focus(); else { $('pBusca').value = ''; renderPatio(); } };
+$('bEntrada').onclick = abrirEntrada; $('bSaida').onclick = abrirBuscaSaida;
+['bPedidosM', 'bPedidosD', 'pedBanner'].forEach(id => $(id).onclick = abrirPedidos);
+
+// ---------- entrada ----------
+function abrirEntrada() {
+  if (!caixa) { toast('Abra o caixa antes de começar', 'err'); ir('caixa'); return; }
+  let tipo = ls.get('dv_tipo', 'carro');
+  abrirSheet(`<h3 class="sh-t">Nova entrada</h3>
+    <form id="fEnt"><div class="seg red mt12" id="eTipo"><button type="button" data-t="carro" class="${tipo === 'carro' ? 'on' : ''}"><i class="ti ti-car" aria-hidden="true"></i>Carro</button><button type="button" data-t="moto" class="${tipo === 'moto' ? 'on' : ''}"><i class="ti ti-motorbike" aria-hidden="true"></i>Moto</button></div>
+    <label class="lbl" for="ePlaca">Placa <span class="mut">· completa ou só o final</span></label>
+    <input class="inp plate-in" id="ePlaca" maxlength="8" placeholder="1D23" autocomplete="off" autocapitalize="characters" required autofocus>
+    <label class="lbl" for="eModelo">Modelo</label><input class="inp" id="eModelo" list="${tipo === 'moto' ? 'dlMoto' : 'dlCarro'}" placeholder="${tipo === 'moto' ? 'Ex.: CG 160' : 'Ex.: Onix'}" autocomplete="off">
+    <label class="opt" style="padding:12px 2px;border:0"><i class="ti ti-printer" aria-hidden="true"></i><span class="grow">Imprimir ticket</span><input type="checkbox" class="sw" id="eTk" ${P.ticket ? 'checked' : ''}></label>
+    <button class="btn pri full" id="eOk"><i class="ti ti-check" aria-hidden="true"></i>Registrar entrada</button></form>`);
+  grupo('#eTipo button', b => { tipo = b.dataset.t; ls.set('dv_tipo', tipo); $('eModelo').setAttribute('list', tipo === 'moto' ? 'dlMoto' : 'dlCarro'); $('eModelo').placeholder = tipo === 'moto' ? 'Ex.: CG 160' : 'Ex.: Onix'; });
+  $('eTk').onchange = () => salvarPref('ticket', $('eTk').checked);
+  $('fEnt').onsubmit = e => { e.preventDefault(); ocupado($('eOk'), async () => {
+    const m = await rpc('registrar_entrada', { p_placa: $('ePlaca').value, p_modelo: $('eModelo').value, p_tipo: tipo });
+    fecharSheet(); feedback(); toast('Entrada registrada · ' + m.placa);
+    if (P.ticket) imprimir(ticketEntrada(m));
+    await refresh();
+  }); };
+}
+
+// ---------- saída ----------
+function abrirBuscaSaida() {
+  if (!patio.length) { toast('Nenhum veículo no pátio', 'err'); return; }
+  abrirSheet(`<h3 class="sh-t">Saída</h3><p class="mut" style="margin:2px 0 10px">Digite a placa ou toque no veículo</p>
+    <input class="inp plate-in" id="bsPlaca" maxlength="8" placeholder="Placa" autocomplete="off" autocapitalize="characters" autofocus aria-label="Placa">
+    <div class="list mt12" id="bsLista" style="padding:0 4px;background:transparent"></div>`);
+  const desenhar = () => {
+    const q = normPlaca($('bsPlaca').value);
+    const l = patio.filter(m => !q || m.placa.includes(q)).slice(0, 30);
+    $('bsLista').innerHTML = l.length ? l.map(m => `<button class="it" data-id="${m.id}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">Entrou ${hm(m.entrada)} · ${dur(mins(m.entrada, new Date()))}</span></span><i class="ti ti-chevron-right mut" aria-hidden="true"></i></button>`).join('') : '<div class="empty">Nenhuma placa encontrada</div>';
+    $('bsLista').querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const id = b.dataset.id; fecharSheet(); setTimeout(() => abrirSaida(id), 240); });
+  };
+  $('bsPlaca').oninput = desenhar;
+  $('bsPlaca').onkeydown = e => { if (e.key === 'Enter') { const b = $('bsLista').querySelector('[data-id]'); if (b) b.click(); } };
+  desenhar();
+}
+function abrirSaida(id) {
+  const m = patio.find(x => x.id === id); if (!m) return;
+  if (!caixa) { toast('Abra o caixa para dar saída', 'err'); ir('caixa'); return; }
+  const t0 = new Date(), mn = mins(m.entrada, t0), convs = cfg.convenios || [], pendente = pend.has(m.id);
+  let conv = null, pg = null, modo = null, receb = null;
+  abrirSheet(`<div class="sh-head"><div>${plate(m.placa, true)}<div class="mut mt4">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</div></div>
+      <div class="ta-r"><div class="mut small">${dur(mn)} no pátio · desde ${hm(m.entrada)}</div><div class="num-xl" id="sTot"></div></div></div>
+    ${pendente ? '<div class="note warn"><i class="ti ti-clock-pause" aria-hidden="true"></i>Este veículo tem um pedido de cancelamento aguardando o dono.</div>' : ''}
+    ${convs.length ? `<span class="lbl">Convênio <span class="mut">· só com o ticket carimbado</span></span><div class="chips" id="sConv"><button class="chip on" data-c="">Nenhum</button>${convs.map(c => `<button class="chip" data-c="${esc(c.nome)}">${esc(c.nome)}</button>`).join('')}</div>` : ''}
+    <div id="sPagBox"><span class="lbl">Pagamento</span><div class="chips" id="sPag">${['dinheiro', 'pix', 'credito', 'debito'].map(k => `<button class="chip" data-p="${k}">${PAG[k]}</button>`).join('')}</div>
+      <div id="sDin" hidden><span class="lbl">Recebeu quanto?</span><div class="chips" id="sCash"><button class="chip" data-v="exato">Exato</button><button class="chip" data-v="20">R$ 20</button><button class="chip" data-v="50">R$ 50</button><button class="chip" data-v="100">R$ 100</button><button class="chip" data-v="outro">Outro</button></div>
+      <input class="inp mt8" id="sOutro" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Valor recebido (R$)" hidden aria-label="Valor recebido">
+      <div class="troco" id="sTroco" hidden></div></div></div>
+    <div class="note ok" id="sIsento" hidden><i class="ti ti-gift" aria-hidden="true"></i><span></span></div>
+    <button class="btn pri full mt16" id="sOk"><i class="ti ti-check" aria-hidden="true"></i>Confirmar saída</button>
+    <div class="sh-links">${pendente ? '' : `<button class="lnk" id="sCanc">${ehDono() ? 'Cancelar registro' : 'Pedir cancelamento'}</button>`}${autoriza() ? '<button class="lnk" id="sReimp">Reimprimir ticket</button>' : ''}</div>`);
+  const upd = () => {
+    const v = calc(mn, m.tipo, conv);
+    if (modo === 'exato') receb = v;
+    $('sTot').textContent = R(v);
+    $('sPagBox').hidden = v <= 0; $('sIsento').hidden = v > 0;
+    $('sIsento').querySelector('span').textContent = conv ? `Convênio ${conv} — sem cobrança` : 'Dentro da tolerância — sem cobrança';
+    const tr = $('sTroco');
+    if (pg === 'dinheiro' && receb != null && v > 0) {
+      tr.hidden = false;
+      if (receb < v) { tr.className = 'troco bad'; tr.innerHTML = `<span>Faltam</span><b>${R(v - receb)}</b>`; }
+      else { tr.className = 'troco'; tr.innerHTML = receb === v ? '<span>Sem troco</span><b>R$ 0,00</b>' : `<span>Devolver de troco</span><b>${R(receb - v)}</b>`; }
+    } else tr.hidden = true;
+    return v;
+  };
+  if (convs.length) grupo('#sConv button', b => { conv = b.dataset.c || null; upd(); });
+  grupo('#sPag button', b => { pg = b.dataset.p; $('sDin').hidden = pg !== 'dinheiro'; upd(); });
+  grupo('#sCash button', b => { modo = b.dataset.v; $('sOutro').hidden = modo !== 'outro';
+    if (modo === 'outro') { receb = $('sOutro').value ? +$('sOutro').value : null; $('sOutro').focus(); } else if (modo !== 'exato') receb = +modo; upd(); });
+  $('sOutro').oninput = () => { receb = $('sOutro').value ? +$('sOutro').value : null; upd(); };
+  upd();
+  $('sOk').onclick = () => ocupado($('sOk'), async () => {
+    const v = upd();
+    if (v > 0 && !pg) throw new Error('Escolha a forma de pagamento');
+    if (v > 0 && pg === 'dinheiro' && receb != null && receb < v) throw new Error('O valor recebido é menor que o total');
+    const r = await rpc('registrar_saida', { p_id: m.id, p_convenio: conv, p_pagamento: v > 0 ? pg : null, p_recebido: v > 0 && pg === 'dinheiro' ? receb : null, p_saida: t0.toISOString() });
+    fecharSheet(); feedback(); toast(`Saída ${r.placa} · ${R(r.valor)}${+r.valor !== v ? ' (recalculado)' : ''}`); await refresh();
+  });
+  if ($('sCanc')) $('sCanc').onclick = () => { fecharSheet(); setTimeout(() => cancelar(m.id), 260); };
+  if ($('sReimp')) $('sReimp').onclick = () => imprimir(ticketEntrada(m));
+}
+
+// ---------- cancelamento ----------
+async function cancelar(id) {
+  const m = patio.concat(saidas).find(x => x.id === id); if (!m) return;
+  const motivo = await pedirTexto(`${ehDono() ? 'Cancelar' : 'Pedir cancelamento —'} ${m.saida ? 'saída' : 'entrada'} ${m.placa}`, 'Motivo (ex.: placa digitada errada)', ehDono() ? 'Cancelar registro' : 'Enviar pedido');
+  if (!motivo) return;
+  await ocupado(null, async () => { const r = await rpc('pedir_cancelamento', { p_id: id, p_motivo: motivo }); toast(r === 'cancelado' ? 'Cancelado e registrado' : 'Pedido enviado ao dono'); await refresh(); });
+}
+function abrirPedidos() {
+  if (!pedidos.length) return;
+  abrirSheet(`<h3 class="sh-t">Pedidos de cancelamento</h3><p class="mut" style="margin:2px 0 6px">Aprovar cancela o registro. Recusar mantém como está.</p>
+    ${pedidos.map(p => { const m = p.movs || {}; return `<div class="card" style="background:var(--card2);margin-top:10px"><div class="row" style="align-items:flex-start">${plate(m.placa || '?')}<span class="badge">${m.saida ? 'Saída ' + R(m.valor) : 'Entrada'}</span></div>
+      <div class="mt8"><b>${esc(p.pedido_nome)}</b> <span class="mut small">· ${dt(p.criado)}</span></div><div class="mt4">“${esc(p.motivo)}”</div>
+      <div class="cta" style="margin-top:12px"><button class="btn sec" data-r="${p.id}">Recusar</button><button class="btn pri" data-a="${p.id}">Aprovar</button></div></div>`; }).join('')}`);
+  document.querySelectorAll('#sheetBody [data-a],#sheetBody [data-r]').forEach(b => b.onclick = () => ocupado(b, async () => {
+    const r = await rpc('decidir_cancelamento', { p_pedido: b.dataset.a || b.dataset.r, p_aprovar: !!b.dataset.a });
+    toast(r === 'aprovado' ? 'Cancelamento aprovado' : 'Pedido recusado'); feedback(); fecharSheet(); await refresh(); if (pedidos.length) abrirPedidos();
+  }));
+}
+
+// ---------- HISTÓRICO ----------
+$('hBusca').oninput = () => renderHist();
+function renderHist() {
+  const q = normPlaca($('hBusca').value);
+  const l = saidas.filter(m => !q || m.placa.includes(q));
+  $('hLista').innerHTML = l.length ? l.map(m => `<button class="it ${m.cancelado ? 'canc' : ''}" data-id="${m.id}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${hm(m.entrada)} → ${hm(m.saida)} · ${dur(m.minutos)}${m.cancelado ? ' <span class="badge err">Cancelado</span>' : pend.has(m.id) ? ' <span class="badge warn">Cancelamento pedido</span>' : ''}</span></span><span class="val">${R(m.valor)}<small>${m.convenio ? esc(m.convenio) : PAG[m.pagamento] || ''}</small></span></button>`).join('')
+    : `<div class="empty"><i class="ti ti-history" aria-hidden="true"></i>${q ? 'Nenhuma placa encontrada' : 'Nenhuma saída nas últimas horas'}</div>`;
+  $('hLista').querySelectorAll('[data-id]').forEach(b => b.onclick = () => detalheSaida(b.dataset.id));
+}
+function detalheSaida(id) {
+  const m = saidas.find(x => x.id === id); if (!m) return;
+  const podeCanc = !m.cancelado && !pend.has(m.id);
+  abrirSheet(`<div class="sh-head"><div>${plate(m.placa, true)}<div class="mut mt4">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</div></div><div class="ta-r"><div class="mut small">Total</div><div class="num-xl">${R(m.valor)}</div></div></div>
+    <div class="card mt12" style="background:var(--card2)">
+      <div class="kv"><span class="mut">Entrada</span><b>${dtl(m.entrada)}</b></div><div class="kv"><span class="mut">Saída</span><b>${dtl(m.saida)}</b></div>
+      <div class="kv"><span class="mut">Permanência</span><b>${dur(m.minutos)}</b></div><div class="kv"><span class="mut">Convênio</span><b>${esc(m.convenio || 'Nenhum')}</b></div>
+      <div class="kv"><span class="mut">Pagamento</span><b>${PAG[m.pagamento] || '—'}${m.troco != null && +m.troco > 0 ? ` · troco ${R(m.troco)}` : ''}</b></div>
+      <div class="kv"><span class="mut">Atendido por</span><b>${esc(m.op_saida_nome || '—')}</b></div></div>
+    ${m.cancelado ? `<div class="note err"><i class="ti ti-ban" aria-hidden="true"></i>Cancelado: ${esc(m.motivo)} (${esc(m.cancelado_por)})</div>` : pend.has(m.id) ? '<div class="note warn"><i class="ti ti-clock-pause" aria-hidden="true"></i>Pedido de cancelamento aguardando o dono.</div>' : ''}
+    ${podeCanc ? `<button class="btn dng full mt16" id="dCanc">${ehDono() ? 'Cancelar registro' : 'Pedir cancelamento'}</button>` : ''}
+    <button class="btn sec full mt8" id="dX">Fechar</button>`);
+  $('dX').onclick = fecharSheet; if ($('dCanc')) $('dCanc').onclick = () => { fecharSheet(); setTimeout(() => cancelar(m.id), 260); };
+}
+
+// ---------- CAIXA ----------
+function renderCaixa() {
+  const el = $('cxBody');
+  $('cxSub').textContent = caixa ? 'Aberto' : 'Fechado';
+  if (!caixa) {
+    el.innerHTML = `<div class="card" style="text-align:center;padding:24px 18px"><div class="ico" style="width:60px;height:60px;border-radius:18px;background:var(--card2);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:1.8rem"><i class="ti ti-cash-register" aria-hidden="true"></i></div>
+      <h2 style="margin:12px 0 4px;font-size:1.25rem">Abrir caixa</h2><p class="mut" style="margin:0">Informe quanto de troco está na gaveta agora.</p>
+      <form id="fAbrir" style="text-align:left"><label class="lbl" for="iFundo">Fundo de troco (R$)</label><input class="inp" id="iFundo" type="number" inputmode="decimal" step="0.01" min="0" value="0" required>
+      <button class="btn pri full mt16" id="bAbrir">Abrir caixa</button></form></div>`;
+    $('fAbrir').onsubmit = e => { e.preventDefault(); ocupado($('bAbrir'), async () => { await rpc('abrir_caixa', { p_fundo: +$('iFundo').value || 0 }); feedback(); toast('Caixa aberto'); await refresh(); ir('patio'); }); };
+    return;
+  }
+  const n = saidas.filter(m => m.caixa_saida === caixa.id && !m.cancelado).length;
+  el.innerHTML = `<div class="card"><div class="row"><div><div class="mut small">Responsável</div><div class="num-l">${esc(caixa.operador_nome)}</div></div><span class="badge ok"><i class="ti ti-point-filled" aria-hidden="true"></i>Aberto</span></div>
+      <div class="mt12"><div class="kv"><span class="mut">Aberto em</span><b>${dtl(caixa.abertura)}</b></div><div class="kv"><span class="mut">Fundo de troco</span><b>${R(caixa.fundo)}</b></div>
+      <div class="kv"><span class="mut">Saídas neste caixa</span><b>${n}</b></div><div class="kv"><span class="mut">Veículos no pátio</span><b>${patio.length}</b></div></div></div>
+    <button class="act" id="bSangria"><span class="ico"><i class="ti ti-arrow-bar-up" aria-hidden="true"></i></span><span><b>Sangria</b><small>Tirar dinheiro da gaveta</small></span><i class="ti ti-chevron-right chev" aria-hidden="true"></i></button>
+    <button class="act" id="bFechar"><span class="ico red"><i class="ti ti-lock" aria-hidden="true"></i></span><span><b>Fechar caixa</b><small>Conferir e encerrar o turno</small></span><i class="ti ti-chevron-right chev" aria-hidden="true"></i></button>`;
+  $('bSangria').onclick = abrirSangria; $('bFechar').onclick = () => abrirFechamento(null);
+}
+function abrirSangria() {
+  abrirSheet(`<h3 class="sh-t">Sangria</h3><p class="mut" style="margin:2px 0 4px">Registre sempre que tirar dinheiro da gaveta.</p>
+    <form id="fSg"><label class="lbl" for="sgV">Valor (R$)</label><input class="inp" id="sgV" type="number" inputmode="decimal" step="0.01" min="0.01" required autofocus>
+    <label class="lbl" for="sgM">Motivo</label><input class="inp" id="sgM" placeholder="Ex.: entregue ao Diego" required>
+    <button class="btn pri full mt16" id="sgOk">Registrar sangria</button></form>`);
+  $('fSg').onsubmit = e => { e.preventDefault(); ocupado($('sgOk'), async () => { await rpc('registrar_sangria', { p_valor: +$('sgV').value, p_motivo: $('sgM').value.trim() }); fecharSheet(); feedback(); toast('Sangria registrada'); await refresh(); }); };
+}
+function abrirFechamento(cxDono) {
+  const cxa = cxDono || caixa || {}; const ab = cxa.abertura ? new Date(cxa.abertura) : null;
+  const desde = ab ? (hojeEh(ab) ? 'as ' + hm(ab) : dt(ab)) : '';
+  abrirSheet(`<h3 class="sh-t">${cxDono ? 'Fechar caixa de ' + esc(cxDono.operador_nome) : 'Fechar caixa'}</h3>
+    ${ab ? `<div class="note warn"><i class="ti ti-clock" aria-hidden="true"></i><span>Turno: <b>${hojeEh(ab) ? 'hoje, das ' + hm(ab) : 'desde ' + dt(ab)} até agora</b>. Digite só o que entrou nesse período.</span></div>` : ''}
+    <form id="fFech">
+      <label class="lbl" for="fD">Dinheiro na gaveta · conte <b>tudo, com o troco de ${R(cxa.fundo || 0)}</b></label><input class="inp" id="fD" type="number" step="0.01" min="0" inputmode="decimal" required autofocus>
+      <label class="lbl" for="fP">Pix · só o que entrou desde ${desde}</label><input class="inp" id="fP" type="number" step="0.01" min="0" inputmode="decimal" required>
+      <label class="lbl" for="fC">Crédito · na maquininha, desde ${desde}</label><input class="inp" id="fC" type="number" step="0.01" min="0" inputmode="decimal" required>
+      <label class="lbl" for="fB">Débito · na maquininha, desde ${desde}</label><input class="inp" id="fB" type="number" step="0.01" min="0" inputmode="decimal" required>
+      <p class="mut small" style="margin:12px 2px 0">Você digita o que contou e só depois vê a conferência. Depois de fechado, o caixa não pode ser alterado.</p>
+      <button class="btn pri full mt16" id="fOk">Fechar caixa</button></form>`);
+  $('fFech').onsubmit = e => { e.preventDefault(); ocupado($('fOk'), async () => {
+    const inf = { dinheiro: +$('fD').value, pix: +$('fP').value, credito: +$('fC').value, debito: +$('fB').value };
+    const c = cxDono ? await rpc('fechar_caixa_dono', { p_caixa: cxDono.id, p_informado: inf }) : await rpc('fechar_caixa', { p_informado: inf });
+    feedback(); resultadoFechamento(c); await refresh(); if (cxDono) renderFin();
+  }); };
+}
+function resultadoFechamento(c) {
+  const ks = ['dinheiro', 'pix', 'credito', 'debito'], d = +c.diferenca;
+  abrirSheet(`<div style="text-align:center"><i class="ti ${d === 0 ? 'ti-circle-check' : 'ti-alert-triangle'}" style="font-size:3rem;color:var(${d === 0 ? '--ok' : d < 0 ? '--err' : '--warn'})" aria-hidden="true"></i>
+    <h3 class="sh-t" style="margin-top:6px">${d === 0 ? 'Caixa batendo' : d < 0 ? 'Faltando ' + R(-d) : 'Sobrando ' + R(d)}</h3><p class="mut" style="margin:0">Caixa fechado</p></div>
+    <div class="card mt16" style="background:var(--card2)"><div class="kv"><span class="mut tiny">FORMA</span><span class="mut tiny">SISTEMA · CONTADO</span></div>
+    ${ks.map(k => { const x = +c.informado[k] - +c.esperado[k]; return `<div class="kv"><span>${PAG[k]}</span><b class="num">${R(c.esperado[k])} · ${R(c.informado[k])}${Math.abs(x) > .004 ? ` <span class="${x < 0 ? 'err-txt' : 'ok-txt'}">(${x > 0 ? '+' : ''}${R(x)})</span>` : ''}</b></div>`; }).join('')}</div>
+    <button class="btn sec full mt16" id="rPr"><i class="ti ti-printer" aria-hidden="true"></i>Imprimir para conferir</button><button class="btn pri full mt8" id="rOk">Concluir</button>`);
+  $('rOk').onclick = fecharSheet; $('rPr').onclick = () => imprimirFechamento(c);
+}
+
+// ---------- impressão ----------
+function imprimir(html) { $('print').innerHTML = `<div class="tk">${html}</div>`; setTimeout(() => window.print(), 80); }
+const cab = () => `<div class="c"><b style="font-size:15px">DR. VALET</b><br>ESTACIONAMENTOS</div><hr>`;
+function ticketEntrada(m) {
+  return cab() + `<div class="c">TICKET DE ENTRADA<br>Nº ${String(m.codigo).padStart(5, '0')}</div><hr><div class="c big">${esc(m.placa)}</div><div class="c">${m.tipo === 'moto' ? 'MOTO' : 'CARRO'}${m.modelo ? ' · ' + esc(m.modelo) : ''}</div><hr>
+   Entrada: ${dtl(m.entrada)}<hr><div class="c" style="font-size:11px">Carro ${R(cfg.hora_carro)}/h · Moto ${R(cfg.hora_moto)}/h</div><div class="vazio">CARIMBO DO CONVÊNIO</div><div class="c" style="font-size:11px">Apresente este ticket na retirada.</div><br>`;
+}
+function resumoCaixa(c) {
+  const ks = ['dinheiro', 'pix', 'credito', 'debito'], sg = c.sangrias || [], totSg = sg.reduce((x, y) => x + +y.valor, 0);
+  const linha = (a, b) => `<div style="display:flex;justify-content:space-between"><span>${a}</span><span>${b}</span></div>`;
+  return cab() + `<div class="c"><b>FECHAMENTO DE CAIXA</b></div><hr>Funcionário: ${esc(c.operador_nome)}<br>Abertura:   ${dtl(c.abertura)}<br>Fechamento: ${dtl(c.fechamento)}<br>Fundo de troco: ${R(c.fundo)}<hr>
+   ${linha('', 'SISTEMA / CONTADO')}${ks.map(k => { const d = +c.informado[k] - +c.esperado[k]; return linha(PAG[k], `${R(c.esperado[k])} / ${R(c.informado[k])}`) + (Math.abs(d) > .004 ? linha('&nbsp;&nbsp;diferença', `<b>${R(d)}</b>`) : ''); }).join('')}
+   <hr>${sg.length ? `Sangrias (${sg.length}): ${R(totSg)}<br>${sg.map(x => `- ${R(x.valor)} ${esc(x.motivo || '')}`).join('<br>')}<hr>` : ''}
+   <div class="c" style="font-size:15px"><b>${+c.diferenca === 0 ? 'CAIXA BATENDO' : (c.diferenca < 0 ? 'FALTANDO ' : 'SOBRANDO ') + R(Math.abs(c.diferenca))}</b></div><hr>
+   Impresso em ${dtl(new Date())}<br><br><br>Funcionário: ____________________<br><br><br>Conferido por: __________________<br><br>`;
+}
+async function imprimirFechamento(c) { if (!c.sangrias) { const r = await sb.from('sangrias').select('valor,motivo').eq('caixa', c.id); c = { ...c, sangrias: r.data || [] }; } imprimir(resumoCaixa(c)); }
+
+// ---------- FINANCEIRO ----------
+let FIN = { per: 'hoje', tab: 'resumo', func: '', de: null, ate: null, dados: null, movQ: '', movN: 30, logN: 50 };
+const iso = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
+function periodo() {
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0); let de = new Date(hoje), ate = new Date(hoje);
+  if (FIN.per === '7d') de.setDate(de.getDate() - 6); else if (FIN.per === '30d') de.setDate(de.getDate() - 29);
+  else if (FIN.per === 'custom') { de = new Date((FIN.de || iso(hoje)) + 'T00:00:00'); ate = new Date((FIN.ate || iso(hoje)) + 'T00:00:00'); }
+  const fim = new Date(ate); fim.setHours(23, 59, 59, 999); return [de.toISOString(), fim.toISOString(), de, ate];
+}
+async function todos(q) { let out = [], i = 0; for (;;) { const { data, error } = await q().range(i, i + 999); if (error) throw error; out = out.concat(data); if (data.length < 1000) return out; i += 1000; } }
+$('bFinRef').onclick = () => renderFin(true);
+async function renderFin(forcar) {
+  if (!me) return;
+  const el = $('finBody');
+  if (!gestor()) {
+    $('finSub').textContent = 'Resumo de hoje';
+    const r = resumo || {};
+    el.innerHTML = `<div class="card"><div class="mut small">Faturamento de hoje</div><div class="num-xl">${R(r.faturamento)}</div><div class="mut small mt4">desde 00:00</div></div>
+      <div class="kpis mt12">${[['No pátio agora', r.no_patio], ['Entradas hoje', r.entradas], ['Saídas hoje', r.saidas], ['Com convênio', r.com_convenio], ['Sem convênio', r.sem_convenio], ['Cancelamentos', r.cancelamentos]].map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v ?? 0}</b></div>`).join('')}</div>
+      ${caixa ? '<button class="act" id="fnFech"><span class="ico red"><i class="ti ti-lock" aria-hidden="true"></i></span><span><b>Fechar meu caixa</b><small>Conferir e encerrar o turno</small></span><i class="ti ti-chevron-right chev" aria-hidden="true"></i></button>' : ''}`;
+    if ($('fnFech')) $('fnFech').onclick = () => abrirFechamento(null);
+    try { resumo = await rpc('resumo_dia', {}); } catch (e) {}
+    return;
+  }
+  const [a, b, de, ate] = periodo();
+  $('finSub').textContent = FIN.per === 'hoje' ? 'Hoje' : FIN.per === '7d' ? 'Últimos 7 dias' : FIN.per === '30d' ? 'Últimos 30 dias' : `${de.toLocaleDateString('pt-BR')} a ${ate.toLocaleDateString('pt-BR')}`;
+  if (forcar || !FIN.dados || FIN.dados.chave !== a + b) {
+    el.innerHTML = filtrosFin() + '<div class="empty"><i class="ti ti-loader-2" aria-hidden="true"></i>Carregando…</div>'; ligarFiltros();
+    try {
+      const [mv, cxs, ab, lg] = await Promise.all([
+        todos(() => sb.from('movs').select('*').or(`and(entrada.gte.${a},entrada.lte.${b}),and(saida.gte.${a},saida.lte.${b})`).order('entrada', { ascending: false })),
+        todos(() => sb.from('caixas').select('*, sangrias(valor,motivo)').gte('fechamento', a).lte('fechamento', b).order('fechamento', { ascending: false })),
+        sb.from('caixas').select('*, sangrias(valor)').is('fechamento', null),
+        sb.from('auditoria').select('*').gte('ts', a).lte('ts', b).order('ts', { ascending: false }).limit(1000)]);
+      if (ab.error) throw ab.error; if (lg.error) throw lg.error;
+      let movAb = [];
+      if (ab.data.length) { const r = await sb.from('movs').select('caixa_saida,valor,pagamento').in('caixa_saida', ab.data.map(c => c.id)).is('cancelado', null); if (r.error) throw r.error; movAb = r.data; }
+      FIN.dados = { chave: a + b, mv, cxs, ab: ab.data, lg: lg.data, movAb, a, b, de, ate };
+    } catch (e) { el.innerHTML = filtrosFin() + `<div class="note err"><i class="ti ti-alert-circle" aria-hidden="true"></i>${esc(traduz(e.message))}</div>`; ligarFiltros(); return; }
+  }
+  desenharFin();
+}
+function filtrosFin() {
+  const D = FIN.dados, nomes = new Set();
+  if (D) { D.mv.forEach(m => { m.op_entrada_nome && nomes.add(m.op_entrada_nome); m.op_saida_nome && nomes.add(m.op_saida_nome); }); D.cxs.forEach(c => c.operador_nome && nomes.add(c.operador_nome)); D.ab.forEach(c => c.operador_nome && nomes.add(c.operador_nome)); }
+  if (FIN.func) nomes.add(FIN.func);
+  return `<div class="tabs" id="fPer">${[['hoje', 'Hoje'], ['7d', '7 dias'], ['30d', '30 dias'], ['custom', 'Período']].map(([k, n]) => `<button data-p="${k}" class="${FIN.per === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+    ${FIN.per === 'custom' ? `<div class="cta" style="margin:-4px 0 12px"><input class="inp" type="date" id="fDe" value="${FIN.de || iso(new Date())}" aria-label="De"><input class="inp" type="date" id="fAte" value="${FIN.ate || iso(new Date())}" aria-label="Até"></div>` : ''}
+    <select class="inp" id="fFunc" aria-label="Funcionário"><option value="">Todos os funcionários</option>${[...nomes].sort((x, y) => x.localeCompare(y, 'pt-BR')).map(n => `<option ${n === FIN.func ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+    <div class="seg mt12" id="fTab">${[['resumo', 'Resumo'], ['mov', 'Movimentos'], ['cx', 'Caixas'], ['aud', 'Auditoria']].map(([k, n]) => `<button data-t="${k}" class="${FIN.tab === k ? 'on' : ''}">${n}</button>`).join('')}</div><div id="finTab" class="mt12"></div>`;
+}
+function ligarFiltros() {
+  document.querySelectorAll('#fPer button').forEach(b => b.onclick = () => { FIN.per = b.dataset.p; FIN.dados = null; renderFin(); });
+  if ($('fDe')) { $('fDe').onchange = () => { FIN.de = $('fDe').value; FIN.dados = null; renderFin(); }; $('fAte').onchange = () => { FIN.ate = $('fAte').value; FIN.dados = null; renderFin(); }; }
+  if ($('fFunc')) $('fFunc').onchange = () => { FIN.func = $('fFunc').value; desenharFin(); };
+  document.querySelectorAll('#fTab button').forEach(b => b.onclick = () => { FIN.tab = b.dataset.t; FIN.movN = 30; FIN.logN = 50; desenharFin(); });
+}
+function grafico(itens, fmt, rotular) {
+  const max = Math.max(1, ...itens.map(x => x.v)); if (!itens.some(x => x.v > 0)) return '<div class="empty" style="padding:20px">Sem movimento no período</div>';
+  const topo = Math.max(...itens.map(x => x.v));
+  return '<div class="graf">' + itens.map(x => `<div class="bar ${x.v === topo && topo > 0 ? 'hi' : ''}" title="${esc(x.r)}: ${fmt(x.v)}"><i style="height:${Math.max(2, Math.round(x.v / max * 100))}%"></i><span>${x.l ?? ''}</span></div>`).join('') + '</div>';
+}
+function desenharFin() {
+  const D = FIN.dados; if (!D) return;
+  $('finBody').innerHTML = filtrosFin(); ligarFiltros();
+  const f = FIN.func, { a, b } = D;
+  const mv = f ? D.mv.filter(m => m.op_entrada_nome === f || m.op_saida_nome === f) : D.mv;
+  const cxs = f ? D.cxs.filter(c => c.operador_nome === f) : D.cxs;
+  const lg = f ? D.lg.filter(l => l.quem === f) : D.lg;
+  const abertos = f ? D.ab.filter(c => c.operador_nome === f) : D.ab;
+  const sai = mv.filter(m => m.saida && m.saida >= a && m.saida <= b && !m.cancelado && (!f || m.op_saida_nome === f));
+  const ents = mv.filter(m => m.entrada >= a && m.entrada <= b && !m.cancelado && (!f || m.op_entrada_nome === f));
+  const canc = mv.filter(m => m.cancelado && m.cancelado >= a && m.cancelado <= b);
+  const fat = sai.reduce((s, m) => s + +m.valor, 0), conv = sai.filter(m => m.convenio).length;
+  const tm = sai.length ? Math.round(sai.reduce((s, m) => s + m.minutos, 0) / sai.length) : 0;
+  FIN.csv = mv;
+  const T = $('finTab');
+  if (FIN.tab === 'resumo') {
+    const dias = Math.round((D.ate - D.de) / 864e5) + 1;
+    let g1, g1t;
+    if (dias <= 1) { g1t = 'Faturamento por hora'; const h = Array.from({ length: 24 }, (_, i) => ({ r: i + 'h', l: i % 4 === 0 ? i + 'h' : '', v: 0 })); sai.forEach(m => h[new Date(m.saida).getHours()].v += +m.valor); g1 = grafico(h, R); }
+    else { g1t = 'Faturamento por dia'; const n = Math.min(dias, 62), lista = [], idx = {};
+      for (let i = 0; i < n; i++) { const d = new Date(D.de); d.setDate(d.getDate() + i); idx[d.toDateString()] = lista.length; lista.push({ r: d.toLocaleDateString('pt-BR'), l: n <= 10 || i % Math.ceil(n / 8) === 0 ? d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '', v: 0 }); }
+      sai.forEach(m => { const k = new Date(m.saida).toDateString(); if (idx[k] != null) lista[idx[k]].v += +m.valor; }); g1 = grafico(lista, R); }
+    const hs = Array.from({ length: 24 }, (_, i) => ({ r: i + 'h', l: i % 4 === 0 ? i + 'h' : '', v: 0 })); ents.forEach(m => hs[new Date(m.entrada).getHours()].v++);
+    const agrupa = (arr, fn) => { const o = {}; arr.forEach(m => { const k = fn(m); o[k] = o[k] || { q: 0, v: 0 }; o[k].q++; o[k].v += +m.valor; }); return Object.entries(o).sort((x, y) => y[1].v - x[1].v || y[1].q - x[1].q); };
+    const linhaBarra = (nome, q, v, tot) => `<div style="padding:10px 0;border-top:1px solid var(--line)"><div class="row"><span>${nome} <span class="mut small">· ${q}</span></span><b class="num">${R(v)}</b></div><div class="prog"><i style="width:${tot ? Math.round(v / tot * 100) : 0}%"></i></div></div>`;
+    const ops = {};
+    sai.forEach(m => { const k = m.op_saida_nome || '-'; ops[k] = ops[k] || { s: 0, g: 0, c: 0, v: 0 }; ops[k].s++; ops[k].v += +m.valor; if (m.convenio && +m.valor === 0) ops[k].g++; });
+    canc.forEach(m => { const k = m.op_saida_nome || m.op_entrada_nome || '-'; ops[k] = ops[k] || { s: 0, g: 0, c: 0, v: 0 }; ops[k].c++; });
+    T.innerHTML = `<div class="card"><div class="mut small">Faturamento</div><div class="num-xl">${R(fat)}</div><div class="mut small mt4">${sai.length} saída${sai.length === 1 ? '' : 's'} · ${g1t.toLowerCase()}</div>${g1}</div>
+      <div class="kpis mt12">${[['Entradas', ents.length], ['Saídas', sai.length], ['Ticket médio', R(sai.length ? fat / sai.length : 0)], ['Permanência', dur(tm)], ['Com convênio', conv], ['Sem convênio', sai.length - conv], ['Cancelamentos', canc.length], ['No pátio agora', patio.length]].map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v}</b></div>`).join('')}</div>
+      <div class="sec-t"><span>Caixas abertos agora</span><span class="mut">ao vivo</span></div>
+      <div class="list">${abertos.length ? abertos.map(c => { const s = { dinheiro: 0, pix: 0, credito: 0, debito: 0 }; D.movAb.filter(m => m.caixa_saida === c.id && s[m.pagamento] != null).forEach(m => s[m.pagamento] += +m.valor);
+        const din = +c.fundo + s.dinheiro - (c.sangrias || []).reduce((x, y) => x + +y.valor, 0);
+        return `<div class="it" style="flex-wrap:wrap"><span class="avatar" style="width:40px;height:40px;font-size:1rem">${esc((c.operador_nome || '?')[0].toUpperCase())}</span><span class="grow"><span class="t1">${esc(c.operador_nome)}</span><span class="t2">desde ${dt(c.abertura)} · gaveta ${R(din)}</span><span class="t2">Pix ${R(s.pix)} · Crédito ${R(s.credito)} · Débito ${R(s.debito)}</span></span><span class="val">${R(s.dinheiro + s.pix + s.credito + s.debito)}<small>recebido</small></span>
+        ${ehDono() && c.operador !== me.id ? `<button class="btn sec" style="width:100%;height:44px;margin-top:8px" data-fc="${c.id}">Fechar este caixa</button>` : ''}</div>`; }).join('') : '<div class="empty" style="padding:20px">Nenhum caixa aberto</div>'}</div>
+      <div class="grid2"><div><div class="sec-t"><span>Por pagamento</span></div><div class="card" style="padding:4px 16px">${agrupa(sai, m => m.pagamento).map(([k, o]) => linhaBarra(PAG[k] || k, o.q, o.v, fat)).join('') || '<div class="empty" style="padding:16px">—</div>'}</div></div>
+      <div><div class="sec-t"><span>Por convênio</span></div><div class="card" style="padding:4px 16px">${agrupa(sai, m => m.convenio || 'Sem convênio').map(([k, o]) => `<div class="kv"><span>${esc(k)} <span class="mut small">· ${o.q}</span></span><b class="num">${R(o.v)}</b></div>`).join('') || '<div class="empty" style="padding:16px">—</div>'}</div></div></div>
+      <div class="sec-t"><span>Por funcionário</span></div><div class="list">${Object.entries(ops).sort((x, y) => y[1].v - x[1].v).map(([k, o]) => `<div class="it"><span class="avatar" style="width:40px;height:40px;font-size:1rem;background:var(--card2);color:var(--text)">${esc(k[0] || '?').toUpperCase()}</span><span class="grow"><span class="t1">${esc(k)}</span><span class="t2">${o.s} saídas · ${o.g} convênios grátis${o.c ? ` · <span class="err-txt">${o.c} cancelamento${o.c > 1 ? 's' : ''}</span>` : ''}</span></span><span class="val">${R(o.v)}</span></div>`).join('') || '<div class="empty" style="padding:20px">Sem saídas no período</div>'}</div>
+      <div class="sec-t"><span>Entradas por horário</span></div><div class="card">${grafico(hs, v => v + ' veíc.')}</div>`;
+    T.querySelectorAll('[data-fc]').forEach(btn => btn.onclick = () => abrirFechamento(D.ab.find(x => x.id === btn.dataset.fc)));
+  } else if (FIN.tab === 'mov') {
+    const q = normPlaca(FIN.movQ);
+    const l = mv.filter(m => !q || m.placa.includes(q)); const vis = l.slice(0, FIN.movN);
+    T.innerHTML = `<div class="row" style="gap:8px"><input class="inp" id="mvQ" placeholder="Buscar placa" value="${esc(FIN.movQ)}" aria-label="Buscar placa nos movimentos" autocomplete="off"><button class="btn sec" id="mvCsv" style="flex:none;height:52px" aria-label="Exportar planilha"><i class="ti ti-download" aria-hidden="true"></i><span class="small">Planilha</span></button></div>
+      <div class="mut small" style="margin:10px 4px">${l.length} movimento${l.length === 1 ? '' : 's'}</div>
+      <div class="list">${vis.map(m => `<div class="it ${m.cancelado ? 'canc' : ''}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${dt(m.entrada)} → ${m.saida ? hm(m.saida) : '<span class="badge">no pátio</span>'}${m.saida ? ' · ' + dur(m.minutos) : ''} · ${esc(m.op_saida_nome || m.op_entrada_nome || '')}${m.cancelado ? ` <span class="badge err">Cancelado</span>` : ''}</span>${m.cancelado ? `<span class="t2">“${esc(m.motivo)}” · ${esc(m.cancelado_por)}</span>` : ''}</span><span class="val">${m.saida ? R(m.valor) : ''}<small>${m.convenio ? esc(m.convenio) : PAG[m.pagamento] || ''}</small></span></div>`).join('') || '<div class="empty" style="padding:20px">Sem movimentos</div>'}</div>
+      ${l.length > FIN.movN ? `<button class="btn sec full mt12" id="mvMais">Mostrar mais (${l.length - FIN.movN})</button>` : ''}`;
+    $('mvQ').oninput = () => { FIN.movQ = $('mvQ').value; FIN.movN = 30; const pos = $('mvQ').selectionStart; desenharFin(); $('mvQ').focus(); $('mvQ').setSelectionRange(pos, pos); };
+    if ($('mvMais')) $('mvMais').onclick = () => { FIN.movN += 30; desenharFin(); };
+    $('mvCsv').onclick = exportarCsv;
+  } else if (FIN.tab === 'cx') {
+    const soma = o => o ? Object.values(o).reduce((x, y) => x + +y, 0) : 0;
+    T.innerHTML = `<div class="list">${cxs.length ? cxs.map(c => `<div class="it" style="flex-wrap:wrap"><span class="grow"><span class="t1">${esc(c.operador_nome)}</span><span class="t2">${dt(c.abertura)} → ${hm(c.fechamento)} · sistema ${R(soma(c.esperado))} · contado ${R(soma(c.informado))}</span></span>
+      <span class="val ${+c.diferenca < 0 ? 'err-txt' : +c.diferenca > 0 ? 'ok-txt' : ''}">${+c.diferenca === 0 ? '<i class="ti ti-circle-check ok-txt" aria-hidden="true"></i> ' : ''}${R(c.diferenca)}<small>diferença</small></span>
+      <button class="btn sec" style="width:100%;height:44px;margin-top:8px" data-imp="${c.id}"><i class="ti ti-printer" aria-hidden="true"></i>Imprimir</button></div>`).join('') : '<div class="empty" style="padding:20px">Nenhum caixa fechado no período</div>'}</div>`;
+    T.querySelectorAll('[data-imp]').forEach(btn => btn.onclick = () => imprimirFechamento(D.cxs.find(x => x.id === btn.dataset.imp)));
+  } else {
+    const vis = lg.slice(0, FIN.logN);
+    T.innerHTML = `<div class="list">${vis.map(l => `<div class="it" style="min-height:58px"><span class="grow"><span class="t1">${/CANCEL/.test(l.acao) ? `<span class="badge err">${esc(l.acao)}</span>` : esc(l.acao)}</span><span class="t2">${esc(l.det)}</span></span><span class="val" style="font-weight:500">${esc(l.quem)}<small>${dt(l.ts)}</small></span></div>`).join('') || '<div class="empty" style="padding:20px">Sem registros</div>'}</div>
+      ${lg.length > FIN.logN ? `<button class="btn sec full mt12" id="lgMais">Mostrar mais (${lg.length - FIN.logN})</button>` : ''}`;
+    if ($('lgMais')) $('lgMais').onclick = () => { FIN.logN += 50; desenharFin(); };
+  }
+}
+function exportarCsv() {
+  const linhas = [['Nº', 'Placa', 'Tipo', 'Modelo', 'Entrada', 'Saída', 'Minutos', 'Convênio', 'Valor', 'Pagamento', 'Funcionário', 'Status']];
+  (FIN.csv || []).forEach(m => linhas.push([m.codigo, m.placa, m.tipo, m.modelo, dtl(m.entrada), m.saida ? dtl(m.saida) : '', m.minutos ?? '', m.convenio || '', m.valor != null ? String(m.valor).replace('.', ',') : '', PAG[m.pagamento] || '', m.op_saida_nome || m.op_entrada_nome, m.cancelado ? 'CANCELADO: ' + m.motivo : (m.saida ? 'OK' : 'No pátio')]));
+  const csv = '﻿' + linhas.map(l => l.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
+  const [, , de, ate] = periodo();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `drvalet_${iso(de)}_a_${iso(ate)}${FIN.func ? '_' + FIN.func.replace(/[^\w-]+/g, '-') : ''}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// ---------- CONFIGURAÇÕES ----------
+let promptInstalar = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstalar = e; });
+function renderMais() {
+  const opt = (id, ic, txt, dir = '', sub = '') => `<button class="opt" id="${id}"><i class="ti ${ic}" aria-hidden="true"></i><span class="grow">${txt}${sub ? `<small>${sub}</small>` : ''}</span><span class="r">${dir}<i class="ti ti-chevron-right" aria-hidden="true"></i></span></button>`;
+  const sw = (id, ic, txt, on, sub = '') => `<label class="opt" for="${id}"><i class="ti ${ic}" aria-hidden="true"></i><span class="grow">${txt}${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" class="sw" id="${id}" ${on ? 'checked' : ''}></label>`;
+  $('maisBody').innerHTML = `
+    <div class="grp"><div class="opt" style="border:0"><span class="avatar">${esc((me.nome || '?')[0].toUpperCase())}</span><span class="grow"><b>${esc(me.nome)}</b><small>${PAPEIS[me.papel]} · ${esc(user.email)}</small></span></div></div>
+    <div class="gtitle">Aparência</div>
+    <div class="grp" style="padding:12px"><div class="seg" id="mTema">${[['auto', 'Automático'], ['claro', 'Claro'], ['escuro', 'Escuro']].map(([k, n]) => `<button data-v="${k}" class="${P.tema === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <div class="mut small" style="margin:12px 4px 8px">Tamanho do texto</div><div class="seg" id="mTexto">${[['normal', 'Normal'], ['grande', 'Grande'], ['extra', 'Extra']].map(([k, n]) => `<button data-v="${k}" class="${P.texto === k ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+    <div class="gtitle">Uso neste aparelho</div>
+    <div class="grp">${sw('mTicket', 'ti-printer', 'Imprimir ticket na entrada', P.ticket)}${sw('mVibrar', 'ti-vibration', 'Vibrar ao confirmar', P.vibrar)}${sw('mSons', 'ti-volume', 'Sons', P.sons)}${sw('mTela', 'ti-device-mobile', 'Manter a tela ligada', P.tela, 'Útil no balcão')}</div>
+    <div class="gtitle">Segurança</div>
+    <div class="grp">${sw('mPin', 'ti-lock', 'Bloquear app com PIN', !!P.pin, 'Pede um PIN de 4 números ao abrir')}${opt('mSenha', 'ti-key', 'Trocar minha senha')}</div>
+    ${ehDono() ? `<div class="gtitle">Administração</div><div class="grp">${opt('aPrecos', 'ti-receipt-2', 'Preços e convênios')}${opt('aEquipe', 'ti-users', 'Equipe', '', 'Liberar acessos e cargos')}${opt('aEmails', 'ti-mail', 'E-mails do dono', '', 'Resumo diário e avisos')}${opt('aImp', 'ti-printer', 'Impressora')}</div>` : ''}
+    <div class="gtitle">Ajuda</div>
+    <div class="grp">${opt('hManual', 'ti-book', 'Manual do sistema')}${opt('hInstalar', 'ti-download', 'Instalar o app')}${opt('hSobre', 'ti-info-circle', 'Sobre', 'Versão ' + VERSAO)}</div>
+    <div class="grp mt16"><button class="opt dng" id="mSair"><i class="ti ti-logout" aria-hidden="true"></i><span class="grow">Sair da conta</span></button></div>
+    <div style="height:12px"></div>`;
+  grupo('#mTema button', b => salvarPref('tema', b.dataset.v));
+  grupo('#mTexto button', b => salvarPref('texto', b.dataset.v));
+  $('mTicket').onchange = e => salvarPref('ticket', e.target.checked);
+  $('mVibrar').onchange = e => { salvarPref('vibrar', e.target.checked); if (e.target.checked) feedback(); };
+  $('mSons').onchange = e => { salvarPref('sons', e.target.checked); if (e.target.checked) beep(); };
+  $('mTela').onchange = e => { salvarPref('tela', e.target.checked); if (e.target.checked && !('wakeLock' in navigator)) toast('Este aparelho não permite manter a tela ligada', 'err'); };
+  $('mPin').onchange = e => { const on = e.target.checked; e.target.checked = !!P.pin; if (on) definirPin(); else desligarPin(); };
+  $('mSenha').onclick = pedirNovaSenha;
+  if (ehDono()) { $('aPrecos').onclick = () => abrirAdm('precos'); $('aEquipe').onclick = () => abrirAdm('equipe'); $('aEmails').onclick = () => abrirAdm('emails'); $('aImp').onclick = () => abrirAdm('impressora'); }
+  $('hManual').onclick = () => location.href = 'guia.html';
+  $('hInstalar').onclick = instalarApp;
+  $('hSobre').onclick = () => abrirSheet(`<div style="text-align:center"><svg class="logo logo-big" viewBox="0 0 245 76" role="img" aria-label="Dr. Valet" style="margin:6px auto 12px"><use href="#logo"/></svg><p class="mut" style="margin:0">Sistema de pátio e caixa</p><p style="margin:6px 0 0">Versão ${VERSAO}</p></div><button class="btn sec full mt16" onclick="fecharSheet()">Fechar</button>`);
+  $('mSair').onclick = async () => { const msg = caixa ? 'Seu caixa continua <b>aberto</b>. Se for embora, feche o caixa antes.' : 'Sair da sua conta neste aparelho?'; if (await confirmar('Sair da conta', msg, 'Sair', true)) sair(); };
+}
+function instalarApp() {
+  if (promptInstalar) { promptInstalar.prompt(); promptInstalar.userChoice.finally(() => promptInstalar = null); return; }
+  abrirSheet(`<h3 class="sh-t">Instalar o app</h3>
+    <div class="kv"><span><b>Android</b></span><span class="mut">Chrome → menu ⋮ → Instalar app</span></div>
+    <div class="kv"><span><b>iPhone</b></span><span class="mut">Safari → Compartilhar → Adicionar à Tela de Início</span></div>
+    <div class="kv"><span><b>PC</b></span><span class="mut">Chrome ou Edge → ícone de instalar na barra de endereço</span></div>
+    <button class="btn sec full mt16" onclick="fecharSheet()">Entendi</button>`);
+}
+function definirPin() {
+  let primeiro = null;
+  abrirSheet(`<h3 class="sh-t">Criar PIN</h3><p class="mut" style="margin:2px 0 4px">4 números. Ele vale só para este aparelho.</p><form id="fPin"><input class="inp plate-in" id="pinA" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autofocus aria-label="PIN" autocomplete="off"><p class="mut small" id="pinMsg" style="text-align:center;margin:10px 0 0">Digite o PIN</p><button class="btn pri full mt16">Continuar</button></form>`);
+  $('fPin').onsubmit = async e => { e.preventDefault(); const v = $('pinA').value;
+    if (!/^\d{4}$/.test(v)) { toast('Use 4 números', 'err'); return; }
+    if (!primeiro) { primeiro = v; $('pinA').value = ''; $('pinMsg').textContent = 'Repita o PIN'; $('pinA').focus(); return; }
+    if (v !== primeiro) { primeiro = null; $('pinA').value = ''; $('pinMsg').textContent = 'Não confere. Digite de novo'; toast('Os PINs não são iguais', 'err'); return; }
+    salvarPref('pin', await hashPin(v)); fecharSheet(); toast('PIN ativado'); renderMais(); };
+}
+function desligarPin() {
+  abrirSheet(`<h3 class="sh-t">Desligar PIN</h3><form id="fPin"><input class="inp plate-in" id="pinA" type="password" inputmode="numeric" maxlength="4" required autofocus aria-label="PIN atual" autocomplete="off"><p class="mut small" style="text-align:center;margin:10px 0 0">Digite o PIN atual</p><button class="btn dng full mt16">Desligar</button></form>`);
+  $('fPin').onsubmit = async e => { e.preventDefault(); if (await hashPin($('pinA').value) !== P.pin) { toast('PIN incorreto', 'err'); return; } salvarPref('pin', null); fecharSheet(); toast('PIN desligado'); renderMais(); };
+}
+
+// ---------- ADMINISTRAÇÃO (dono) ----------
+$('admVoltar').onclick = () => ir('mais');
+function abrirAdm(qual) {
+  aba = 'adm'; document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === 's-adm')); montarNav(); window.scrollTo(0, 0);
+  const B = $('admBody');
+  if (qual === 'precos') {
+    $('admTit').textContent = 'Preços e convênios'; const c = cfg;
+    B.innerHTML = `<form id="fPr"><div class="card"><div class="cta" style="margin:0"><div><label class="lbl" for="cCarro" style="margin-top:0">Carro · por hora</label><input class="inp" id="cCarro" type="number" step="0.01" min="0" value="${c.hora_carro}"></div><div><label class="lbl" for="cMoto" style="margin-top:0">Moto · por hora</label><input class="inp" id="cMoto" type="number" step="0.01" min="0" value="${c.hora_moto}"></div></div>
+      <div class="cta" style="margin:0"><div><label class="lbl" for="cTol">Tolerância (min)</label><input class="inp" id="cTol" type="number" min="0" value="${c.tolerancia}"></div><div><label class="lbl" for="cFra">Cobrar a cada (min)</label><input class="inp" id="cFra" type="number" min="1" value="${c.fracao_min}"></div></div>
+      <label class="lbl" for="cTeto">Valor máximo / diária (R$, 0 = sem)</label><input class="inp" id="cTeto" type="number" step="0.01" min="0" value="${c.teto}">
+      <p class="mut small" style="margin:12px 2px 0">A tolerância vale a cada hora: com ${c.tolerancia} min, até ${c.fracao_min + +c.tolerancia} min cobra 1 hora.</p></div>
+      <div class="sec-t"><span>Convênios</span><button type="button" class="lnk" id="cAdd">+ Adicionar</button></div>
+      <div id="cConvs"></div>
+      <button class="btn pri full mt16" id="cOk">Salvar</button></form>`;
+    const linha = (cv = { nome: '', horas_gratis: 1, gratis: false }) => { const d = document.createElement('div'); d.className = 'card cv'; d.style.marginTop = '10px';
+      d.innerHTML = `<div class="row"><input class="inp cvN" placeholder="Nome do convênio" value="${esc(cv.nome)}" aria-label="Nome do convênio"><button type="button" class="ibtn cvX" aria-label="Remover convênio" style="background:var(--err-bg);color:var(--err);flex:none"><i class="ti ti-trash" aria-hidden="true"></i></button></div>
+        <div class="row mt8"><label class="opt" style="padding:6px 2px;border:0;flex:1"><span class="grow">Tudo grátis</span><input type="checkbox" class="sw cvG" ${cv.gratis ? 'checked' : ''}></label></div>
+        <div class="cvHb" ${cv.gratis ? 'hidden' : ''}><label class="lbl" style="margin-top:4px">Horas grátis</label><input class="inp cvH" type="number" step="0.5" min="0" value="${+cv.horas_gratis || 0}" aria-label="Horas grátis"></div>`;
+      d.querySelector('.cvX').onclick = () => d.remove(); d.querySelector('.cvG').onchange = e => d.querySelector('.cvHb').hidden = e.target.checked; return d; };
+    (c.convenios || []).forEach(cv => $('cConvs').appendChild(linha(cv)));
+    $('cAdd').onclick = () => $('cConvs').appendChild(linha());
+    $('fPr').onsubmit = e => { e.preventDefault(); const convs = [...document.querySelectorAll('#cConvs .cv')].map(r => ({ nome: r.querySelector('.cvN').value.trim(), horas_gratis: +r.querySelector('.cvH').value || 0, gratis: r.querySelector('.cvG').checked })).filter(x => x.nome);
+      ocupado($('cOk'), async () => { cfg = await rpc('salvar_config', { p: { hora_carro: +$('cCarro').value, hora_moto: +$('cMoto').value, tolerancia: +$('cTol').value, fracao_min: +$('cFra').value, teto: +$('cTeto').value, convenios: convs }, p_pin: '' }); feedback(); toast('Preços salvos'); await refresh(); abrirAdm('precos'); }); };
+  } else if (qual === 'equipe') {
+    $('admTit').textContent = 'Equipe';
+    B.innerHTML = `<div class="note info" style="margin-top:0"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Funcionário novo cria a conta no celular dele. Depois você libera aqui. Quem sair da empresa: <b>Bloqueado</b>.</span></div><div class="list mt12" id="eqL"><div class="empty">Carregando…</div></div>`;
+    sb.from('perfis').select('*').order('criado').then(({ data, error }) => {
+      if (error) { toast(traduz(error.message), 'err'); return; }
+      $('eqL').innerHTML = data.map(p => `<div class="it" style="flex-wrap:wrap"><span class="avatar" style="width:40px;height:40px;font-size:1rem${p.papel === 'pendente' ? ';background:var(--warn-bg);color:var(--warn)' : ''}">${esc((p.nome || '?')[0].toUpperCase())}</span><span class="grow"><span class="t1">${esc(p.nome)}${p.id === me.id ? ' <span class="mut small">(você)</span>' : ''}</span><span class="t2">Desde ${new Date(p.criado).toLocaleDateString('pt-BR')}${p.papel === 'pendente' ? ' <span class="badge warn">Aguardando</span>' : ''}</span></span>
+        ${p.id === me.id ? `<span class="badge red">${PAPEIS[p.papel]}</span>` : `<select class="inp" data-u="${p.id}" data-nome="${esc(p.nome)}" style="width:160px;height:46px" aria-label="Acesso de ${esc(p.nome)}">${Object.entries(PAPEIS).map(([k, n]) => `<option value="${k}" ${p.papel === k ? 'selected' : ''}>${n}</option>`).join('')}</select>`}</div>`).join('');
+      document.querySelectorAll('#eqL [data-u]').forEach(s => { s.dataset.atual = s.value; s.onchange = async () => {
+        const novo = s.value, aviso = novo === 'dono' ? '<br><b>Atenção:</b> Dono tem acesso a tudo.' : novo === 'bloqueado' ? '<br>A pessoa perde o acesso na hora. O histórico continua salvo.' : '';
+        if (!await confirmar('Mudar acesso', `Mudar <b>${esc(s.dataset.nome)}</b> para <b>${PAPEIS[novo]}</b>?${aviso}`, 'Mudar', novo === 'bloqueado' || novo === 'dono')) { s.value = s.dataset.atual; return; }
+        await ocupado(s, async () => { const u = await rpc('definir_papel', { p_user: s.dataset.u, p_papel: novo }); s.dataset.atual = novo; toast(`${u.nome}: ${PAPEIS[u.papel]}`); });
+        if (s.value !== s.dataset.atual) s.value = s.dataset.atual; }; });
+    });
+  } else if (qual === 'emails') {
+    $('admTit').textContent = 'E-mails do dono'; const c = cfg;
+    B.innerHTML = `<form id="fEm"><div class="card"><label class="lbl" for="cEmail" style="margin-top:0">E-mail que recebe os avisos</label><input class="inp" id="cEmail" type="email" value="${esc(c.email_dono || '')}" placeholder="dono@exemplo.com"></div>
+      <div class="grp mt12"><label class="opt" for="cRes"><i class="ti ti-report" aria-hidden="true"></i><span class="grow">Resumo do dia<small>Todo dia às 7h, com planilhas de backup</small></span><input type="checkbox" class="sw" id="cRes" ${c.email_resumo !== false ? 'checked' : ''}></label>
+      <label class="opt" for="cPed"><i class="ti ti-bell" aria-hidden="true"></i><span class="grow">Pedidos de cancelamento<small>Aviso na hora</small></span><input type="checkbox" class="sw" id="cPed" ${c.email_pedidos !== false ? 'checked' : ''}></label></div>
+      <button class="btn pri full mt16" id="emOk">Salvar</button></form>
+      <div class="cta"><button class="btn sec" id="emT1">Enviar teste</button><button class="btn sec" id="emT2">Resumo de hoje</button></div>`;
+    $('fEm').onsubmit = e => { e.preventDefault(); ocupado($('emOk'), async () => { cfg = await rpc('salvar_config', { p: { email_dono: $('cEmail').value.trim(), email_resumo: $('cRes').checked, email_pedidos: $('cPed').checked }, p_pin: '' }); toast('E-mails salvos'); }); };
+    const teste = (t, b) => ocupado(b, async () => { const r = await rpc('testar_email', { p_tipo: t }); toast(r === 'enviado' ? 'Enviado! Confira a caixa de entrada.' : r, r === 'enviado' ? 'ok' : 'err'); });
+    $('emT1').onclick = () => teste('teste', $('emT1')); $('emT2').onclick = () => teste('resumo', $('emT2'));
+  } else if (qual === 'impressora') {
+    $('admTit').textContent = 'Impressora';
+    B.innerHTML = `<div class="card"><span class="lbl" style="margin-top:0">Largura do papel</span><div class="seg" id="imP">${[['80', '80 mm'], ['58', '58 mm']].map(([k, n]) => `<button data-v="${k}" class="${String(cfg.papel_mm) === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <button class="btn sec full mt16" id="imTeste"><i class="ti ti-printer" aria-hidden="true"></i>Imprimir ticket de teste</button></div>
+      <div class="note info"><i class="ti ti-device-desktop" aria-hidden="true"></i><span>No PC do balcão, use o instalador para o ticket sair direto, sem janela de impressão: <a href="Instalar-Dr-Valet.bat" style="color:inherit;font-weight:600">baixar instalador</a>.</span></div>`;
+    grupo('#imP button', b => ocupado(null, async () => { cfg = await rpc('salvar_config', { p: { papel_mm: +b.dataset.v }, p_pin: '' }); document.documentElement.style.setProperty('--pw', cfg.papel_mm == 58 ? '48mm' : '72mm'); toast('Papel: ' + cfg.papel_mm + ' mm'); }));
+    $('imTeste').onclick = () => imprimir(ticketEntrada({ codigo: 0, placa: 'TESTE', tipo: 'carro', modelo: 'Ticket de teste', entrada: new Date().toISOString() }));
+  }
+}
+
+// ---------- modelos ----------
+const opts = M => Object.entries(M).flatMap(([m, l]) => [`<option value="${m}">`, ...l.split(',').map(x => `<option value="${m} ${x}">`)]).join('');
+$('dlCarro').innerHTML = opts(window.MODELOS_CARRO || {}); $('dlMoto').innerHTML = opts(window.MODELOS_MOTO || {});
+
+// ---------- ciclo ----------
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  const tinha = !!navigator.serviceWorker.controller; let rec = false;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinha && !rec && !sheetAberta()) { rec = true; location.reload(); } });
+}
+setInterval(() => { if (me && document.visibilityState === 'visible') refresh(); }, 15000);
+setInterval(() => { if (me && !sheetAberta()) renderPatio(); }, 30000);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') escondidoEm = Date.now();
+  else { if (P.pin && me && escondidoEm && Date.now() - escondidoEm > 60000) bloquear(); if (me) refresh(); telaLigada(); }
+});
+addEventListener('online', () => refresh()); addEventListener('offline', () => online(false));
+sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; tela('tLogin'); } if (ev === 'PASSWORD_RECOVERY') setTimeout(pedirNovaSenha, 300); });
+modoLogin(false);
+iniciar();
+</script>
+</body>
+</html>
