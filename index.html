@@ -94,6 +94,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .srch{position:relative}.srch>i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:1.2rem;pointer-events:none}.srch .inp{padding-left:44px}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .frow label{display:block;font-size:.78rem;color:var(--mut);margin:0 4px 4px}
+.pw{position:relative;display:block}.pw .inp{padding-right:52px}.pw .olho{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--mut)}.pw .olho:hover{color:var(--text)}
 .plate-in{font:600 1.7rem var(--mono);text-align:center;letter-spacing:.22em;text-transform:uppercase;height:64px}
 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:8px}
 .chip{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-size:.92rem;font-weight:500;padding:0 6px}
@@ -348,7 +349,7 @@ button.it:hover{background:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"></script>
 <script src="modelos.js"></script>
 <script>
-const VERSAO = '2.4';
+const VERSAO = '2.5';
 const MENSALISTAS = false; // o dono controla os mensalistas fora do sistema; true mostra a área de novo
 const SB_URL = 'https://xmomkqhhojrkmobsyppz.supabase.co';
 const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
@@ -498,7 +499,7 @@ $('fLogin').onsubmit = e => {
       if (error) throw error;
       if (!data.session) { modoLogin(false); toast('Conta criada! Agora é só entrar.'); return; }
     } else { const { error } = await sb.auth.signInWithPassword({ email, password }); if (error) throw error; }
-    $('lSenha').value = ''; await iniciar();
+    $('lSenha').value = ''; $('lSenha').type = 'password'; await iniciar();
   });
 };
 $('bEsqueci').onclick = () => ocupado($('bEsqueci'), async () => {
@@ -511,12 +512,22 @@ function pedirNovaSenha() {
   abrirSheet(`<h3 class="sh-t">Trocar senha</h3><form id="fNs"><label class="lbl" for="ns1">Nova senha (mínimo 6 caracteres)</label><input class="inp" id="ns1" type="password" minlength="6" autocomplete="new-password" required autofocus>
     <label class="lbl" for="ns2">Repita a senha</label><input class="inp" id="ns2" type="password" minlength="6" autocomplete="new-password" required>
     <button class="btn pri full mt16" id="nsOk">Salvar senha</button></form>`);
+  olhinho('ns1'); olhinho('ns2');
   $('fNs').onsubmit = e => { e.preventDefault(); ocupado($('nsOk'), async () => {
     if ($('ns1').value !== $('ns2').value) throw new Error('As senhas não são iguais');
     const { error } = await sb.auth.updateUser({ password: $('ns1').value }); if (error) throw error;
     fecharSheet(); toast('Senha alterada'); history.replaceState(null, '', location.pathname); if (!me) await iniciar();
   }); };
 }
+function olhinho(id) {
+  const i = $(id); if (!i || i.parentElement.classList.contains('pw')) return;
+  const w = document.createElement('span'); w.className = 'pw'; i.parentNode.insertBefore(w, i); w.appendChild(i);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'olho'; w.appendChild(b);
+  const pinta = () => { const v = i.type === 'text'; b.innerHTML = `<i class="ti ${v ? 'ti-eye-off' : 'ti-eye'}" aria-hidden="true"></i>`; b.setAttribute('aria-label', v ? 'Esconder senha' : 'Mostrar senha'); b.title = v ? 'Esconder senha' : 'Mostrar senha'; };
+  b.onclick = () => { const pos = i.selectionStart; i.type = i.type === 'password' ? 'text' : 'password'; pinta(); i.focus(); try { i.setSelectionRange(pos, pos); } catch (e) {} };
+  pinta();
+}
+olhinho('lSenha');
 async function sair() { await sb.auth.signOut(); location.reload(); }
 $('bPendSair').onclick = sair; $('bPendRef').onclick = () => iniciar();
 
@@ -1244,7 +1255,7 @@ function renderMais() {
   $('mSenha').onclick = pedirNovaSenha;
   if (ehDono()) { $('aPrecos').onclick = () => abrirAdm('precos'); $('aEquipe').onclick = () => abrirAdm('equipe'); $('aEmails').onclick = () => abrirAdm('emails'); $('aImp').onclick = () => abrirAdm('impressora'); }
   $('hManual').onclick = () => location.href = 'guia.html';
-  $('hInstalar').onclick = instalarApp;
+  $('hInstalar').onclick = () => instalarApp();
   $('hSobre').onclick = () => abrirSheet(`<div style="text-align:center"><svg class="logo logo-big" viewBox="0 0 245 76" role="img" aria-label="Dr. Valet" style="margin:6px auto 12px"><use href="#logo"/></svg><p class="mut" style="margin:0">Sistema de pátio e caixa</p><p style="margin:6px 0 0">Versão ${VERSAO}</p></div><button class="btn sec full mt16" onclick="fecharSheet()">Fechar</button>`);
   $('mSair').onclick = async () => { const msg = caixa ? 'Seu caixa continua <b>aberto</b>. Se for embora, feche o caixa antes.' : 'Sair da sua conta neste aparelho?'; if (await confirmar('Sair da conta', msg, 'Sair', true)) sair(); };
 }
@@ -1260,6 +1271,7 @@ function ambienteInstalar(ua = navigator.userAgent) {
   return /Safari/.test(ua) ? 'pc-outro' : 'pc-outro';
 }
 function instalarApp(forcar) {
+  if (typeof forcar !== 'string') forcar = null;
   if (promptInstalar && !forcar) { promptInstalar.prompt(); promptInstalar.userChoice.finally(() => promptInstalar = null); return; }
   const amb = forcar || ambienteInstalar(), url = 'drvalet.pages.dev';
   const passos = l => `<ol style="margin:10px 0 0;padding-left:22px;line-height:1.6">${l.map(x => `<li style="margin:4px 0">${x}</li>`).join('')}</ol>`;
