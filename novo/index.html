@@ -31,8 +31,8 @@ input,select{font:inherit;color:inherit}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .ok-txt{color:var(--ok)}.err-txt{color:var(--err)}
 /* ---------- marca ---------- */
-.logo{height:34px;width:auto;display:block;color:var(--text)}
-.logo-big{height:64px}
+.logo{height:2.7rem;width:auto;display:block;color:var(--text);flex:none}
+.logo-big{height:4.6rem}
 /* ---------- layout ---------- */
 .side{display:none}
 main{max-width:620px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 120px}
@@ -53,9 +53,11 @@ main{max-width:620px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16
 .bnav .on::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--red)}
 .bnav .dot{position:absolute;top:7px;left:55%;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid var(--nav)}
 @media(max-width:899px){#bPedidosD{display:none!important}}
+@media(min-width:900px){.mobonly{display:none!important}}
+.pls{display:flex;gap:6px;flex-wrap:wrap}.pls .plate b{font-size:.8rem;padding:0 6px}.pls .plate span{height:4px}
 @media(min-width:900px){
   .side{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:240px;background:var(--card);border-right:1px solid var(--line);padding:22px 14px;z-index:30}
-  .side .logo{margin:0 10px 26px}
+  .side .logo{height:3.7rem;margin:2px 6px 28px}
   .side nav button{display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 14px;border-radius:14px;color:var(--mut);font-weight:500;position:relative}
   .side nav button i{font-size:1.35rem}
   .side nav button:hover{background:var(--card2);color:var(--text)}
@@ -65,7 +67,7 @@ main{max-width:620px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16
   .side .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--card2)}
   main{margin-left:240px;max-width:none;padding:28px 40px 48px}
   .wrap{max-width:1040px;margin:0 auto}
-  #s-mais,#s-adm,#s-caixa,#s-hist{max-width:680px}
+  #s-mais,#s-adm,#s-caixa,#s-hist,#s-mens{max-width:680px}
   .bnav{display:none}
   .topbar.mob{display:none}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
@@ -78,6 +80,7 @@ main{max-width:620px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16
 .btn i{font-size:1.25rem}
 .btn.pri{background:var(--red);color:#fff}.btn.pri:hover{background:var(--red-press)}
 .btn.sec{background:var(--card2)}
+a.btn.sec{color:var(--text)}
 .btn.dng{background:var(--err-bg);color:var(--err)}
 .btn.full{width:100%}
 .btn:disabled{opacity:.55;cursor:wait}
@@ -88,6 +91,9 @@ main{max-width:620px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16
 .inp{width:100%;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card2);padding:0 14px;font-size:1rem;outline:none}
 .inp:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(227,6,19,.18)}
 select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.srch{position:relative}.srch>i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:1.2rem;pointer-events:none}.srch .inp{padding-left:44px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.frow label{display:block;font-size:.78rem;color:var(--mut);margin:0 4px 4px}
 .plate-in{font:600 1.7rem var(--mono);text-align:center;letter-spacing:.22em;text-transform:uppercase;height:64px}
 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:8px}
 .chip{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-size:.92rem;font-weight:500;padding:0 6px}
@@ -281,6 +287,7 @@ button.it:hover{background:transparent}
       <div>
         <div class="card"><div class="row"><div><div class="mut small">No pátio agora</div><div class="num-xl" id="pQtd">0</div></div><div class="ta-r"><div class="mut small">Faturamento hoje</div><div class="num-l" id="pHoje">R$ 0,00</div></div></div></div>
         <div class="cta"><button class="btn pri" id="bEntrada"><i class="ti ti-arrow-down-left" aria-hidden="true"></i>Entrada</button><button class="btn sec" id="bSaida"><i class="ti ti-arrow-up-right" aria-hidden="true"></i>Saída</button></div>
+        <button class="act" id="bMens"><span class="ico"><i class="ti ti-id-badge-2" aria-hidden="true"></i></span><span><b>Mensalistas</b><small id="mensResumo">Cadastro e mensalidades</small></span><i class="ti ti-chevron-right chev" aria-hidden="true"></i></button>
       </div>
       <div>
         <div class="sec-t" style="margin-top:18px"><span>Veículos no pátio</span><span class="mut" id="pQtd2"></span></div>
@@ -292,9 +299,11 @@ button.it:hover{background:transparent}
 
   <!-- HISTÓRICO -->
   <section class="scr" id="s-hist">
-    <div class="pg"><div><div class="sub">Saídas recentes</div><h1>Histórico</h1></div></div>
-    <input class="inp" id="hBusca" placeholder="Buscar placa" aria-label="Buscar placa no histórico" autocomplete="off">
-    <div class="list mt12" id="hLista"></div>
+    <div class="pg"><div><div class="sub" id="hSub">Veículos</div><h1>Histórico</h1></div><button class="ibtn" id="bHistRef" aria-label="Atualizar"><i class="ti ti-refresh" aria-hidden="true"></i></button></div>
+    <div class="srch"><i class="ti ti-search" aria-hidden="true"></i><input class="inp" id="hBusca" placeholder="Placa (completa ou só o final)" aria-label="Buscar placa no histórico" autocomplete="off" autocapitalize="characters"></div>
+    <div id="hFiltros" class="mt12"></div>
+    <div class="row" style="margin:12px 4px 10px"><span class="mut small" id="hResumo"></span><span class="small" id="hTotal" style="font-weight:600"></span></div>
+    <div class="list" id="hLista"></div><div id="hMais"></div>
   </section>
 
   <!-- CAIXA -->
@@ -315,6 +324,15 @@ button.it:hover{background:transparent}
     <div id="maisBody"></div>
   </section>
 
+  <!-- MENSALISTAS -->
+  <section class="scr" id="s-mens">
+    <button class="back mobonly" id="mensVoltar"><i class="ti ti-chevron-left" aria-hidden="true"></i>Pátio</button>
+    <div class="pg"><div><div class="sub" id="mensSub"></div><h1>Mensalistas</h1></div><button class="btn pri" id="bMensNovo" style="height:46px"><i class="ti ti-plus" aria-hidden="true"></i>Novo</button></div>
+    <div class="srch"><i class="ti ti-search" aria-hidden="true"></i><input class="inp" id="mensBusca" placeholder="Nome ou placa" aria-label="Buscar mensalista" autocomplete="off"></div>
+    <div class="tabs mt12" id="mensTabs"></div>
+    <div class="list" id="mensLista"></div>
+  </section>
+
   <!-- ADMIN: subpáginas -->
   <section class="scr" id="s-adm"><button class="back" id="admVoltar"><i class="ti ti-chevron-left" aria-hidden="true"></i>Configurações</button><div class="pg"><div><h1 id="admTit"></h1></div></div><div id="admBody"></div></section>
 
@@ -330,7 +348,7 @@ button.it:hover{background:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"></script>
 <script src="modelos.js"></script>
 <script>
-const VERSAO = '2.0 (teste)';
+const VERSAO = '2.1 (teste)';
 const SB_URL = 'https://xmomkqhhojrkmobsyppz.supabase.co';
 const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
 const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
@@ -349,6 +367,8 @@ const hm = t => new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minut
 const dt = t => new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 const dtl = t => new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const mins = (a, b) => Math.max(0, Math.floor((new Date(b) - new Date(a)) / 60000));
+function relogio(e) { const s = Math.max(0, Math.floor((Date.now() - new Date(e)) / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}h ${String(m).padStart(2, '0')}m ${x}s` : `${m}m ${x}s`; }
+const dsem = t => new Date(t).toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' }).replace('.', '');
 const dur = m => m == null ? '' : m < 60 ? m + ' min' : Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const normPlaca = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -442,10 +462,10 @@ function calc(min, tipo, conv) {
 // ---------- navegação ----------
 const ITENS = () => [
   ['patio', 'ti-car', 'Pátio'], ['hist', 'ti-history', 'Histórico'], ['caixa', 'ti-cash-register', 'Caixa'],
-  ['fin', 'ti-chart-pie', 'Financeiro'], ['mais', 'ti-settings', 'Ajustes']];
+  ['fin', 'ti-chart-pie', 'Financeiro'], ['mens', 'ti-id-badge-2', 'Mensalistas'], ['mais', 'ti-settings', 'Ajustes']];
 function montarNav() {
   const dot = pedidos.length && ehDono();
-  $('bNav').innerHTML = ITENS().map(([k, ic, n]) => `<button data-t="${k}" class="${aba === k || (k === 'mais' && aba === 'adm') ? 'on' : ''}" aria-label="${n}"><i class="ti ${ic}" aria-hidden="true"></i>${n}${k === 'patio' && dot ? '<span class="dot"></span>' : ''}</button>`).join('');
+  $('bNav').innerHTML = ITENS().filter(x => x[0] !== 'mens').map(([k, ic, n]) => `<button data-t="${k}" class="${aba === k || (k === 'mais' && aba === 'adm') || (k === 'patio' && aba === 'mens') ? 'on' : ''}" aria-label="${n}"><i class="ti ${ic}" aria-hidden="true"></i>${n}${k === 'patio' && dot ? '<span class="dot"></span>' : ''}</button>`).join('');
   $('sideNav').innerHTML = ITENS().map(([k, ic, n]) => `<button data-t="${k}" class="${aba === k || (k === 'mais' && aba === 'adm') ? 'on' : ''}"><i class="ti ${ic}" aria-hidden="true"></i>${n === 'Ajustes' ? 'Configurações' : n}${k === 'patio' && dot ? '<span class="dot"></span>' : ''}</button>`).join('');
   document.querySelectorAll('#bNav button,#sideNav button').forEach(b => b.onclick = () => ir(b.dataset.t));
   if (me) $('sideMe').innerHTML = `<span class="avatar" style="width:38px;height:38px;font-size:1rem">${esc((me.nome || '?')[0].toUpperCase())}</span><span style="text-align:left;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(me.nome)}</b><small class="mut">${PAPEIS[me.papel]}</small></span>`;
@@ -455,7 +475,7 @@ function ir(t) {
   aba = t; fecharSheet();
   document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === 's-' + t));
   montarNav(); window.scrollTo(0, 0);
-  if (t === 'fin') renderFin(); if (t === 'mais') renderMais(); if (t === 'hist') renderHist(); if (t === 'caixa') renderCaixa();
+  if (t === 'mens') renderMens(); if (t === 'fin') renderFin(); if (t === 'mais') renderMais(); if (t === 'hist') renderHist(); if (t === 'caixa') renderCaixa();
 }
 
 // ---------- login ----------
@@ -533,14 +553,16 @@ $('pinEsqueci').onclick = async () => { if (await confirmar('Esqueceu o PIN?', '
 async function refresh() {
   if (!me) return;
   try {
-    const [c, cx, p, s, pd] = await Promise.all([
+    const [c, cx, p, s, pd, mn] = await Promise.all([
       sb.from('config').select('*').eq('id', 1).single(),
       sb.from('caixas').select('*').eq('operador', me.id).is('fechamento', null).maybeSingle(),
       sb.from('movs').select('*').is('saida', null).is('cancelado', null).order('entrada'),
       sb.from('movs').select('*').not('saida', 'is', null).order('saida', { ascending: false }).limit(80),
-      sb.from('pedidos_cancel').select('*, movs(placa,tipo,valor,saida,modelo)').eq('status', 'pendente').order('criado')
+      sb.from('pedidos_cancel').select('*, movs(placa,tipo,valor,saida,modelo)').eq('status', 'pendente').order('criado'),
+      sb.from('mensalistas').select('*').order('nome')
     ]);
     for (const r of [c, cx, p, s, pd]) if (r.error) throw r.error;
+    MENS = mn.error ? [] : mn.data;
     cfg = c.data; caixa = cx.data; patio = p.data; saidas = s.data; pedidos = pd.data; pend = new Set(pedidos.map(x => x.mov));
     document.documentElement.style.setProperty('--pw', cfg.papel_mm == 58 ? '48mm' : '72mm');
     try { resumo = await rpc('resumo_dia', {}); } catch (e) {}
@@ -549,27 +571,29 @@ async function refresh() {
   } catch (e) { online(false); if (/JWT|session/i.test(e.message || '')) { await sb.auth.signOut(); tela('tLogin'); } }
 }
 function online(v) { $('offline').hidden = v; }
-function render() { renderPatio(); montarNav(); if (aba === 'hist') renderHist(); if (aba === 'caixa') renderCaixa(); }
+function render() { renderPatio(); if (aba === 'mens' && !sheetAberta() && document.activeElement !== $('mensBusca')) renderMens(); montarNav(); if (aba === 'hist' && !sheetAberta() && !$('s-hist').contains(document.activeElement)) renderHist(HIST.per === 'hoje'); if (aba === 'caixa' && !$('cxBody').contains(document.activeElement)) renderCaixa(); }
 
 // ---------- PÁTIO ----------
 function tagTempo(m, mn) {
   const c = cfg; if (pend.has(m.id)) return '<span class="badge warn">Cancelamento pedido</span>';
+  const cm = cobrancaMens(m); if (cm) return cm.isento ? (emDia(cm.ms) ? '<span class="badge info">Mensalista</span>' : '<span class="badge warn">Mensalista vencido</span>') : '<span class="badge err">Mensalidade vencida</span>';
   if (mn <= c.tolerancia) return '<span class="badge ok">Tolerância</span>';
   const h = Math.ceil((mn - c.tolerancia) / c.fracao_min); return h >= 2 ? `<span class="badge warn">${h}ª hora</span>` : '';
 }
 function renderPatio() {
   if (!cfg) return;
   $('pStatus').innerHTML = caixa ? `Caixa aberto · desde ${hojeEh(caixa.abertura) ? hm(caixa.abertura) : dt(caixa.abertura)}` : '<span class="err-txt">Caixa fechado</span>';
+  { const at = MENS.filter(x => x.ativo), vc = at.filter(x => !emDia(x)).length; $('mensResumo').innerHTML = at.length ? `${at.length} ativo${at.length > 1 ? 's' : ''}${vc ? ` · <span class="err-txt">${vc} vencido${vc > 1 ? 's' : ''}</span>` : ''}` : 'Cadastro e mensalidades'; }
   $('pQtd').textContent = patio.length; $('pQtd2').textContent = patio.length ? patio.length + (patio.length === 1 ? ' veículo' : ' veículos') : '';
-  $('pHoje').textContent = R(resumo?.faturamento || 0);
+  $('pHoje').textContent = R((+resumo?.faturamento || 0) + (+resumo?.mensalidades || 0));
   const n = pedidos.length, d = ehDono() && n;
   ['bPedidosM', 'bPedidosD'].forEach(id => $(id).hidden = !d); $('pedCountM').textContent = $('pedCountD').textContent = n;
   $('pedBanner').hidden = !d; $('pedBannerTxt').innerHTML = `<b>${n} pedido${n > 1 ? 's' : ''} de cancelamento</b> aguardando você`;
   const q = normPlaca($('pBusca').value), agora = new Date();
   const l = patio.filter(m => !q || m.placa.includes(q)).sort((a, b) => new Date(b.entrada) - new Date(a.entrada));
   $('pLista').innerHTML = l.length ? l.map(m => {
-    const mn = mins(m.entrada, agora), v = calc(mn, m.tipo, null);
-    return `<button class="it" onclick="abrirSaida('${m.id}')">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${m.tipo === 'moto' ? '<i class="ti ti-motorbike" aria-label="Moto"></i>' : ''}${hm(m.entrada)} · ${dur(mn)} ${tagTempo(m, mn)}</span></span><span class="val">${R(v)}</span></button>`;
+    const mn = mins(m.entrada, agora), cm = cobrancaMens(m), v = cm && cm.isento ? 0 : calc(mn, m.tipo, null);
+    return `<button class="it" onclick="abrirSaida('${m.id}')">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${m.tipo === 'moto' ? '<i class="ti ti-motorbike" aria-label="Moto"></i>' : ''}${hm(m.entrada)} · <span class="tempo num" data-e="${m.entrada}">${relogio(m.entrada)}</span> ${tagTempo(m, mn)}</span></span><span class="val">${R(v)}</span></button>`;
   }).join('') : `<div class="empty"><i class="ti ti-car-off" aria-hidden="true"></i>${q ? 'Nenhuma placa encontrada' : 'Nenhum veículo no pátio'}</div>`;
 }
 $('pBusca').oninput = renderPatio;
@@ -585,11 +609,18 @@ function abrirEntrada() {
     <form id="fEnt"><div class="seg red mt12" id="eTipo"><button type="button" data-t="carro" class="${tipo === 'carro' ? 'on' : ''}"><i class="ti ti-car" aria-hidden="true"></i>Carro</button><button type="button" data-t="moto" class="${tipo === 'moto' ? 'on' : ''}"><i class="ti ti-motorbike" aria-hidden="true"></i>Moto</button></div>
     <label class="lbl" for="ePlaca">Placa <span class="mut">· completa ou só o final</span></label>
     <input class="inp plate-in" id="ePlaca" maxlength="8" placeholder="1D23" autocomplete="off" autocapitalize="characters" required autofocus>
+    <div id="eMens"></div>
     <label class="lbl" for="eModelo">Modelo</label><input class="inp" id="eModelo" list="${tipo === 'moto' ? 'dlMoto' : 'dlCarro'}" placeholder="${tipo === 'moto' ? 'Ex.: CG 160' : 'Ex.: Onix'}" autocomplete="off">
     <label class="opt" style="padding:12px 2px;border:0"><i class="ti ti-printer" aria-hidden="true"></i><span class="grow">Imprimir ticket</span><input type="checkbox" class="sw" id="eTk" ${P.ticket ? 'checked' : ''}></label>
     <button class="btn pri full" id="eOk"><i class="ti ti-check" aria-hidden="true"></i>Registrar entrada</button></form>`);
   grupo('#eTipo button', b => { tipo = b.dataset.t; ls.set('dv_tipo', tipo); $('eModelo').setAttribute('list', tipo === 'moto' ? 'dlMoto' : 'dlCarro'); $('eModelo').placeholder = tipo === 'moto' ? 'Ex.: CG 160' : 'Ex.: Onix'; });
   $('eTk').onchange = () => salvarPref('ticket', $('eTk').checked);
+  $('ePlaca').oninput = () => { const ms = mensDaPlaca(normPlaca($('ePlaca').value)); const b = $('eMens');
+    if (!ms) { b.innerHTML = ''; return; }
+    const ok = emDia(ms), bloq = !ok && cfg.mensal_vencido === 'bloquear';
+    b.innerHTML = `<div class="note ${ok ? 'info' : bloq ? 'err' : 'warn'}"><i class="ti ti-id-badge-2" aria-hidden="true"></i><span><b>Mensalista: ${esc(ms.nome)}</b><br>${ok ? 'Em dia até ' + fmtD(ms.vence) : 'Mensalidade vencida em ' + fmtD(ms.vence) + (bloq ? '. Receba antes de dar entrada.' : cfg.mensal_vencido === 'cobrar' ? '. Vai pagar como avulso.' : '.')}${!ok ? ' <button type="button" class="lnk" id="eRec" style="min-height:auto;padding:0">Receber agora</button>' : ''}</span></div>`;
+    if ($('eRec')) $('eRec').onclick = () => { fecharSheet(); setTimeout(() => receberMens(ms.id), 260); };
+    if (ms.tipo !== tipo) document.querySelector(`#eTipo [data-t="${ms.tipo}"]`).click(); };
   $('fEnt').onsubmit = e => { e.preventDefault(); ocupado($('eOk'), async () => {
     const m = await rpc('registrar_entrada', { p_placa: $('ePlaca').value, p_modelo: $('eModelo').value, p_tipo: tipo });
     fecharSheet(); feedback(); toast('Entrada registrada · ' + m.placa);
@@ -618,11 +649,12 @@ function abrirSaida(id) {
   const m = patio.find(x => x.id === id); if (!m) return;
   if (!caixa) { toast('Abra o caixa para dar saída', 'err'); ir('caixa'); return; }
   const t0 = new Date(), mn = mins(m.entrada, t0), convs = cfg.convenios || [], pendente = pend.has(m.id);
-  let conv = null, pg = null, modo = null, receb = null;
+  let conv = null, pg = null, modo = null, receb = null; const cm = cobrancaMens(m);
   abrirSheet(`<div class="sh-head"><div>${plate(m.placa, true)}<div class="mut mt4">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</div></div>
       <div class="ta-r"><div class="mut small">${dur(mn)} no pátio · desde ${hm(m.entrada)}</div><div class="num-xl" id="sTot"></div></div></div>
     ${pendente ? '<div class="note warn"><i class="ti ti-clock-pause" aria-hidden="true"></i>Este veículo tem um pedido de cancelamento aguardando o dono.</div>' : ''}
-    ${convs.length ? `<span class="lbl">Convênio <span class="mut">· só com o ticket carimbado</span></span><div class="chips" id="sConv"><button class="chip on" data-c="">Nenhum</button>${convs.map(c => `<button class="chip" data-c="${esc(c.nome)}">${esc(c.nome)}</button>`).join('')}</div>` : ''}
+    ${cm ? `<div class="note ${emDia(cm.ms) ? 'info' : 'warn'}"><i class="ti ti-id-badge-2" aria-hidden="true"></i><span><b>Mensalista: ${esc(cm.ms.nome)}</b><br>${emDia(cm.ms) ? 'Em dia até ' + fmtD(cm.ms.vence) : `Mensalidade vencida em ${fmtD(cm.ms.vence)}${cm.isento ? ' (sai sem cobrança, só aviso)' : ' — cobrando como avulso'}`} <button type="button" class="lnk" id="sMensRec" style="min-height:auto;padding:0">${emDia(cm.ms) ? 'Ver' : 'Receber mensalidade'}</button></span></div>` : ''}
+    ${convs.length && !(cm && cm.isento) ? `<span class="lbl">Convênio <span class="mut">· só com o ticket carimbado</span></span><div class="chips" id="sConv"><button class="chip on" data-c="">Nenhum</button>${convs.map(c => `<button class="chip" data-c="${esc(c.nome)}">${esc(c.nome)}</button>`).join('')}</div>` : ''}
     <div id="sPagBox"><span class="lbl">Pagamento</span><div class="chips" id="sPag">${['dinheiro', 'pix', 'credito', 'debito'].map(k => `<button class="chip" data-p="${k}">${PAG[k]}</button>`).join('')}</div>
       <div id="sDin" hidden><span class="lbl">Recebeu quanto?</span><div class="chips" id="sCash"><button class="chip" data-v="exato">Exato</button><button class="chip" data-v="20">R$ 20</button><button class="chip" data-v="50">R$ 50</button><button class="chip" data-v="100">R$ 100</button><button class="chip" data-v="outro">Outro</button></div>
       <input class="inp mt8" id="sOutro" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Valor recebido (R$)" hidden aria-label="Valor recebido">
@@ -631,11 +663,11 @@ function abrirSaida(id) {
     <button class="btn pri full mt16" id="sOk"><i class="ti ti-check" aria-hidden="true"></i>Confirmar saída</button>
     <div class="sh-links">${pendente ? '' : `<button class="lnk" id="sCanc">${ehDono() ? 'Cancelar registro' : 'Pedir cancelamento'}</button>`}${autoriza() ? '<button class="lnk" id="sReimp">Reimprimir ticket</button>' : ''}</div>`);
   const upd = () => {
-    const v = calc(mn, m.tipo, conv);
+    const v = cm && cm.isento ? 0 : calc(mn, m.tipo, conv);
     if (modo === 'exato') receb = v;
     $('sTot').textContent = R(v);
     $('sPagBox').hidden = v <= 0; $('sIsento').hidden = v > 0;
-    $('sIsento').querySelector('span').textContent = conv ? `Convênio ${conv} — sem cobrança` : 'Dentro da tolerância — sem cobrança';
+    $('sIsento').querySelector('span').textContent = cm && cm.isento ? `Mensalista — sem cobrança` : conv ? `Convênio ${conv} — sem cobrança` : 'Dentro da tolerância — sem cobrança';
     const tr = $('sTroco');
     if (pg === 'dinheiro' && receb != null && v > 0) {
       tr.hidden = false;
@@ -644,7 +676,8 @@ function abrirSaida(id) {
     } else tr.hidden = true;
     return v;
   };
-  if (convs.length) grupo('#sConv button', b => { conv = b.dataset.c || null; upd(); });
+  if ($('sConv')) grupo('#sConv button', b => { conv = b.dataset.c || null; upd(); });
+  if ($('sMensRec')) $('sMensRec').onclick = () => { fecharSheet(); setTimeout(() => emDia(cm.ms) ? detalheMens(cm.ms.id) : receberMens(cm.ms.id), 260); };
   grupo('#sPag button', b => { pg = b.dataset.p; $('sDin').hidden = pg !== 'dinheiro'; upd(); });
   grupo('#sCash button', b => { modo = b.dataset.v; $('sOutro').hidden = modo !== 'outro';
     if (modo === 'outro') { receb = $('sOutro').value ? +$('sOutro').value : null; $('sOutro').focus(); } else if (modo !== 'exato') receb = +modo; upd(); });
@@ -663,7 +696,7 @@ function abrirSaida(id) {
 
 // ---------- cancelamento ----------
 async function cancelar(id) {
-  const m = patio.concat(saidas).find(x => x.id === id); if (!m) return;
+  const m = patio.concat(saidas, HIST.dados || []).find(x => x.id === id); if (!m) return;
   const motivo = await pedirTexto(`${ehDono() ? 'Cancelar' : 'Pedir cancelamento —'} ${m.saida ? 'saída' : 'entrada'} ${m.placa}`, 'Motivo (ex.: placa digitada errada)', ehDono() ? 'Cancelar registro' : 'Enviar pedido');
   if (!motivo) return;
   await ocupado(null, async () => { const r = await rpc('pedir_cancelamento', { p_id: id, p_motivo: motivo }); toast(r === 'cancelado' ? 'Cancelado e registrado' : 'Pedido enviado ao dono'); await refresh(); });
@@ -680,17 +713,214 @@ function abrirPedidos() {
   }));
 }
 
+// ---------- MENSALISTAS ----------
+let MENS = [], MF = 'todos';
+const fmtD = v => new Date(v + 'T00:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+function diasPara(v) { const a = new Date(v + 'T00:00:00'), h = new Date(); h.setHours(0, 0, 0, 0); return Math.round((a - h) / 864e5); }
+function emDia(ms) { return diasPara(ms.vence) + (+(cfg && cfg.mensal_carencia) || 0) >= 0; }
+function mensDaPlaca(pl) { if (!pl || pl.length < 3) return null; return MENS.filter(x => x.ativo && (x.placas || []).some(p => p === pl || p.endsWith(pl) || (p.length >= 3 && pl.endsWith(p)))).sort((a, b) => b.vence.localeCompare(a.vence))[0] || null; }
+function cobrancaMens(m) { const ms = (m.mensalista && MENS.find(x => x.id === m.mensalista && x.ativo)) || mensDaPlaca(m.placa); if (!ms) return null; return { ms, isento: emDia(ms) || (cfg.mensal_vencido || 'avisar') === 'avisar' }; }
+function statusMens(ms) {
+  if (!ms.ativo) return ['', 'Inativo']; const d = diasPara(ms.vence);
+  if (!emDia(ms)) return ['err', `Vencido há ${-d} dia${-d === 1 ? '' : 's'}`];
+  if (d < 0) return ['warn', `Venceu há ${-d} dia${-d === 1 ? '' : 's'}`]; if (d === 0) return ['warn', 'Vence hoje'];
+  if (d <= 5) return ['warn', `Vence em ${d} dia${d === 1 ? '' : 's'}`]; return ['ok', 'Em dia até ' + fmtD(ms.vence).slice(0, 5)];
+}
+const somaMeses = (v, n) => { const d = new Date(v + 'T00:00:00'), dia = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(dia, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return iso(d); };
+$('bMens').onclick = () => ir('mens'); $('mensVoltar').onclick = () => ir('patio');
+$('mensBusca').oninput = () => renderMens(); $('bMensNovo').onclick = () => formMens(null);
+function renderMens() {
+  if (!cfg) return;
+  const q = $('mensBusca').value.trim().toUpperCase(), qp = normPlaca(q);
+  const at = MENS.filter(x => x.ativo), venc = at.filter(x => !emDia(x)), logo = at.filter(x => emDia(x) && diasPara(x.vence) <= 5);
+  $('mensSub').textContent = `${at.length} ativo${at.length === 1 ? '' : 's'} · ${venc.length} vencido${venc.length === 1 ? '' : 's'}`;
+  $('bMensNovo').hidden = !autoriza();
+  const tabs = [['todos', 'Ativos', at.length], ['dia', 'Em dia', at.length - venc.length], ['vence', 'Vencendo', logo.length], ['venc', 'Vencidos', venc.length], ['inat', 'Inativos', MENS.length - at.length]];
+  $('mensTabs').innerHTML = tabs.map(([k, n, c]) => `<button data-k="${k}" class="${MF === k ? 'on' : ''}">${n} · ${c}</button>`).join('');
+  $('mensTabs').querySelectorAll('button').forEach(b => b.onclick = () => { MF = b.dataset.k; renderMens(); });
+  let l = MF === 'inat' ? MENS.filter(x => !x.ativo) : MF === 'dia' ? at.filter(emDia) : MF === 'vence' ? logo : MF === 'venc' ? venc : at;
+  if (q) l = l.filter(x => x.nome.toUpperCase().includes(q) || (qp.length >= 2 && x.placas.some(p => p.includes(qp))));
+  l = l.slice().sort((a, b) => MF === 'venc' || MF === 'vence' ? a.vence.localeCompare(b.vence) : a.nome.localeCompare(b.nome, 'pt-BR'));
+  $('mensLista').innerHTML = l.length ? l.map(x => { const [c, t] = statusMens(x);
+    return `<button class="it" data-id="${x.id}"><span class="avatar" style="width:42px;height:42px;font-size:1rem;${c === 'err' ? 'background:var(--err-bg);color:var(--err)' : 'background:var(--card2);color:var(--text)'}">${esc(x.nome[0].toUpperCase())}</span><span class="grow"><span class="t1">${esc(x.nome)}</span><span class="t2">${x.placas.map(esc).join(' · ')}${x.plano ? ' · ' + esc(x.plano) : ''}</span><span class="t2"><span class="badge ${c}">${t}</span></span></span><span class="val">${R(x.valor)}<small>por mês</small></span></button>`; }).join('')
+    : `<div class="empty"><i class="ti ti-id-badge-2" aria-hidden="true"></i>${q ? 'Ninguém encontrado' : MENS.length ? 'Ninguém nessa lista' : 'Nenhum mensalista cadastrado ainda' + (autoriza() ? '.<br>Toque em <b>Novo</b> para cadastrar.' : '')}</div>`;
+  $('mensLista').querySelectorAll('[data-id]').forEach(b => b.onclick = () => detalheMens(b.dataset.id));
+}
+function detalheMens(id) {
+  const x = MENS.find(y => y.id === id); if (!x) return; const [c, t] = statusMens(x);
+  const tel = (x.telefone || '').replace(/\D/g, ''), wa = tel ? `https://wa.me/${tel.length <= 11 ? '55' + tel : tel}?text=${encodeURIComponent(`Olá, ${x.nome.split(' ')[0]}! Aqui é do Dr. Valet. ${emDia(x) ? 'Sua mensalidade vence em ' + fmtD(x.vence) : 'Sua mensalidade venceu em ' + fmtD(x.vence)} (${R(x.valor)}). Pode acertar no balcão. Obrigado!`)}` : '';
+  abrirSheet(`<div class="sh-head"><div><h3 class="sh-t">${esc(x.nome)}</h3><div class="mut small">${x.plano ? esc(x.plano) + ' · ' : ''}${x.tipo === 'moto' ? 'Moto' : 'Carro'}</div></div><span class="badge ${c}">${t}</span></div>
+    <div class="pls mt12">${x.placas.map(p => plate(p)).join('')}</div>
+    <div class="card mt12" style="background:var(--card2)"><div class="kv"><span class="mut">Valor mensal</span><b>${R(x.valor)}</b></div><div class="kv"><span class="mut">Vencimento</span><b>${fmtD(x.vence)}</b></div>
+      ${x.telefone ? `<div class="kv"><span class="mut">Telefone</span><b><a href="tel:${esc(tel)}" style="color:inherit">${esc(x.telefone)}</a></b></div>` : ''}${x.obs ? `<div class="kv"><span class="mut">Observação</span><b style="text-align:right">${esc(x.obs)}</b></div>` : ''}</div>
+    ${x.ativo ? '<button class="btn pri full mt16" id="dmRec"><i class="ti ti-cash" aria-hidden="true"></i>Receber mensalidade</button>' : ''}
+    ${wa && x.ativo ? `<a class="btn sec full mt8" href="${wa}" target="_blank" rel="noopener" style="text-decoration:none"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i>Lembrar pelo WhatsApp</a>` : ''}
+    ${autoriza() ? '<button class="btn sec full mt8" id="dmEd"><i class="ti ti-pencil" aria-hidden="true"></i>Editar</button>' : ''}
+    <div class="sec-t" style="margin-top:20px"><span>Pagamentos</span></div><div class="list" style="background:var(--card2)" id="dmPag"><div class="empty" style="padding:16px">Carregando…</div></div>`);
+  if ($('dmRec')) $('dmRec').onclick = () => receberMens(x.id);
+  if ($('dmEd')) $('dmEd').onclick = () => formMens(x);
+  sb.from('mensalidades').select('*').eq('mensalista', x.id).order('ts', { ascending: false }).limit(24).then(({ data, error }) => {
+    const el = $('dmPag'); if (!el) return;
+    if (error) { el.innerHTML = `<div class="empty">${esc(traduz(error.message))}</div>`; return; }
+    el.innerHTML = data.length ? data.map(r => `<div class="it ${r.cancelado ? 'canc' : ''}" style="flex-wrap:wrap;min-height:58px"><span class="grow"><span class="t1">${R(r.valor)} · ${PAG[r.pagamento]}</span><span class="t2">${dt(r.ts)} · ${esc(r.operador_nome || '')} · ${r.meses} ${r.meses > 1 ? 'meses' : 'mês'}, até ${fmtD(r.vence_depois)}${r.cancelado ? ` <span class="badge err">Cancelado</span>` : ''}</span></span>
+      ${!r.cancelado ? `<span style="display:flex;gap:4px"><button class="ibtn" data-imp="${r.id}" aria-label="Imprimir recibo" style="width:40px;height:40px;font-size:1.1rem"><i class="ti ti-printer" aria-hidden="true"></i></button>${ehDono() ? `<button class="ibtn" data-can="${r.id}" aria-label="Cancelar pagamento" style="width:40px;height:40px;font-size:1.1rem;color:var(--err)"><i class="ti ti-x" aria-hidden="true"></i></button>` : ''}</span>` : ''}</div>`).join('')
+      : '<div class="empty" style="padding:16px">Nenhum pagamento registrado</div>';
+    el.querySelectorAll('[data-imp]').forEach(b => b.onclick = () => imprimir(reciboMens(data.find(r => r.id === b.dataset.imp), x)));
+    el.querySelectorAll('[data-can]').forEach(b => b.onclick = async () => { const r = data.find(y => y.id === b.dataset.can); fecharSheet(); await new Promise(z => setTimeout(z, 260));
+      const mot = await pedirTexto(`Cancelar pagamento de ${R(r.valor)}`, 'Motivo (ex.: lançado em dobro)', 'Cancelar pagamento'); if (!mot) { detalheMens(x.id); return; }
+      await ocupado(null, async () => { await rpc('cancelar_mensalidade', { p_id: r.id, p_motivo: mot }); toast('Pagamento cancelado'); await refresh(); }); detalheMens(x.id); });
+  });
+}
+function formMens(x) {
+  if (!autoriza()) return; const novo = !x; x = x || { nome: '', telefone: '', placas: [], tipo: 'carro', plano: '', valor: '', vence: iso(new Date()), obs: '', ativo: true };
+  const planos = [...new Set(['Integral', 'Diurno', 'Noturno'].concat(MENS.map(m => m.plano).filter(Boolean)))];
+  let tipo = x.tipo;
+  abrirSheet(`<h3 class="sh-t">${novo ? 'Novo mensalista' : 'Editar mensalista'}</h3><form id="fMs">
+    <label class="lbl" for="msN">Nome</label><input class="inp" id="msN" value="${esc(x.nome)}" required autofocus autocomplete="off">
+    <label class="lbl" for="msT">Telefone / WhatsApp</label><input class="inp" id="msT" type="tel" inputmode="tel" value="${esc(x.telefone || '')}" placeholder="(16) 99999-9999">
+    <label class="lbl" for="msP">Placas <span class="mut">· separe com vírgula</span></label><input class="inp" id="msP" value="${esc(x.placas.join(', '))}" placeholder="ABC1D23, XYZ9K88" required autocapitalize="characters" autocomplete="off" style="font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase">
+    <div class="seg red mt12" id="msTipo"><button type="button" data-t="carro" class="${tipo === 'carro' ? 'on' : ''}"><i class="ti ti-car" aria-hidden="true"></i>Carro</button><button type="button" data-t="moto" class="${tipo === 'moto' ? 'on' : ''}"><i class="ti ti-motorbike" aria-hidden="true"></i>Moto</button></div>
+    <div class="frow mt8"><div><label for="msPl">Plano</label><input class="inp" id="msPl" list="dlPlanos" value="${esc(x.plano || '')}" placeholder="Ex.: Integral"></div><div><label for="msV">Valor por mês (R$)</label><input class="inp" id="msV" type="number" inputmode="decimal" step="0.01" min="0" value="${x.valor}" required></div></div>
+    <datalist id="dlPlanos">${planos.map(p => `<option value="${esc(p)}">`).join('')}</datalist>
+    <label class="lbl" for="msD">${novo ? 'Primeiro vencimento' : 'Próximo vencimento'}</label><input class="inp" id="msD" type="date" value="${x.vence}" required>
+    <p class="mut small" style="margin:6px 2px 0">Cada mensalista pode ter o seu dia. Para todos vencerem juntos, use o mesmo dia.</p>
+    <label class="lbl" for="msO">Observação</label><input class="inp" id="msO" value="${esc(x.obs || '')}" placeholder="Opcional">
+    ${!novo ? `<label class="opt" style="padding:14px 2px 0;border:0"><span class="grow">Ativo<small>Desligue quando a pessoa deixar de ser mensalista</small></span><input type="checkbox" class="sw" id="msA" ${x.ativo ? 'checked' : ''}></label>` : ''}
+    <button class="btn pri full mt16" id="msOk">${novo ? 'Cadastrar' : 'Salvar'}</button><button type="button" class="btn sec full mt8" id="msX">Voltar</button></form>`);
+  grupo('#msTipo button', b => tipo = b.dataset.t);
+  $('msX').onclick = () => novo ? fecharSheet() : detalheMens(x.id);
+  $('fMs').onsubmit = e => { e.preventDefault(); ocupado($('msOk'), async () => {
+    const r = await rpc('salvar_mensalista', { p: { id: novo ? '' : x.id, nome: $('msN').value, telefone: $('msT').value, placas: $('msP').value.split(/[,;\s]+/).filter(Boolean), tipo, plano: $('msPl').value, valor: +$('msV').value || 0, vence: $('msD').value, obs: $('msO').value, ativo: $('msA') ? $('msA').checked : true } });
+    feedback(); toast(novo ? 'Mensalista cadastrado' : 'Alterações salvas'); await refresh(); if (aba === 'mens') renderMens();
+    if (novo && r.ativo && diasPara(r.vence) <= 0) { if (await confirmar('Receber agora?', `A primeira mensalidade de <b>${esc(r.nome)}</b> vence ${diasPara(r.vence) === 0 ? 'hoje' : 'em ' + fmtD(r.vence)}. Receber agora?`, 'Receber agora')) receberMens(r.id); }
+    else detalheMens(r.id);
+  }); };
+}
+function receberMens(id) {
+  const x = MENS.find(y => y.id === id); if (!x) return;
+  if (!caixa) { fecharSheet(); toast('Abra o caixa antes de receber', 'err'); ir('caixa'); return; }
+  let meses = 1, pg = null, modo = null, receb = null, editou = false;
+  abrirSheet(`<div class="sh-head"><div><h3 class="sh-t">Receber mensalidade</h3><div class="mut small">${esc(x.nome)} · ${x.placas.map(esc).join(', ')}</div></div></div>
+    <span class="lbl">Quantos meses?</span><div class="chips" id="rmM">${[1, 2, 3, 6].map(n => `<button type="button" class="chip ${n === 1 ? 'on' : ''}" data-n="${n}">${n} ${n > 1 ? 'meses' : 'mês'}</button>`).join('')}</div>
+    <label class="lbl" for="rmV">Valor (R$)</label><input class="inp" id="rmV" type="number" inputmode="decimal" step="0.01" min="0.01" style="font-size:1.4rem;font-weight:700;height:58px">
+    <p class="mut small" id="rmAte" style="margin:8px 2px 0"></p>
+    <span class="lbl">Pagamento</span><div class="chips" id="rmPag">${['dinheiro', 'pix', 'credito', 'debito'].map(k => `<button type="button" class="chip" data-p="${k}">${PAG[k]}</button>`).join('')}</div>
+    <div id="rmDin" hidden><span class="lbl">Recebeu quanto?</span><div class="chips" id="rmCash" style="grid-template-columns:repeat(5,minmax(0,1fr))"><button type="button" class="chip" data-v="exato">Exato</button><button type="button" class="chip" data-v="50">R$ 50</button><button type="button" class="chip" data-v="100">R$ 100</button><button type="button" class="chip" data-v="200">R$ 200</button><button type="button" class="chip" data-v="outro">Outro</button></div>
+      <input class="inp mt8" id="rmOutro" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Valor recebido (R$)" hidden aria-label="Valor recebido"><div class="troco" id="rmTroco" hidden></div></div>
+    <button class="btn pri full mt16" id="rmOk"><i class="ti ti-check" aria-hidden="true"></i>Confirmar recebimento</button><button class="btn sec full mt8" id="rmX">Voltar</button>`);
+  const upd = () => {
+    if (!editou) $('rmV').value = (Math.round(+x.valor * meses * 100) / 100).toFixed(2);
+    const v = +$('rmV').value || 0; if (modo === 'exato') receb = v;
+    $('rmAte').innerHTML = `Vencimento atual: ${fmtD(x.vence)} → novo vencimento: <b>${fmtD(somaMeses(x.vence, meses))}</b>`;
+    const tr = $('rmTroco');
+    if (pg === 'dinheiro' && receb != null && v > 0) { tr.hidden = false; if (receb < v) { tr.className = 'troco bad'; tr.innerHTML = `<span>Faltam</span><b>${R(v - receb)}</b>`; } else { tr.className = 'troco'; tr.innerHTML = receb === v ? '<span>Sem troco</span><b>R$ 0,00</b>' : `<span>Devolver de troco</span><b>${R(receb - v)}</b>`; } }
+    else tr.hidden = true;
+    return v;
+  };
+  grupo('#rmM button', b => { meses = +b.dataset.n; upd(); });
+  grupo('#rmPag button', b => { pg = b.dataset.p; $('rmDin').hidden = pg !== 'dinheiro'; upd(); });
+  grupo('#rmCash button', b => { modo = b.dataset.v; $('rmOutro').hidden = modo !== 'outro'; if (modo === 'outro') { receb = $('rmOutro').value ? +$('rmOutro').value : null; $('rmOutro').focus(); } else if (modo !== 'exato') receb = +modo; upd(); });
+  $('rmOutro').oninput = () => { receb = $('rmOutro').value ? +$('rmOutro').value : null; upd(); };
+  $('rmV').oninput = () => { editou = true; upd(); };
+  $('rmX').onclick = () => detalheMens(x.id);
+  upd();
+  $('rmOk').onclick = () => ocupado($('rmOk'), async () => {
+    const v = upd(); if (v <= 0) throw new Error('Digite o valor'); if (!pg) throw new Error('Escolha a forma de pagamento');
+    if (pg === 'dinheiro' && receb != null && receb < v) throw new Error('O valor recebido é menor que o total');
+    const r = await rpc('receber_mensalidade', { p_id: x.id, p_meses: meses, p_valor: v, p_pagamento: pg, p_recebido: pg === 'dinheiro' ? receb : null });
+    feedback(); await refresh();
+    abrirSheet(`<div style="text-align:center"><i class="ti ti-circle-check" style="font-size:3rem;color:var(--ok)" aria-hidden="true"></i><h3 class="sh-t" style="margin-top:6px">Mensalidade recebida</h3>
+      <p class="mut" style="margin:0">${esc(x.nome)} · ${R(r.valor)} no ${PAG[r.pagamento]}</p><p style="margin:8px 0 0">Agora vence em <b>${fmtD(r.vence_depois)}</b></p>
+      ${+r.troco > 0 ? `<div class="troco" style="text-align:left"><span>Devolver de troco</span><b>${R(r.troco)}</b></div>` : ''}</div>
+      <button class="btn sec full mt16" id="rmImp"><i class="ti ti-printer" aria-hidden="true"></i>Imprimir recibo</button><button class="btn pri full mt8" id="rmFim">Concluir</button>`);
+    $('rmImp').onclick = () => imprimir(reciboMens(r, x)); $('rmFim').onclick = fecharSheet;
+  });
+}
+function reciboMens(r, x) {
+  return cab() + `<div class="c"><b>RECIBO DE MENSALIDADE</b></div><hr>${esc(x.nome)}<br>Placa${x.placas.length > 1 ? 's' : ''}: ${x.placas.map(esc).join(', ')}<br>${x.plano ? 'Plano: ' + esc(x.plano) + '<br>' : ''}<hr>
+   Valor: <b>${R(r.valor)}</b> (${PAG[r.pagamento]})<br>${r.meses} ${r.meses > 1 ? 'meses' : 'mês'} · válido até <b>${fmtD(r.vence_depois)}</b><hr>Recebido em ${dtl(r.ts)}<br>por ${esc(r.operador_nome || '')}<br><br>`;
+}
+
 // ---------- HISTÓRICO ----------
-$('hBusca').oninput = () => renderHist();
-function renderHist() {
+const PER_OPTS = [['hoje', 'Hoje'], ['ontem', 'Ontem'], ['7d', '7 dias'], ['mes', 'Este mês'], ['mesant', 'Mês passado'], ['custom', 'Escolher datas']];
+function intervalo(per, de, ate) {
+  const h = new Date(); h.setHours(0, 0, 0, 0); let a = new Date(h), b = new Date(h);
+  if (per === 'ontem') { a.setDate(a.getDate() - 1); b = new Date(a); }
+  else if (per === '7d') a.setDate(a.getDate() - 6);
+  else if (per === '30d') a.setDate(a.getDate() - 29);
+  else if (per === 'mes') a.setDate(1);
+  else if (per === 'mesant') { a = new Date(h.getFullYear(), h.getMonth() - 1, 1); b = new Date(h.getFullYear(), h.getMonth(), 0); }
+  else if (per === 'custom') { a = new Date((de || iso(h)) + 'T00:00:00'); b = new Date((ate || de || iso(h)) + 'T00:00:00'); if (b < a) [a, b] = [b, a]; }
+  const fim = new Date(b); fim.setHours(23, 59, 59, 999); return [a.toISOString(), fim.toISOString(), a, b];
+}
+function filtroPeriodo(id, st) {
+  return `<div class="tabs" id="${id}">${PER_OPTS.map(([k, n]) => `<button data-p="${k}" class="${st.per === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+    ${st.per === 'custom' ? `<div class="frow" style="margin:-6px 0 4px"><div><label for="${id}De">De</label><input class="inp" type="date" id="${id}De" value="${st.de || iso(new Date())}"></div><div><label for="${id}Ate">Até</label><input class="inp" type="date" id="${id}Ate" value="${st.ate || st.de || iso(new Date())}"></div></div>` : ''}`;
+}
+function ligarPeriodo(id, st, cb) {
+  document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { st.per = b.dataset.p; if (st.per === 'custom' && !st.de) st.de = st.ate = iso(new Date()); cb(); });
+  if ($(id + 'De')) { $(id + 'De').onchange = () => { st.de = $(id + 'De').value; cb(); }; $(id + 'Ate').onchange = () => { st.ate = $(id + 'Ate').value; cb(); }; }
+}
+const HIST = { per: 'hoje', de: null, ate: null, h1: '', h2: '', st: 'todos', n: 40, dados: null, chave: '' };
+let hTimer;
+$('hBusca').oninput = () => { clearTimeout(hTimer); hTimer = setTimeout(() => { HIST.n = 40; renderHist(); }, 300); };
+$('bHistRef').onclick = () => renderHist(true);
+function hFiltrosHtml() {
+  const hs = Array.from({ length: 24 }, (_, i) => i);
+  return filtroPeriodo('hPer', HIST) + `<div class="frow">
+    <div><label for="hH1">Horário de</label><select class="inp" id="hH1"><option value="">Qualquer</option>${hs.map(h => `<option value="${h}" ${String(h) === HIST.h1 ? 'selected' : ''}>${String(h).padStart(2, '0')}:00</option>`).join('')}</select></div>
+    <div><label for="hH2">até</label><select class="inp" id="hH2"><option value="">Qualquer</option>${hs.map(h => `<option value="${h}" ${String(h) === HIST.h2 ? 'selected' : ''}>${String(h).padStart(2, '0')}:59</option>`).join('')}</select></div></div>
+    <div class="seg mt12" id="hSt">${[['todos', 'Todos'], ['saiu', 'Saíram'], ['patio', 'No pátio'], ['canc', 'Cancelados']].map(([k, n]) => `<button data-s="${k}" class="${HIST.st === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+}
+async function renderHist(forcar) {
+  if (!me) return;
   const q = normPlaca($('hBusca').value);
-  const l = saidas.filter(m => !q || m.placa.includes(q));
-  $('hLista').innerHTML = l.length ? l.map(m => `<button class="it ${m.cancelado ? 'canc' : ''}" data-id="${m.id}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${hm(m.entrada)} → ${hm(m.saida)} · ${dur(m.minutos)}${m.cancelado ? ' <span class="badge err">Cancelado</span>' : pend.has(m.id) ? ' <span class="badge warn">Cancelamento pedido</span>' : ''}</span></span><span class="val">${R(m.valor)}<small>${m.convenio ? esc(m.convenio) : PAG[m.pagamento] || ''}</small></span></button>`).join('')
-    : `<div class="empty"><i class="ti ti-history" aria-hidden="true"></i>${q ? 'Nenhuma placa encontrada' : 'Nenhuma saída nas últimas horas'}</div>`;
+  if (!gestor()) {
+    $('hSub').textContent = 'Últimas 12 horas';
+    $('hFiltros').innerHTML = '<div class="note info" style="margin:0"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Você vê as saídas das últimas 12 horas. Para ver dias anteriores, peça ao dono ou gerente.</span></div>';
+    const l = saidas.filter(m => !q || m.placa.includes(q));
+    $('hResumo').textContent = l.length + (l.length === 1 ? ' saída' : ' saídas'); $('hTotal').textContent = '';
+    desenharListaHist(l); $('hMais').innerHTML = ''; return;
+  }
+  const [a, b, de, ate] = intervalo(HIST.per, HIST.de, HIST.ate);
+  $('hSub').textContent = HIST.per === 'custom' ? (iso(de) === iso(ate) ? dsem(de) : `${de.toLocaleDateString('pt-BR')} a ${ate.toLocaleDateString('pt-BR')}`) : PER_OPTS.find(x => x[0] === HIST.per)[1];
+  $('hFiltros').innerHTML = hFiltrosHtml();
+  ligarPeriodo('hPer', HIST, () => { HIST.n = 40; renderHist(); });
+  $('hH1').onchange = () => { HIST.h1 = $('hH1').value; HIST.n = 40; desenharHist(); };
+  $('hH2').onchange = () => { HIST.h2 = $('hH2').value; HIST.n = 40; desenharHist(); };
+  document.querySelectorAll('#hSt button').forEach(x => x.onclick = () => { HIST.st = x.dataset.s; HIST.n = 40; renderHist(); });
+  const chave = a + b + q;
+  if (forcar || chave !== HIST.chave || !HIST.dados) {
+    if (chave !== HIST.chave) { $('hLista').innerHTML = '<div class="empty"><i class="ti ti-loader-2" aria-hidden="true"></i>Carregando…</div>'; $('hResumo').textContent = ''; $('hTotal').textContent = ''; $('hMais').innerHTML = ''; }
+    HIST.chave = chave;
+    try {
+      const dados = await todos(() => { let x = sb.from('movs').select('*').or(`and(entrada.gte.${a},entrada.lte.${b}),and(saida.gte.${a},saida.lte.${b})`).order('entrada', { ascending: false }); if (q) x = x.ilike('placa', '%' + q + '%'); return x; });
+      if (HIST.chave !== chave) return; HIST.dados = dados;
+    } catch (e) { $('hLista').innerHTML = `<div class="empty">${esc(traduz(e.message))}</div>`; return; }
+  }
+  desenharHist();
+}
+function desenharHist() {
+  const h1 = HIST.h1 === '' ? 0 : +HIST.h1, h2 = HIST.h2 === '' ? 23 : +HIST.h2;
+  const naHora = t => { if (!t) return false; const h = new Date(t).getHours(); return h1 <= h2 ? h >= h1 && h <= h2 : h >= h1 || h <= h2; };
+  let l = HIST.dados || [];
+  if (HIST.h1 !== '' || HIST.h2 !== '') l = l.filter(m => naHora(m.entrada) || naHora(m.saida));
+  if (HIST.st === 'saiu') l = l.filter(m => m.saida && !m.cancelado); else if (HIST.st === 'patio') l = l.filter(m => !m.saida && !m.cancelado); else if (HIST.st === 'canc') l = l.filter(m => m.cancelado);
+  const tot = l.filter(m => m.saida && !m.cancelado).reduce((x, m) => x + +m.valor, 0);
+  $('hResumo').textContent = l.length + (l.length === 1 ? ' veículo' : ' veículos'); $('hTotal').textContent = R(tot);
+  desenharListaHist(l.slice(0, HIST.n));
+  $('hMais').innerHTML = l.length > HIST.n ? `<button class="btn sec full mt12" id="hMaisB">Mostrar mais (${l.length - HIST.n})</button>` : '';
+  if ($('hMaisB')) $('hMaisB').onclick = () => { HIST.n += 40; desenharHist(); };
+}
+function desenharListaHist(l) {
+  const varios = !(HIST.per === 'hoje' || HIST.per === 'ontem' || !gestor());
+  $('hLista').innerHTML = l.length ? l.map(m => `<button class="it ${m.cancelado ? 'canc' : ''}" data-id="${m.id}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${varios ? dsem(m.entrada) + ' · ' : ''}${hm(m.entrada)} → ${m.saida ? hm(m.saida) + ' · ' + dur(m.minutos) : 'no pátio'}${m.cancelado ? ' <span class="badge err">Cancelado</span>' : !m.saida ? ' <span class="badge info">No pátio</span>' : pend.has(m.id) ? ' <span class="badge warn">Cancelamento pedido</span>' : ''}</span></span><span class="val">${m.saida ? R(m.valor) : ''}<small>${m.convenio ? esc(m.convenio) : PAG[m.pagamento] || ''}</small></span></button>`).join('')
+    : `<div class="empty"><i class="ti ti-history" aria-hidden="true"></i>${normPlaca($('hBusca').value) ? 'Nenhuma placa encontrada nesse período' : 'Nenhum veículo nesse período'}</div>`;
   $('hLista').querySelectorAll('[data-id]').forEach(b => b.onclick = () => detalheSaida(b.dataset.id));
 }
 function detalheSaida(id) {
-  const m = saidas.find(x => x.id === id); if (!m) return;
+  const m = (HIST.dados || []).concat(saidas).find(x => x.id === id); if (!m) return;
+  if (!m.saida && !m.cancelado) { if (patio.some(x => x.id === id)) abrirSaida(id); return; }
   const podeCanc = !m.cancelado && !pend.has(m.id);
   abrirSheet(`<div class="sh-head"><div>${plate(m.placa, true)}<div class="mut mt4">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</div></div><div class="ta-r"><div class="mut small">Total</div><div class="num-xl">${R(m.valor)}</div></div></div>
     <div class="card mt12" style="background:var(--card2)">
@@ -712,17 +942,76 @@ function renderCaixa() {
     el.innerHTML = `<div class="card" style="text-align:center;padding:24px 18px"><div class="ico" style="width:60px;height:60px;border-radius:18px;background:var(--card2);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:1.8rem"><i class="ti ti-cash-register" aria-hidden="true"></i></div>
       <h2 style="margin:12px 0 4px;font-size:1.25rem">Abrir caixa</h2><p class="mut" style="margin:0">Informe quanto de troco está na gaveta agora.</p>
       <form id="fAbrir" style="text-align:left"><label class="lbl" for="iFundo">Fundo de troco (R$)</label><input class="inp" id="iFundo" type="number" inputmode="decimal" step="0.01" min="0" value="0" required>
-      <button class="btn pri full mt16" id="bAbrir">Abrir caixa</button></form></div>`;
+      <button class="btn pri full mt16" id="bAbrir">Abrir caixa</button></form></div>` + CXH_HTML;
     $('fAbrir').onsubmit = e => { e.preventDefault(); ocupado($('bAbrir'), async () => { await rpc('abrir_caixa', { p_fundo: +$('iFundo').value || 0 }); feedback(); toast('Caixa aberto'); await refresh(); ir('patio'); }); };
-    return;
+    renderCxHist(); return;
   }
   const n = saidas.filter(m => m.caixa_saida === caixa.id && !m.cancelado).length;
   el.innerHTML = `<div class="card"><div class="row"><div><div class="mut small">Responsável</div><div class="num-l">${esc(caixa.operador_nome)}</div></div><span class="badge ok"><i class="ti ti-point-filled" aria-hidden="true"></i>Aberto</span></div>
       <div class="mt12"><div class="kv"><span class="mut">Aberto em</span><b>${dtl(caixa.abertura)}</b></div><div class="kv"><span class="mut">Fundo de troco</span><b>${R(caixa.fundo)}</b></div>
       <div class="kv"><span class="mut">Saídas neste caixa</span><b>${n}</b></div><div class="kv"><span class="mut">Veículos no pátio</span><b>${patio.length}</b></div></div></div>
     <button class="act" id="bSangria"><span class="ico"><i class="ti ti-arrow-bar-up" aria-hidden="true"></i></span><span><b>Sangria</b><small>Tirar dinheiro da gaveta</small></span><i class="ti ti-chevron-right chev" aria-hidden="true"></i></button>
-    <button class="act" id="bFechar"><span class="ico red"><i class="ti ti-lock" aria-hidden="true"></i></span><span><b>Fechar caixa</b><small>Conferir e encerrar o turno</small></span><i class="ti ti-chevron-right chev" aria-hidden="true"></i></button>`;
+    <button class="act" id="bFechar"><span class="ico red"><i class="ti ti-lock" aria-hidden="true"></i></span><span><b>Fechar caixa</b><small>Conferir e encerrar o turno</small></span><i class="ti ti-chevron-right chev" aria-hidden="true"></i></button>` + CXH_HTML;
   $('bSangria').onclick = abrirSangria; $('bFechar').onclick = () => abrirFechamento(null);
+  renderCxHist();
+}
+// ---------- histórico de caixas ----------
+const CXH_HTML = '<div class="sec-t" style="margin-top:28px"><span>Histórico de caixas</span><button class="ibtn" id="bCxRef" aria-label="Atualizar histórico de caixas" style="width:40px;height:40px;font-size:1.15rem"><i class="ti ti-refresh" aria-hidden="true"></i></button></div><div id="cxHist"></div>';
+const CXH = { per: '7d', de: null, ate: null, func: '', dados: null, chave: '', n: 30 };
+const somaO = o => o ? Object.values(o).reduce((x, y) => x + +y, 0) : 0;
+async function renderCxHist(forcar) {
+  const box = $('cxHist'); if (!box) return;
+  $('bCxRef').onclick = () => renderCxHist(true);
+  const [a, b] = intervalo(CXH.per, CXH.de, CXH.ate), chave = a + b;
+  const filtros = () => {
+    const nomes = [...new Set((CXH.dados || []).map(c => c.operador_nome).concat(CXH.func ? [CXH.func] : []))].sort((x, y) => x.localeCompare(y, 'pt-BR'));
+    box.innerHTML = filtroPeriodo('cxPer', CXH) + (gestor() ? `<select class="inp mt8" id="cxFunc" aria-label="Funcionário"><option value="">Todos os funcionários</option>${nomes.map(n => `<option ${n === CXH.func ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>` : '') + '<div id="cxLista" class="mt12"></div>';
+    ligarPeriodo('cxPer', CXH, () => { CXH.n = 30; renderCxHist(); });
+    if ($('cxFunc')) $('cxFunc').onchange = () => { CXH.func = $('cxFunc').value; CXH.n = 30; desenharCxHist(); };
+  };
+  if (forcar || chave !== CXH.chave || !CXH.dados) {
+    if (chave !== CXH.chave) { CXH.dados = null; filtros(); $('cxLista').innerHTML = '<div class="empty"><i class="ti ti-loader-2" aria-hidden="true"></i>Carregando…</div>'; }
+    CXH.chave = chave;
+    try { const d = await todos(() => sb.from('caixas').select('*, sangrias(valor,motivo,ts)').gte('abertura', a).lte('abertura', b).order('abertura', { ascending: false })); if (CXH.chave !== chave) return; CXH.dados = d; }
+    catch (e) { filtros(); $('cxLista').innerHTML = `<div class="empty">${esc(traduz(e.message))}</div>`; return; }
+  }
+  filtros(); desenharCxHist();
+}
+function desenharCxHist() {
+  const l = (CXH.dados || []).filter(c => !CXH.func || c.operador_nome === CXH.func), vis = l.slice(0, CXH.n);
+  $('cxLista').innerHTML = (l.length ? `<div class="list">${vis.map(c => { const d = +c.diferenca;
+    return `<button class="it" data-cx="${c.id}"><span class="avatar" style="width:40px;height:40px;font-size:1rem;background:var(--card2);color:var(--text)">${esc((c.operador_nome || '?')[0].toUpperCase())}</span><span class="grow"><span class="t1">${esc(c.operador_nome)}</span><span class="t2">${dsem(c.abertura)} · ${hm(c.abertura)} → ${c.fechamento ? (hojeEh(c.abertura) === hojeEh(c.fechamento) && new Date(c.abertura).toDateString() === new Date(c.fechamento).toDateString() ? hm(c.fechamento) : dt(c.fechamento)) : 'agora'}</span></span>
+      <span class="val">${!c.fechamento ? '<span class="badge ok">Aberto</span>' : d === 0 ? '<span class="badge ok">Batendo</span>' : `<span class="${d < 0 ? 'err-txt' : 'ok-txt'}">${d > 0 ? '+' : ''}${R(d)}</span><small>${d < 0 ? 'faltando' : 'sobrando'}</small>`}</span></button>`; }).join('')}</div>`
+    : '<div class="empty" style="padding:24px"><i class="ti ti-cash-register" aria-hidden="true"></i>Nenhum caixa nesse período</div>')
+    + (l.length > CXH.n ? `<button class="btn sec full mt12" id="cxMais">Mostrar mais (${l.length - CXH.n})</button>` : '');
+  if ($('cxMais')) $('cxMais').onclick = () => { CXH.n += 30; desenharCxHist(); };
+  $('cxLista').querySelectorAll('[data-cx]').forEach(b => b.onclick = () => detalheCaixa(CXH.dados.find(c => c.id === b.dataset.cx)));
+}
+function detalheCaixa(c) {
+  if (!c) return;
+  const ks = ['dinheiro', 'pix', 'credito', 'debito'], d = +c.diferenca, sg = c.sangrias || [];
+  abrirSheet(`<div class="sh-head"><div><h3 class="sh-t">${esc(c.operador_nome)}</h3><div class="mut small">${dsem(c.abertura)}</div></div><div class="ta-r">${!c.fechamento ? '<span class="badge ok">Aberto</span>' : d === 0 ? '<span class="badge ok">Batendo</span>' : `<span class="badge ${d < 0 ? 'err' : 'warn'}">${d < 0 ? 'Faltando' : 'Sobrando'} ${R(Math.abs(d))}</span>`}</div></div>
+    <div class="card mt12" style="background:var(--card2)"><div class="kv"><span class="mut">Abertura</span><b>${dtl(c.abertura)}</b></div><div class="kv"><span class="mut">Fechamento</span><b>${c.fechamento ? dtl(c.fechamento) : 'Ainda aberto'}</b></div><div class="kv"><span class="mut">Fundo de troco</span><b>${R(c.fundo)}</b></div></div>
+    ${c.fechamento ? `<div class="card mt12" style="background:var(--card2)"><div class="kv"><span class="mut tiny">FORMA</span><span class="mut tiny">SISTEMA · CONTADO</span></div>
+      ${ks.map(k => { const x = +c.informado[k] - +c.esperado[k]; return `<div class="kv"><span>${PAG[k]}</span><b class="num">${R(c.esperado[k])} · ${R(c.informado[k])}${Math.abs(x) > .004 ? ` <span class="${x < 0 ? 'err-txt' : 'ok-txt'}">(${x > 0 ? '+' : ''}${R(x)})</span>` : ''}</b></div>`; }).join('')}
+      <div class="kv"><span><b>Total</b></span><b class="num">${R(somaO(c.esperado))} · ${R(somaO(c.informado))}</b></div></div>` : ''}
+    ${sg.length ? `<div class="card mt12" style="background:var(--card2)"><div class="mut small">Sangrias</div>${sg.map(x => `<div class="kv"><span>${x.ts ? hm(x.ts) + ' · ' : ''}${esc(x.motivo || '')}</span><b class="num">${R(x.valor)}</b></div>`).join('')}</div>` : ''}
+    <button class="btn sec full mt16" id="dcMov"><i class="ti ti-car" aria-hidden="true"></i>Ver veículos deste caixa</button>
+    ${c.fechamento ? '<button class="btn sec full mt8" id="dcImp"><i class="ti ti-printer" aria-hidden="true"></i>Imprimir</button>' : ''}
+    ${!c.fechamento && ehDono() && c.operador !== me.id ? '<button class="btn pri full mt8" id="dcFech">Fechar este caixa</button>' : ''}
+    <button class="btn sec full mt8" id="dcX">Fechar</button>`);
+  $('dcX').onclick = fecharSheet;
+  if ($('dcImp')) $('dcImp').onclick = () => imprimirFechamento(c);
+  if ($('dcFech')) $('dcFech').onclick = () => { fecharSheet(); setTimeout(() => abrirFechamento(c), 260); };
+  $('dcMov').onclick = () => ocupado($('dcMov'), async () => {
+    const { data, error } = await sb.from('movs').select('*').or(`caixa_saida.eq.${c.id},caixa_entrada.eq.${c.id}`).order('entrada', { ascending: false }); if (error) throw error;
+    const sai = data.filter(m => m.caixa_saida === c.id && !m.cancelado), tot = sai.reduce((x, m) => x + +m.valor, 0);
+    abrirSheet(`<button class="back" id="dcVolta"><i class="ti ti-chevron-left" aria-hidden="true"></i>Caixa de ${esc(c.operador_nome)}</button>
+      <div class="row" style="margin:4px 2px 10px"><span class="mut small">${data.length} veículos · ${sai.length} saídas</span><b>${R(tot)}</b></div>
+      ${!gestor() ? '<p class="mut small" style="margin:0 2px 8px">Funcionário vê só as últimas 12 horas.</p>' : ''}
+      <div class="list" style="background:var(--card2)">${data.map(m => `<div class="it ${m.cancelado ? 'canc' : ''}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${hm(m.entrada)} → ${m.saida ? hm(m.saida) : 'no pátio'}${m.cancelado ? ' <span class="badge err">Cancelado</span>' : ''}</span></span><span class="val">${m.saida ? R(m.valor) : ''}<small>${m.convenio ? esc(m.convenio) : PAG[m.pagamento] || ''}</small></span></div>`).join('') || '<div class="empty">Nenhum veículo</div>'}</div>`);
+    $('dcVolta').onclick = () => detalheCaixa(c);
+  });
 }
 function abrirSangria() {
   abrirSheet(`<h3 class="sh-t">Sangria</h3><p class="mut" style="margin:2px 0 4px">Registre sempre que tirar dinheiro da gaveta.</p>
@@ -780,12 +1069,7 @@ async function imprimirFechamento(c) { if (!c.sangrias) { const r = await sb.fro
 // ---------- FINANCEIRO ----------
 let FIN = { per: 'hoje', tab: 'resumo', func: '', de: null, ate: null, dados: null, movQ: '', movN: 30, logN: 50 };
 const iso = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
-function periodo() {
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0); let de = new Date(hoje), ate = new Date(hoje);
-  if (FIN.per === '7d') de.setDate(de.getDate() - 6); else if (FIN.per === '30d') de.setDate(de.getDate() - 29);
-  else if (FIN.per === 'custom') { de = new Date((FIN.de || iso(hoje)) + 'T00:00:00'); ate = new Date((FIN.ate || iso(hoje)) + 'T00:00:00'); }
-  const fim = new Date(ate); fim.setHours(23, 59, 59, 999); return [de.toISOString(), fim.toISOString(), de, ate];
-}
+function periodo() { return intervalo(FIN.per, FIN.de, FIN.ate); }
 async function todos(q) { let out = [], i = 0; for (;;) { const { data, error } = await q().range(i, i + 999); if (error) throw error; out = out.concat(data); if (data.length < 1000) return out; i += 1000; } }
 $('bFinRef').onclick = () => renderFin(true);
 async function renderFin(forcar) {
@@ -795,7 +1079,7 @@ async function renderFin(forcar) {
     $('finSub').textContent = 'Resumo de hoje';
     const r = resumo || {};
     el.innerHTML = `<div class="card"><div class="mut small">Faturamento de hoje</div><div class="num-xl">${R(r.faturamento)}</div><div class="mut small mt4">desde 00:00</div></div>
-      <div class="kpis mt12">${[['No pátio agora', r.no_patio], ['Entradas hoje', r.entradas], ['Saídas hoje', r.saidas], ['Com convênio', r.com_convenio], ['Sem convênio', r.sem_convenio], ['Cancelamentos', r.cancelamentos]].map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v ?? 0}</b></div>`).join('')}</div>
+      <div class="kpis mt12">${[['No pátio agora', r.no_patio], ['Entradas hoje', r.entradas], ['Saídas hoje', r.saidas], ['Com convênio', r.com_convenio], ['Sem convênio', r.sem_convenio], ['Cancelamentos', r.cancelamentos], ['Mensalidades hoje', R(r.mensalidades)]].map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v ?? 0}</b></div>`).join('')}</div>
       ${caixa ? '<button class="act" id="fnFech"><span class="ico red"><i class="ti ti-lock" aria-hidden="true"></i></span><span><b>Fechar meu caixa</b><small>Conferir e encerrar o turno</small></span><i class="ti ti-chevron-right chev" aria-hidden="true"></i></button>' : ''}`;
     if ($('fnFech')) $('fnFech').onclick = () => abrirFechamento(null);
     try { resumo = await rpc('resumo_dia', {}); } catch (e) {}
@@ -806,15 +1090,17 @@ async function renderFin(forcar) {
   if (forcar || !FIN.dados || FIN.dados.chave !== a + b) {
     el.innerHTML = filtrosFin() + '<div class="empty"><i class="ti ti-loader-2" aria-hidden="true"></i>Carregando…</div>'; ligarFiltros();
     try {
-      const [mv, cxs, ab, lg] = await Promise.all([
+      const [mv, cxs, ab, lg, md] = await Promise.all([
         todos(() => sb.from('movs').select('*').or(`and(entrada.gte.${a},entrada.lte.${b}),and(saida.gte.${a},saida.lte.${b})`).order('entrada', { ascending: false })),
         todos(() => sb.from('caixas').select('*, sangrias(valor,motivo)').gte('fechamento', a).lte('fechamento', b).order('fechamento', { ascending: false })),
         sb.from('caixas').select('*, sangrias(valor)').is('fechamento', null),
-        sb.from('auditoria').select('*').gte('ts', a).lte('ts', b).order('ts', { ascending: false }).limit(1000)]);
+        sb.from('auditoria').select('*').gte('ts', a).lte('ts', b).order('ts', { ascending: false }).limit(1000),
+        todos(() => sb.from('mensalidades').select('*').gte('ts', a).lte('ts', b).order('ts', { ascending: false })).catch(() => [])]);
       if (ab.error) throw ab.error; if (lg.error) throw lg.error;
       let movAb = [];
-      if (ab.data.length) { const r = await sb.from('movs').select('caixa_saida,valor,pagamento').in('caixa_saida', ab.data.map(c => c.id)).is('cancelado', null); if (r.error) throw r.error; movAb = r.data; }
-      FIN.dados = { chave: a + b, mv, cxs, ab: ab.data, lg: lg.data, movAb, a, b, de, ate };
+      if (ab.data.length) { const r = await sb.from('movs').select('caixa_saida,valor,pagamento').in('caixa_saida', ab.data.map(c => c.id)).is('cancelado', null); if (r.error) throw r.error; movAb = r.data;
+        const r2 = await sb.from('mensalidades').select('caixa,valor,pagamento').in('caixa', ab.data.map(c => c.id)).is('cancelado', null); if (!r2.error) movAb = movAb.concat(r2.data.map(x => ({ caixa_saida: x.caixa, valor: x.valor, pagamento: x.pagamento }))); }
+      FIN.dados = { chave: a + b, mv, cxs, ab: ab.data, lg: lg.data, movAb, md: md || [], a, b, de, ate };
     } catch (e) { el.innerHTML = filtrosFin() + `<div class="note err"><i class="ti ti-alert-circle" aria-hidden="true"></i>${esc(traduz(e.message))}</div>`; ligarFiltros(); return; }
   }
   desenharFin();
@@ -851,6 +1137,7 @@ function desenharFin() {
   const ents = mv.filter(m => m.entrada >= a && m.entrada <= b && !m.cancelado && (!f || m.op_entrada_nome === f));
   const canc = mv.filter(m => m.cancelado && m.cancelado >= a && m.cancelado <= b);
   const fat = sai.reduce((s, m) => s + +m.valor, 0), conv = sai.filter(m => m.convenio).length;
+  const mds = (D.md || []).filter(x => !x.cancelado && (!f || x.operador_nome === f)), totMd = mds.reduce((s, x) => s + +x.valor, 0);
   const tm = sai.length ? Math.round(sai.reduce((s, m) => s + m.minutos, 0) / sai.length) : 0;
   FIN.csv = mv;
   const T = $('finTab');
@@ -867,8 +1154,8 @@ function desenharFin() {
     const ops = {};
     sai.forEach(m => { const k = m.op_saida_nome || '-'; ops[k] = ops[k] || { s: 0, g: 0, c: 0, v: 0 }; ops[k].s++; ops[k].v += +m.valor; if (m.convenio && +m.valor === 0) ops[k].g++; });
     canc.forEach(m => { const k = m.op_saida_nome || m.op_entrada_nome || '-'; ops[k] = ops[k] || { s: 0, g: 0, c: 0, v: 0 }; ops[k].c++; });
-    T.innerHTML = `<div class="card"><div class="mut small">Faturamento</div><div class="num-xl">${R(fat)}</div><div class="mut small mt4">${sai.length} saída${sai.length === 1 ? '' : 's'} · ${g1t.toLowerCase()}</div>${g1}</div>
-      <div class="kpis mt12">${[['Entradas', ents.length], ['Saídas', sai.length], ['Ticket médio', R(sai.length ? fat / sai.length : 0)], ['Permanência', dur(tm)], ['Com convênio', conv], ['Sem convênio', sai.length - conv], ['Cancelamentos', canc.length], ['No pátio agora', patio.length]].map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v}</b></div>`).join('')}</div>
+    T.innerHTML = `<div class="card"><div class="mut small">Faturamento</div><div class="num-xl">${R(fat)}</div><div class="mut small mt4">${sai.length} saída${sai.length === 1 ? '' : 's'} · ${g1t.toLowerCase()}${totMd ? ` · <b style="color:var(--text)">+ ${R(totMd)}</b> em ${mds.length} mensalidade${mds.length > 1 ? 's' : ''}` : ''}</div>${g1}</div>
+      <div class="kpis mt12">${[['Entradas', ents.length], ['Saídas', sai.length], ['Ticket médio', R(sai.length ? fat / sai.length : 0)], ['Permanência', dur(tm)], ['Com convênio', conv], ['Sem convênio', sai.length - conv], ['Cancelamentos', canc.length], ['No pátio agora', patio.length], ['Mensalidades', R(totMd)], ['Total com mensalidades', R(fat + totMd)]].map(([n, v]) => `<div class="kpi"><span>${n}</span><b>${v}</b></div>`).join('')}</div>
       <div class="sec-t"><span>Caixas abertos agora</span><span class="mut">ao vivo</span></div>
       <div class="list">${abertos.length ? abertos.map(c => { const s = { dinheiro: 0, pix: 0, credito: 0, debito: 0 }; D.movAb.filter(m => m.caixa_saida === c.id && s[m.pagamento] != null).forEach(m => s[m.pagamento] += +m.valor);
         const din = +c.fundo + s.dinheiro - (c.sangrias || []).reduce((x, y) => x + +y.valor, 0);
@@ -922,10 +1209,10 @@ function renderMais() {
     <div class="grp" style="padding:12px"><div class="seg" id="mTema">${[['auto', 'Automático'], ['claro', 'Claro'], ['escuro', 'Escuro']].map(([k, n]) => `<button data-v="${k}" class="${P.tema === k ? 'on' : ''}">${n}</button>`).join('')}</div>
       <div class="mut small" style="margin:12px 4px 8px">Tamanho do texto</div><div class="seg" id="mTexto">${[['normal', 'Normal'], ['grande', 'Grande'], ['extra', 'Extra']].map(([k, n]) => `<button data-v="${k}" class="${P.texto === k ? 'on' : ''}">${n}</button>`).join('')}</div></div>
     <div class="gtitle">Uso neste aparelho</div>
-    <div class="grp">${sw('mTicket', 'ti-printer', 'Imprimir ticket na entrada', P.ticket)}${sw('mVibrar', 'ti-vibration', 'Vibrar ao confirmar', P.vibrar)}${sw('mSons', 'ti-volume', 'Sons', P.sons)}${sw('mTela', 'ti-device-mobile', 'Manter a tela ligada', P.tela, 'Útil no balcão')}</div>
+    <div class="grp">${sw('mTicket', 'ti-printer', 'Imprimir ticket na entrada', P.ticket)}${sw('mVibrar', 'ti-device-mobile-vibration', 'Vibrar ao confirmar', P.vibrar)}${sw('mSons', 'ti-volume', 'Sons', P.sons)}${sw('mTela', 'ti-device-mobile', 'Manter a tela ligada', P.tela, 'Útil no balcão')}</div>
     <div class="gtitle">Segurança</div>
     <div class="grp">${sw('mPin', 'ti-lock', 'Bloquear app com PIN', !!P.pin, 'Pede um PIN de 4 números ao abrir')}${opt('mSenha', 'ti-key', 'Trocar minha senha')}</div>
-    ${ehDono() ? `<div class="gtitle">Administração</div><div class="grp">${opt('aPrecos', 'ti-receipt-2', 'Preços e convênios')}${opt('aEquipe', 'ti-users', 'Equipe', '', 'Liberar acessos e cargos')}${opt('aEmails', 'ti-mail', 'E-mails do dono', '', 'Resumo diário e avisos')}${opt('aImp', 'ti-printer', 'Impressora')}</div>` : ''}
+    ${ehDono() ? `<div class="gtitle">Administração</div><div class="grp">${opt('aPrecos', 'ti-receipt-2', 'Preços e convênios', '', 'Também a regra do mensalista vencido')}${opt('aEquipe', 'ti-users', 'Equipe', '', 'Liberar acessos e cargos')}${opt('aEmails', 'ti-mail', 'E-mails do dono', '', 'Resumo diário e avisos')}${opt('aImp', 'ti-printer', 'Impressora')}</div>` : ''}
     <div class="gtitle">Ajuda</div>
     <div class="grp">${opt('hManual', 'ti-book', 'Manual do sistema')}${opt('hInstalar', 'ti-download', 'Instalar o app')}${opt('hSobre', 'ti-info-circle', 'Sobre', 'Versão ' + VERSAO)}</div>
     <div class="grp mt16"><button class="opt dng" id="mSair"><i class="ti ti-logout" aria-hidden="true"></i><span class="grow">Sair da conta</span></button></div>
@@ -972,13 +1259,18 @@ function abrirAdm(qual) {
   aba = 'adm'; document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === 's-adm')); montarNav(); window.scrollTo(0, 0);
   const B = $('admBody');
   if (qual === 'precos') {
-    $('admTit').textContent = 'Preços e convênios'; const c = cfg;
+    $('admTit').textContent = 'Preços, convênios e mensalistas'; const c = cfg;
     B.innerHTML = `<form id="fPr"><div class="card"><div class="cta" style="margin:0"><div><label class="lbl" for="cCarro" style="margin-top:0">Carro · por hora</label><input class="inp" id="cCarro" type="number" step="0.01" min="0" value="${c.hora_carro}"></div><div><label class="lbl" for="cMoto" style="margin-top:0">Moto · por hora</label><input class="inp" id="cMoto" type="number" step="0.01" min="0" value="${c.hora_moto}"></div></div>
       <div class="cta" style="margin:0"><div><label class="lbl" for="cTol">Tolerância (min)</label><input class="inp" id="cTol" type="number" min="0" value="${c.tolerancia}"></div><div><label class="lbl" for="cFra">Cobrar a cada (min)</label><input class="inp" id="cFra" type="number" min="1" value="${c.fracao_min}"></div></div>
       <label class="lbl" for="cTeto">Valor máximo / diária (R$, 0 = sem)</label><input class="inp" id="cTeto" type="number" step="0.01" min="0" value="${c.teto}">
       <p class="mut small" style="margin:12px 2px 0">A tolerância vale a cada hora: com ${c.tolerancia} min, até ${c.fracao_min + +c.tolerancia} min cobra 1 hora.</p></div>
       <div class="sec-t"><span>Convênios</span><button type="button" class="lnk" id="cAdd">+ Adicionar</button></div>
       <div id="cConvs"></div>
+      <div class="sec-t"><span>Mensalistas</span></div>
+      <div class="card"><span class="lbl" style="margin-top:0">Quando a mensalidade vence</span>
+        <div class="seg" id="cMv">${[['avisar', 'Só avisar'], ['cobrar', 'Cobrar avulso'], ['bloquear', 'Bloquear']].map(([k, n]) => `<button type="button" data-v="${k}" class="${(c.mensal_vencido || 'avisar') === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+        <p class="mut small" id="cMvTxt" style="margin:10px 2px 0"></p>
+        <label class="lbl" for="cCar">Dias de tolerância depois do vencimento</label><input class="inp" id="cCar" type="number" min="0" max="31" value="${+c.mensal_carencia || 0}"></div>
       <button class="btn pri full mt16" id="cOk">Salvar</button></form>`;
     const linha = (cv = { nome: '', horas_gratis: 1, gratis: false }) => { const d = document.createElement('div'); d.className = 'card cv'; d.style.marginTop = '10px';
       d.innerHTML = `<div class="row"><input class="inp cvN" placeholder="Nome do convênio" value="${esc(cv.nome)}" aria-label="Nome do convênio"><button type="button" class="ibtn cvX" aria-label="Remover convênio" style="background:var(--err-bg);color:var(--err);flex:none"><i class="ti ti-trash" aria-hidden="true"></i></button></div>
@@ -986,9 +1278,11 @@ function abrirAdm(qual) {
         <div class="cvHb" ${cv.gratis ? 'hidden' : ''}><label class="lbl" style="margin-top:4px">Horas grátis</label><input class="inp cvH" type="number" step="0.5" min="0" value="${+cv.horas_gratis || 0}" aria-label="Horas grátis"></div>`;
       d.querySelector('.cvX').onclick = () => d.remove(); d.querySelector('.cvG').onchange = e => d.querySelector('.cvHb').hidden = e.target.checked; return d; };
     (c.convenios || []).forEach(cv => $('cConvs').appendChild(linha(cv)));
+    let mv = c.mensal_vencido || 'avisar'; const mvTxt = { avisar: 'O mensalista vencido continua saindo sem pagar. O sistema só mostra o aviso.', cobrar: 'O mensalista vencido paga a hora normal, como avulso, até acertar a mensalidade.', bloquear: 'O sistema não deixa dar entrada até receber a mensalidade.' };
+    $('cMvTxt').textContent = mvTxt[mv]; grupo('#cMv button', b => { mv = b.dataset.v; $('cMvTxt').textContent = mvTxt[mv]; });
     $('cAdd').onclick = () => $('cConvs').appendChild(linha());
     $('fPr').onsubmit = e => { e.preventDefault(); const convs = [...document.querySelectorAll('#cConvs .cv')].map(r => ({ nome: r.querySelector('.cvN').value.trim(), horas_gratis: +r.querySelector('.cvH').value || 0, gratis: r.querySelector('.cvG').checked })).filter(x => x.nome);
-      ocupado($('cOk'), async () => { cfg = await rpc('salvar_config', { p: { hora_carro: +$('cCarro').value, hora_moto: +$('cMoto').value, tolerancia: +$('cTol').value, fracao_min: +$('cFra').value, teto: +$('cTeto').value, convenios: convs }, p_pin: '' }); feedback(); toast('Preços salvos'); await refresh(); abrirAdm('precos'); }); };
+      ocupado($('cOk'), async () => { cfg = await rpc('salvar_config', { p: { hora_carro: +$('cCarro').value, hora_moto: +$('cMoto').value, tolerancia: +$('cTol').value, fracao_min: +$('cFra').value, teto: +$('cTeto').value, convenios: convs, mensal_vencido: mv, mensal_carencia: +$('cCar').value || 0 }, p_pin: '' }); feedback(); toast('Preços salvos'); await refresh(); abrirAdm('precos'); }); };
   } else if (qual === 'equipe') {
     $('admTit').textContent = 'Equipe';
     B.innerHTML = `<div class="note info" style="margin-top:0"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Funcionário novo cria a conta no celular dele. Depois você libera aqui. Quem sair da empresa: <b>Bloqueado</b>.</span></div><div class="list mt12" id="eqL"><div class="empty">Carregando…</div></div>`;
@@ -1033,7 +1327,8 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinha && !rec && !sheetAberta()) { rec = true; location.reload(); } });
 }
 setInterval(() => { if (me && document.visibilityState === 'visible') refresh(); }, 15000);
-setInterval(() => { if (me && !sheetAberta()) renderPatio(); }, 30000);
+setInterval(() => { document.querySelectorAll('.tempo[data-e]').forEach(t => t.textContent = relogio(t.dataset.e)); }, 1000);
+setInterval(() => { if (me && !sheetAberta() && !(document.activeElement && document.activeElement.id === 'pBusca')) renderPatio(); }, 20000);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') escondidoEm = Date.now();
   else { if (P.pin && me && escondidoEm && Date.now() - escondidoEm > 60000) bloquear(); if (me) refresh(); telaLigada(); }
