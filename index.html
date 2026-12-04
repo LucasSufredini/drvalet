@@ -231,7 +231,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <button class="b d big" id="bFechar">Fechar caixa</button>
   </div>
   <div class="card" style="margin-top:16px">
-    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:12px">Versão do app: 17</div></div></div>
+    <div class="row" style="align-items:center"><div><b id="meNome"></b><div class="mut" id="meEmail"></div><div class="mut" style="font-size:12px">Versão do app: 18</div></div></div>
     <div class="row" style="margin-top:12px"><a class="b" href="guia.html" style="text-align:center;text-decoration:none">📖 Manual do sistema</a><button class="b" id="bTrocarSenha" type="button">🔑 Trocar minha senha</button><button class="b d" id="bSair" type="button">Sair da conta</button></div>
   </div>
 </section>
@@ -573,12 +573,19 @@ $('fSangria').onsubmit = e => {
   ocupado(e.submitter, async () => { await rpc('registrar_sangria', { p_valor: +$('iSangV').value, p_motivo: $('iSangM').value.trim() }); e.target.reset(); toast('Sangria registrada', 'ok'); await refresh(); });
 };
 function abrirFechamento(cxDono) {
-  abrirDlg(`<h3>${cxDono ? 'Fechar caixa de ' + esc(cxDono.operador_nome) : 'Fechamento de caixa'}</h3><p class="mut">Conte o dinheiro da gaveta e confira os totais da maquininha e do Pix. Digite o que você <b>contou</b> — o sistema só mostra a conferência depois.</p><p class="tag w" style="display:block;border-radius:8px;padding:6px 10px">Confira antes de confirmar: depois de fechado, o caixa não pode ser alterado.</p>
+  const cxa = cxDono || caixa || {};
+  const ab = cxa.abertura ? new Date(cxa.abertura) : null;
+  const desde = ab ? (ab.toDateString() === new Date().toDateString() ? 'as ' + hm(ab) : dt(ab)) : '';
+  const quando = ab ? (ab.toDateString() === new Date().toDateString() ? 'hoje, das ' + hm(ab) + ' até agora' : 'de ' + dt(ab) + ' até agora') : '';
+  const fundo = R(cxa.fundo || 0);
+  abrirDlg(`<h3>${cxDono ? 'Fechar caixa de ' + esc(cxDono.operador_nome) : 'Fechamento de caixa'}</h3>
+   ${ab ? `<p class="tag w" style="display:block;border-radius:8px;padding:8px 10px;font-size:14px">🕒 Turno: <b>${quando}</b>. Digite só o que entrou nesse período.</p>` : ''}
+   <p class="mut" style="margin:6px 0">Digite o que você <b>contou</b> — o sistema só mostra a conferência depois. Depois de fechado, o caixa não pode ser alterado.</p>
    <form id="fFech">
-   <label>💵 Dinheiro na gaveta (com o fundo de troco)</label><input id="fD" type="number" step="0.01" min="0" inputmode="decimal" required>
-   <label style="margin-top:8px">📱 Pix recebido</label><input id="fP" type="number" step="0.01" min="0" inputmode="decimal" required>
-   <label style="margin-top:8px">💳 Crédito (maquininha)</label><input id="fC" type="number" step="0.01" min="0" inputmode="decimal" required>
-   <label style="margin-top:8px">💳 Débito (maquininha)</label><input id="fB" type="number" step="0.01" min="0" inputmode="decimal" required>
+   <label>💵 Dinheiro na gaveta: conte <b>tudo, incluindo o fundo de troco de ${fundo}</b></label><input id="fD" type="number" step="0.01" min="0" inputmode="decimal" required>
+   <label style="margin-top:8px">📱 Pix: só o que entrou <b>desde ${desde}</b></label><input id="fP" type="number" step="0.01" min="0" inputmode="decimal" required>
+   <label style="margin-top:8px">💳 Crédito: na maquininha, só as vendas <b>desde ${desde}</b></label><input id="fC" type="number" step="0.01" min="0" inputmode="decimal" required>
+   <label style="margin-top:8px">💳 Débito: na maquininha, só as vendas <b>desde ${desde}</b></label><input id="fB" type="number" step="0.01" min="0" inputmode="decimal" required>
    ${patio.length ? `<p class="tag w" style="margin-top:10px">${patio.length} veículo(s) ainda no pátio — continuam lá para o próximo caixa.</p>` : ''}
    <div class="acts"><button type="button" class="b" id="fX">Voltar</button><button class="b p" id="fOk">Fechar caixa</button></div></form>`);
   $('fX').onclick = fecharDlg;
