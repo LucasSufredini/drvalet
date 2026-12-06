@@ -92,6 +92,7 @@ a.btn.sec{color:var(--text)}
 .inp:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(227,6,19,.18)}
 select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
 .srch{position:relative}.srch>i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:1.2rem;pointer-events:none}.srch .inp{padding-left:44px}
+@media (max-width:640px){.srch{max-width:none!important}}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .frow label{display:block;font-size:.78rem;color:var(--mut);margin:0 4px 4px}
 .pw{position:relative;display:block}.pw .inp{padding-right:52px}.pw .olho{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--mut)}.pw .olho:hover{color:var(--text)}
@@ -114,8 +115,8 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .popimp button:hover{background:var(--card2)}
 .popimp i{font-size:1.25rem}
 .plate-in{font:600 1.7rem var(--mono);text-align:center;letter-spacing:.22em;text-transform:uppercase;height:64px}
-.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:8px}
-.chip{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-size:.92rem;font-weight:500;padding:0 6px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.6rem,1fr));gap:8px}
+.chip{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-size:.92rem;font-weight:500;padding:0 6px;line-height:1.15}
 #sCash{grid-template-columns:repeat(5,minmax(0,1fr))}
 .chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
 .seg{display:flex;background:var(--card2);border-radius:16px;padding:4px;gap:4px}
@@ -152,6 +153,9 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .it .t2{font-size:.85rem;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}
 .it .val{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .it .val small{display:block;font-weight:400;color:var(--mut);font-size:.78rem}
+.it .val{flex:none;white-space:nowrap}.it.us .vm{display:none}
+.it.us .acs{display:flex;gap:8px;flex:none}.it .nw{white-space:nowrap}
+@media (max-width:640px){.it.us{gap:10px}.it.us .val{display:none}.it.us .vm{display:inline}.it.us .t2{font-size:.8rem;gap:4px}.it.us .vm{flex-basis:100%;color:var(--text);font-size:.9rem}.it.us.canc .vm b{text-decoration:line-through}.it.us .acs{flex-direction:column}.it.us .ib2{width:42px;height:42px}}
 button.it:hover{background:transparent}
 .it.canc .t1,.it.canc .val{text-decoration:line-through;color:var(--mut)}
 .sec-t{display:flex;justify-content:space-between;align-items:center;margin:22px 4px 10px;font-weight:700;font-size:1.05rem}
@@ -376,7 +380,7 @@ button.it:hover{background:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"></script>
 <script src="modelos.js"></script>
 <script>
-const VERSAO = '2.6';
+const VERSAO = '2.7';
 const MENSALISTAS = false; // o dono controla os mensalistas fora do sistema; true mostra a área de novo
 const SB_URL = 'https://xmomkqhhojrkmobsyppz.supabase.co';
 const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
@@ -641,9 +645,9 @@ function renderPatio() {
       <div class="acoes"><button class="btn pri" onclick="abrirSaida('${m.id}')"><i class="ti ti-arrow-up-right" aria-hidden="true"></i>Saída</button><button class="ib2" aria-label="Imprimir" title="Imprimir" onclick="menuImp(this,'${m.id}')"><i class="ti ti-printer" aria-hidden="true"></i></button>${pend.has(m.id) ? '' : `<button class="ib2 dng" aria-label="Pedir cancelamento da entrada" title="Pedir cancelamento da entrada" onclick="cancelar('${m.id}')"><i class="ti ti-x" aria-hidden="true"></i></button>`}</div></div>`;
   }).join('') : `<div class="empty" style="grid-column:1/-1"><i class="ti ti-car-off" aria-hidden="true"></i>${q ? 'Nenhuma placa encontrada' : 'Nenhum veículo no pátio'}</div>`;
   const us = saidas.slice(0, 15);
-  $('pSaidas').innerHTML = us.length ? '<div class="list" style="background:var(--card2)">' + us.map(m => `<div class="it ${m.cancelado ? 'canc' : ''}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${hm(m.entrada)} → ${hm(m.saida)} · ${dur(m.minutos)}${m.cancelado ? ' <span class="badge err">Cancelado</span>' : pend.has(m.id) ? ' <span class="badge warn">Cancelamento pedido</span>' : ''}</span></span>
+  $('pSaidas').innerHTML = us.length ? '<div class="list" style="background:var(--card2)">' + us.map(m => `<div class="it us ${m.cancelado ? 'canc' : ''}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2"><span class="nw">${hm(m.entrada)} → ${hm(m.saida)}</span><span class="nw">· ${dur(m.minutos)}</span><span class="vm nw"><b>${R(m.valor)}</b> · ${m.convenio ? esc(m.convenio) : PAG[m.pagamento] || ''}</span>${m.cancelado ? ' <span class="badge err">Cancelado</span>' : pend.has(m.id) ? ' <span class="badge warn">Cancelamento pedido</span>' : ''}</span></span>
       <span class="val">${R(m.valor)}<small>${m.convenio ? esc(m.convenio) : PAG[m.pagamento] || ''}</small></span>
-      ${m.cancelado ? '' : `<button class="ib2" aria-label="Imprimir recibo" title="Imprimir recibo" onclick="menuImp(this,'${m.id}')"><i class="ti ti-printer" aria-hidden="true"></i></button>${pend.has(m.id) ? '' : `<button class="ib2 dng" aria-label="Pedir cancelamento da saída" title="Pedir cancelamento da saída" onclick="cancelar('${m.id}')"><i class="ti ti-x" aria-hidden="true"></i></button>`}`}</div>`).join('') + '</div>'
+      ${m.cancelado ? '' : `<span class="acs"><button class="ib2" aria-label="Imprimir recibo" title="Imprimir recibo" onclick="menuImp(this,'${m.id}')"><i class="ti ti-printer" aria-hidden="true"></i></button>${pend.has(m.id) ? '' : `<button class="ib2 dng" aria-label="Pedir cancelamento da saída" title="Pedir cancelamento da saída" onclick="cancelar('${m.id}')"><i class="ti ti-x" aria-hidden="true"></i></button>`}</span>`}</div>`).join('') + '</div>'
     : '<div class="empty" style="padding:20px">Nenhuma saída nas últimas horas</div>';
 }
 $('pBusca').oninput = renderPatio;

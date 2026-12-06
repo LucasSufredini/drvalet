@@ -72,7 +72,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
     <text x="217" y="42" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="31" fill="#fff">T</text>
     <text x="58" y="66" font-family="Arial,sans-serif" font-size="18" fill="#fff" textLength="174" lengthAdjust="spacingAndGlyphs">estacionamentos</text>
   </svg>
-  <div class="t"><h1>Manual do sistema</h1><p>Versão 2.3 · tudo o que a equipe e o dono precisam saber</p></div>
+  <div class="t"><h1>Manual do sistema</h1><p>Versão 2.6 · tudo o que a equipe e o dono precisam saber</p></div>
   <a href="./">← Voltar ao sistema</a>
 </header>
 <main>
@@ -191,7 +191,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
   <tr><td>Histórico de veículos</td><td class="c">12 horas</td><td class="c">12 horas</td><td class="c sim">completo</td><td class="c sim">completo</td></tr>
   <tr><td>Histórico de caixas</td><td class="c">só os seus</td><td class="c">só os seus</td><td class="c sim">todos</td><td class="c sim">todos</td></tr>
   <tr><td>Pedir cancelamento</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c">cancela direto</td></tr>
-  <tr><td>Reimprimir ticket</td><td class="c nao">não</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td></tr>
+  <tr><td>Reimprimir ticket e imprimir recibo</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td><td class="c sim">sim</td></tr>
   <tr><td>Financeiro completo, relatórios, auditoria</td><td class="c nao">não</td><td class="c nao">não</td><td class="c sim">sim</td><td class="c sim">sim</td></tr>
   <tr><td>Aprovar cancelamentos</td><td class="c nao">não</td><td class="c nao">não</td><td class="c nao">não</td><td class="c sim">sim</td></tr>
   <tr><td>Preços, convênios, equipe, e-mails</td><td class="c nao">não</td><td class="c nao">não</td><td class="c nao">não</td><td class="c sim">sim</td></tr>
@@ -208,7 +208,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 <p class="sub">No celular o menu fica embaixo; no computador, na lateral esquerda.</p>
 <table>
   <tr><th>Menu</th><th>O que tem</th></tr>
-  <tr><td><b>Pátio</b></td><td>Veículos no pátio agora, com o tempo contando ao vivo e o valor. Botões <b>Entrada</b> e <b>Saída</b>.</td></tr>
+  <tr><td><b>Pátio</b></td><td><b>Registrar entrada</b> direto na tela e, embaixo, os veículos no pátio em cartões, com o tempo contando ao vivo, o valor e os botões <b>Saída</b>, impressora e ✕. No fim, as <b>Últimas saídas</b>.</td></tr>
   <tr><td><b>Histórico</b></td><td>Veículos que passaram, com busca por placa, dia, mês e horário.</td></tr>
   <tr><td><b>Caixa</b></td><td>Abrir, sangria e fechar o caixa, e o histórico de caixas.</td></tr>
   <tr><td><b>Financeiro</b></td><td>Funcionário: resumo de hoje. Dono e gerente: relatórios completos.</td></tr>
@@ -222,27 +222,37 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 <p><b>Caixa</b> → informe o <b>fundo de troco</b> (o dinheiro que já está na gaveta) → <b>Abrir caixa</b>. Sem caixa aberto o sistema não deixa registrar entrada nem saída.</p></div></div>
 <div class="passo"><div class="n">2</div><div><h3>Chegou um veículo: entrada</h3>
 <ol>
-  <li><b>Pátio</b> → <b>Entrada</b>.</li>
+  <li>No <b>Pátio</b>, use o quadro <b>Registrar entrada</b> no topo da tela.</li>
   <li>Escolha <b>Carro</b> ou <b>Moto</b>.</li>
   <li><b>Placa:</b> a placa toda ou só os 3 ou 4 últimos caracteres (ex.: <b>1D23</b>).</li>
   <li><b>Modelo:</b> comece a digitar (ex.: "onix") e escolha na lista, ou escreva do seu jeito.</li>
-  <li>Deixe <b>Imprimir ticket</b> ligado → <b>Registrar entrada</b>. Entregue o ticket ao cliente.</li>
+  <li>Deixe <b>Imprimir ticket</b> ligado → <b>Registrar entrada</b> (ou aperte Enter). Entregue o ticket ao cliente.</li>
 </ol>
+<p>Os campos ficam limpos na hora, prontos para o próximo carro.</p>
 <div class="alerta">Se aparecer "já está no pátio", essa placa já tem entrada aberta. Procure-a no pátio.</div></div></div>
 <div class="passo"><div class="n">3</div><div><h3>Acompanhar o pátio</h3>
-<p>Cada veículo mostra a hora que entrou, o tempo contando ao vivo e quanto já está custando. Etiquetas: <b>Tolerância</b> (ainda grátis), <b>2ª hora</b>, <b>3ª hora</b>... No celular, a lupa em cima busca a placa.</p></div></div>
-<div class="passo"><div class="n">4</div><div><h3>Cliente voltou: saída</h3>
+<p>Embaixo de <b>No pátio agora</b>, cada veículo aparece num cartão com a placa, o modelo, a hora que entrou, o tempo contando ao vivo, quem registrou e quanto já está custando. Etiquetas: <b>Tolerância</b> (ainda grátis), <b>2ª hora</b>, <b>3ª hora</b>... Use <b>Buscar placa</b> para achar um carro rápido.</p>
+<p>Cada cartão tem 3 botões: <b>Saída</b>, a <b>impressora</b> e o <b>✕</b> (pedir cancelamento da entrada). No fim da tela ficam as <b>Últimas saídas</b>, também com impressora e ✕.</p></div></div>
+<div class="passo"><div class="n">4</div><div><h3>Impressora: perdeu o papel ou o cliente pediu recibo</h3>
+<p>Toque no ícone da <b>impressora</b> (no cartão do carro, nas últimas saídas, na janela de saída ao lado do total ou no Histórico) e escolha:</p>
+<ul>
+  <li><b>Imprimir ticket de novo</b>: o mesmo ticket da entrada, se o cliente perdeu.</li>
+  <li><b>Imprimir recibo com CNPJ</b>: recibo com DR. VALET, CNPJ 16.850.837/0001-60, placa, entrada, saída, permanência, forma de pagamento e <b>valor pago</b>.</li>
+  <li><b>Imprimir recibo sem CNPJ</b>: o mesmo recibo, sem a linha do CNPJ.</li>
+</ul>
+<div class="dica">Com o carro ainda no pátio, o recibo sai como <b>valor a pagar</b> (prévia). Na janela de saída, sai com a forma de pagamento escolhida e <b>valor pago</b>. O recibo não é nota fiscal.</div></div></div>
+<div class="passo"><div class="n">5</div><div><h3>Cliente voltou: saída</h3>
 <ol>
-  <li>Toque no veículo na lista, ou em <b>Saída</b> e digite a placa.</li>
+  <li>No cartão do veículo, toque em <b>Saída</b> (use <b>Buscar placa</b> se tiver muitos carros).</li>
   <li>O sistema mostra o tempo e o valor.</li>
   <li><b>Convênio:</b> só escolha se o ticket veio <b>carimbado</b> (Japonês, Outlet, Casa Pavão). O valor muda na hora.</li>
   <li><b>Pagamento:</b> Dinheiro, Pix, Crédito ou Débito.</li>
   <li>No <b>dinheiro</b>, toque no valor que o cliente deu (Exato, R$ 20, R$ 50, R$ 100 ou Outro): o sistema mostra em verde quanto <b>devolver de troco</b>.</li>
-  <li><b>Confirmar saída</b>. Na saída não imprime nada.</li>
+  <li><b>Confirmar saída</b>. Se o cliente pedir recibo, toque na <b>impressora</b> ao lado do total antes de confirmar.</li>
 </ol></div></div>
-<div class="passo"><div class="n">5</div><div><h3>Resumo de hoje</h3>
+<div class="passo"><div class="n">6</div><div><h3>Resumo de hoje</h3>
 <p><b>Financeiro</b>: faturamento do dia, veículos no pátio, entradas e saídas, saídas com e sem convênio e cancelamentos.</p></div></div>
-<div class="passo"><div class="n">6</div><div><h3>Fim do turno: fechar o caixa</h3>
+<div class="passo"><div class="n">7</div><div><h3>Fim do turno: fechar o caixa</h3>
 <p>Veja a seção 10. Depois, <b>Ajustes → Sair da conta</b> se outra pessoa for usar o aparelho.</p></div></div>
 </div>
 
@@ -299,11 +309,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 <div class="parte" id="cancelamentos">
 <h2><span class="num">12.</span> Cancelamentos</h2>
 <p class="sub">Ninguém apaga nada sozinho. Só o dono aprova, e tudo fica registrado.</p>
-<div class="fluxo"><span>Funcionário pede</span><b>→</b><span>Escreve o motivo</span><b>→</b><span>Diego recebe aviso (app e e-mail)</span><b>→</b><span>Aprovar ou Recusar</span></div>
+<div class="fluxo"><span>Funcionário pede</span><b>→</b><span>Escreve o motivo</span><b>→</b><span>Diego recebe aviso no app</span><b>→</b><span>Aprovar ou Recusar</span></div>
 <div class="passo"><div class="n">1</div><div><h3>Pedir</h3>
-<p>Entrada errada: toque no veículo no pátio → <b>Pedir cancelamento</b>. Saída errada: <b>Histórico</b> → toque no veículo → <b>Pedir cancelamento</b>. Escreva o motivo e envie. Aparece "Cancelamento pedido".</p></div></div>
+<p>Entrada errada: no cartão do veículo no pátio, toque no <b>✕</b>. Saída errada: <b>✕</b> nas Últimas saídas, ou <b>Histórico</b> → toque no veículo → <b>Pedir cancelamento</b>. Escreva o motivo e envie. Aparece "Cancelamento pedido".</p></div></div>
 <div class="passo"><div class="n">2</div><div><h3>Aprovar (dono)</h3>
-<p>No Pátio aparece a faixa amarela <b>"pedido de cancelamento aguardando você"</b> e o sininho (e chega e-mail, se estiver ligado). Toque e escolha <b>Aprovar</b> ou <b>Recusar</b>. Aprovado: o registro é cancelado e sai do caixa. Recusado: continua valendo.</p></div></div>
+<p>No Pátio aparece a faixa amarela <b>"pedido de cancelamento aguardando você"</b> e o sininho. O aviso é só no app, não vai por e-mail. Toque e escolha <b>Aprovar</b> ou <b>Recusar</b>. Aprovado: o registro é cancelado e sai do caixa. Recusado: continua valendo.</p></div></div>
 </div>
 
 <div class="parte" id="dono">
@@ -343,7 +353,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 <p class="sub">Configurar em <b>Ajustes → E-mails do dono</b>: coloque o e-mail, salve e toque em <b>Enviar teste</b>.</p>
 <p><b>Resumo do dia, todo dia às 7h:</b> o dia anterior completo: faturamento, entradas e saídas, por forma de pagamento, por convênio, por funcionário, fechamentos de caixa com as diferenças, cancelamentos, caixas que ficaram abertos e pedidos esperando aprovação.</p>
 <p><b>Backup automático, junto com o resumo:</b> 2 planilhas anexadas (abrem no Excel): todos os veículos do dia e os fechamentos de caixa. <b>Não apague esses e-mails</b>: eles são a cópia de segurança do sistema, dia por dia.</p>
-<p><b>Pedido de cancelamento, na hora:</b> quem pediu, qual veículo, valor e motivo.</p>
 <p><b>Por turno:</b> o resumo mostra cada caixa do dia separado (Manhã, Tarde, Noite), com dinheiro, Pix, crédito, débito e total de cada turno.</p>
 </div>
 
@@ -367,7 +376,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
   <tr><th>Situação</th><th>O que fazer</th></tr>
   <tr><td>Apareceu "Sem internet"</td><td>Confira o Wi-Fi ou ligue os dados do celular. Nada do que já foi salvo se perde.</td></tr>
   <tr><td>A tela parece antiga</td><td>Feche o app e abra de novo; ele se atualiza sozinho. A versão aparece em <b>Ajustes → Sobre</b>.</td></tr>
-  <tr><td>O ticket não saiu</td><td>Impressora ligada, com papel e tampa fechada? É a padrão do Windows? Abriu pelo ícone Dr. Valet? Supervisor, gerente ou dono podem tocar no veículo → <b>Reimprimir ticket</b>.</td></tr>
+  <tr><td>O ticket não saiu</td><td>Impressora ligada, com papel e tampa fechada? É a padrão do Windows? Abriu pelo ícone Dr. Valet? Toque na <b>impressora</b> do cartão do carro → <b>Imprimir ticket de novo</b>.</td></tr>
   <tr><td>Abriu a janela de impressão</td><td>O sistema foi aberto pelo Chrome comum. Clique em <b>Imprimir</b> ou abra pelo ícone Dr. Valet.</td></tr>
   <tr><td>"Abra o caixa antes de começar"</td><td><b>Caixa → Abrir caixa</b>. Cada pessoa abre o seu.</td></tr>
   <tr><td>Registrei a placa errada</td><td>Toque no veículo → <b>Pedir cancelamento</b> com o motivo; registre de novo com a placa certa.</td></tr>
@@ -379,7 +388,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 </table>
 </div>
 
-<footer>Dr. Valet Estacionamentos · sistema em drvalet.pages.dev · manual da versão 2.3</footer>
+<footer>Dr. Valet Estacionamentos · sistema em drvalet.pages.dev · manual da versão 2.6</footer>
 </main>
 </body>
 </html>
