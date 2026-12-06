@@ -95,6 +95,24 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .frow label{display:block;font-size:.78rem;color:var(--mut);margin:0 4px 4px}
 .pw{position:relative;display:block}.pw .inp{padding-right:52px}.pw .olho{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--mut)}.pw .olho:hover{color:var(--text)}
+.ct{font-size:1.15rem;font-weight:700;margin:0 0 14px;letter-spacing:-.01em}
+.frow2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.frow2{grid-template-columns:1fr 1fr}}
+.entrow{display:flex;gap:14px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.entrow .btn{flex:1;min-width:200px;height:58px;font-size:1.05rem}
+.tkl{display:flex;align-items:center;gap:10px;font-weight:500;min-height:48px;cursor:pointer}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.carro{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.carro.alerta{border-color:var(--warn)}
+.carro .acoes{display:flex;gap:8px;margin-top:10px}
+.carro .acoes .btn{flex:1;height:50px}
+.ib2{width:50px;height:50px;flex:none;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.ib2.dng{color:var(--err)}
+.ib2:hover{border-color:var(--mut)}
+.popimp{position:fixed;z-index:95;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:6px;min-width:250px}
+.popimp button{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 12px;border-radius:12px;text-align:left;font-weight:500}
+.popimp button:hover{background:var(--card2)}
+.popimp i{font-size:1.25rem}
 .plate-in{font:600 1.7rem var(--mono);text-align:center;letter-spacing:.22em;text-transform:uppercase;height:64px}
 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:8px}
 .chip{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-size:.92rem;font-weight:500;padding:0 6px}
@@ -282,20 +300,29 @@ button.it:hover{background:transparent}
   <!-- PÁTIO -->
   <section class="scr on" id="s-patio">
     <div class="topbar mob"><svg class="logo" viewBox="0 0 245 76" role="img" aria-label="Dr. Valet"><use href="#logo"/></svg><div style="display:flex;gap:8px"><button class="ibtn" id="bPedidosM" aria-label="Pedidos de cancelamento" hidden><i class="ti ti-bell" aria-hidden="true"></i><span class="dot" id="pedCountM"></span></button><button class="ibtn" id="bBuscaM" aria-label="Buscar placa"><i class="ti ti-search" aria-hidden="true"></i></button></div></div>
-    <div class="pg"><div><div class="sub" id="pStatus"></div><h1>Pátio</h1></div><div style="display:flex;gap:8px"><button class="ibtn" id="bPedidosD" aria-label="Pedidos de cancelamento" hidden><i class="ti ti-bell" aria-hidden="true"></i><span class="dot" id="pedCountD"></span></button></div></div>
+    <div class="pg"><div><div class="sub" id="pStatus"></div><h1>Pátio</h1></div><div style="display:flex;gap:14px;align-items:center"><div class="ta-r"><div class="mut small">Faturamento hoje</div><div class="num-l" id="pHoje">R$ 0,00</div></div><button class="ibtn" id="bPedidosD" aria-label="Pedidos de cancelamento" hidden><i class="ti ti-bell" aria-hidden="true"></i><span class="dot" id="pedCountD"></span></button></div></div>
     <button class="note warn" id="pedBanner" hidden style="width:100%;text-align:left;margin:0 0 12px"><i class="ti ti-bell-ringing" aria-hidden="true"></i><span id="pedBannerTxt"></span><i class="ti ti-chevron-right" style="margin-left:auto" aria-hidden="true"></i></button>
-    <div class="grid2">
-      <div>
-        <div class="card"><div class="row"><div><div class="mut small">No pátio agora</div><div class="num-xl" id="pQtd">0</div></div><div class="ta-r"><div class="mut small">Faturamento hoje</div><div class="num-l" id="pHoje">R$ 0,00</div></div></div></div>
-        <div class="cta"><button class="btn pri" id="bEntrada"><i class="ti ti-arrow-down-left" aria-hidden="true"></i>Entrada</button><button class="btn sec" id="bSaida"><i class="ti ti-arrow-up-right" aria-hidden="true"></i>Saída</button></div>
-        <button class="act" id="bMens"><span class="ico"><i class="ti ti-id-badge-2" aria-hidden="true"></i></span><span><b>Mensalistas</b><small id="mensResumo">Cadastro e mensalidades</small></span><i class="ti ti-chevron-right chev" aria-hidden="true"></i></button>
-      </div>
-      <div>
-        <div class="sec-t" style="margin-top:18px"><span>Veículos no pátio</span><span class="mut" id="pQtd2"></span></div>
-        <div id="pBuscaBox" hidden style="margin-bottom:10px"><input class="inp" id="pBusca" placeholder="Buscar placa" aria-label="Buscar placa no pátio" autocomplete="off"></div>
-        <div class="list" id="pLista"></div>
-      </div>
+    <div class="card">
+      <h2 class="ct">Registrar entrada</h2>
+      <div id="pSemCaixa" class="note warn" style="margin:0 0 12px" hidden><i class="ti ti-cash-register" aria-hidden="true"></i><span>Abra o caixa para começar. <button type="button" class="lnk" id="pAbrirCx" style="min-height:auto;padding:0">Abrir caixa</button></span></div>
+      <form id="fEnt" autocomplete="off">
+        <div class="seg red" id="pTipo"><button type="button" data-t="carro"><i class="ti ti-car" aria-hidden="true"></i>Carro</button><button type="button" data-t="moto"><i class="ti ti-motorbike" aria-hidden="true"></i>Moto</button></div>
+        <div class="frow2 mt12">
+          <div><label class="lbl" for="pPlaca" style="margin-top:0">Placa <span class="mut">· final: 3 ou 4 últimos</span></label><input class="inp plate-in" id="pPlaca" maxlength="8" placeholder="1D23" autocapitalize="characters" required></div>
+          <div><label class="lbl" for="pModelo" style="margin-top:0">Modelo <span class="mut">· digite ou escolha</span></label><input class="inp" id="pModelo" list="dlCarro" placeholder="Ex.: Onix" style="height:64px"></div>
+        </div>
+        <div class="entrow"><label class="tkl"><input type="checkbox" class="sw" id="pTk"><span>Imprimir ticket</span></label><button class="btn pri" id="pOk"><i class="ti ti-check" aria-hidden="true"></i>Registrar entrada</button></div>
+      </form>
     </div>
+    <div class="card mt16">
+      <div class="row" style="flex-wrap:wrap;margin-bottom:12px"><h2 class="ct" style="margin:0">No pátio agora: <span id="pQtd">0</span></h2><div class="srch" style="flex:1;min-width:180px;max-width:300px"><i class="ti ti-search" aria-hidden="true"></i><input class="inp" id="pBusca" placeholder="Buscar placa" aria-label="Buscar placa no pátio" autocomplete="off" style="height:46px"></div></div>
+      <div class="cgrid" id="pLista"></div>
+    </div>
+    <div class="card mt16">
+      <h2 class="ct">Últimas saídas</h2>
+      <div id="pSaidas"></div>
+    </div>
+    <button class="act" id="bMens" hidden><span class="ico"><i class="ti ti-id-badge-2" aria-hidden="true"></i></span><span><b>Mensalistas</b><small id="mensResumo">Cadastro e mensalidades</small></span><i class="ti ti-chevron-right chev" aria-hidden="true"></i></button>
   </section>
 
   <!-- HISTÓRICO -->
@@ -349,7 +376,7 @@ button.it:hover{background:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"></script>
 <script src="modelos.js"></script>
 <script>
-const VERSAO = '2.5';
+const VERSAO = '2.6';
 const MENSALISTAS = false; // o dono controla os mensalistas fora do sistema; true mostra a área de novo
 const SB_URL = 'https://xmomkqhhojrkmobsyppz.supabase.co';
 const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
@@ -597,24 +624,81 @@ function renderPatio() {
   if (!cfg) return;
   $('pStatus').innerHTML = caixa ? `Caixa aberto · desde ${hojeEh(caixa.abertura) ? hm(caixa.abertura) : dt(caixa.abertura)}` : '<span class="err-txt">Caixa fechado</span>';
   { const at = MENS.filter(x => x.ativo), vc = at.filter(x => !emDia(x)).length; $('mensResumo').innerHTML = at.length ? `${at.length} ativo${at.length > 1 ? 's' : ''}${vc ? ` · <span class="err-txt">${vc} vencido${vc > 1 ? 's' : ''}</span>` : ''}` : 'Cadastro e mensalidades'; }
-  $('pQtd').textContent = patio.length; $('pQtd2').textContent = patio.length ? patio.length + (patio.length === 1 ? ' veículo' : ' veículos') : '';
+  $('pQtd').textContent = patio.length;
   $('pHoje').textContent = R((+resumo?.faturamento || 0) + (+resumo?.mensalidades || 0));
+  $('pSemCaixa').hidden = !!caixa; $('pOk').disabled = !caixa;
   const n = pedidos.length, d = ehDono() && n;
   ['bPedidosM', 'bPedidosD'].forEach(id => $(id).hidden = !d); $('pedCountM').textContent = $('pedCountD').textContent = n;
   $('pedBanner').hidden = !d; $('pedBannerTxt').innerHTML = `<b>${n} pedido${n > 1 ? 's' : ''} de cancelamento</b> aguardando você`;
-  const q = normPlaca($('pBusca').value), agora = new Date();
+  const q = normPlaca($('pBusca').value), agora = new Date(), c = cfg;
   const l = patio.filter(m => !q || m.placa.includes(q)).sort((a, b) => new Date(b.entrada) - new Date(a.entrada));
   $('pLista').innerHTML = l.length ? l.map(m => {
-    const mn = mins(m.entrada, agora), cm = cobrancaMens(m), v = cm && cm.isento ? 0 : calc(mn, m.tipo, null);
-    return `<button class="it" onclick="abrirSaida('${m.id}')">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${m.tipo === 'moto' ? '<i class="ti ti-motorbike" aria-label="Moto"></i>' : ''}${hm(m.entrada)} · <span class="tempo num" data-e="${m.entrada}">${relogio(m.entrada)}</span> ${tagTempo(m, mn)}</span></span><span class="val">${R(v)}</span></button>`;
-  }).join('') : `<div class="empty"><i class="ti ti-car-off" aria-hidden="true"></i>${q ? 'Nenhuma placa encontrada' : 'Nenhum veículo no pátio'}</div>`;
+    const mn = mins(m.entrada, agora), cm = cobrancaMens(m), v = cm && cm.isento ? 0 : calc(mn, m.tipo, null), alerta = mn > c.fracao_min + c.tolerancia;
+    return `<div class="carro ${alerta ? 'alerta' : ''}"><div class="row">${plate(m.placa, true)}${tagTempo(m, mn) || '<span class="badge">1ª hora</span>'}</div>
+      <div class="mt8" style="font-weight:600">${m.tipo === 'moto' ? '<i class="ti ti-motorbike" aria-label="Moto"></i> ' : ''}${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</div>
+      <div class="mut small">Entrou ${hm(m.entrada)} · há <span class="tempo num" data-e="${m.entrada}">${relogio(m.entrada)}</span>${m.op_entrada_nome ? ' · ' + esc(m.op_entrada_nome) : ''}</div>
+      <div class="num-l mt4">${R(v)} <span class="mut small" style="font-weight:400">sem convênio</span></div>
+      <div class="acoes"><button class="btn pri" onclick="abrirSaida('${m.id}')"><i class="ti ti-arrow-up-right" aria-hidden="true"></i>Saída</button><button class="ib2" aria-label="Imprimir" title="Imprimir" onclick="menuImp(this,'${m.id}')"><i class="ti ti-printer" aria-hidden="true"></i></button>${pend.has(m.id) ? '' : `<button class="ib2 dng" aria-label="Pedir cancelamento da entrada" title="Pedir cancelamento da entrada" onclick="cancelar('${m.id}')"><i class="ti ti-x" aria-hidden="true"></i></button>`}</div></div>`;
+  }).join('') : `<div class="empty" style="grid-column:1/-1"><i class="ti ti-car-off" aria-hidden="true"></i>${q ? 'Nenhuma placa encontrada' : 'Nenhum veículo no pátio'}</div>`;
+  const us = saidas.slice(0, 15);
+  $('pSaidas').innerHTML = us.length ? '<div class="list" style="background:var(--card2)">' + us.map(m => `<div class="it ${m.cancelado ? 'canc' : ''}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${hm(m.entrada)} → ${hm(m.saida)} · ${dur(m.minutos)}${m.cancelado ? ' <span class="badge err">Cancelado</span>' : pend.has(m.id) ? ' <span class="badge warn">Cancelamento pedido</span>' : ''}</span></span>
+      <span class="val">${R(m.valor)}<small>${m.convenio ? esc(m.convenio) : PAG[m.pagamento] || ''}</small></span>
+      ${m.cancelado ? '' : `<button class="ib2" aria-label="Imprimir recibo" title="Imprimir recibo" onclick="menuImp(this,'${m.id}')"><i class="ti ti-printer" aria-hidden="true"></i></button>${pend.has(m.id) ? '' : `<button class="ib2 dng" aria-label="Pedir cancelamento da saída" title="Pedir cancelamento da saída" onclick="cancelar('${m.id}')"><i class="ti ti-x" aria-hidden="true"></i></button>`}`}</div>`).join('') + '</div>'
+    : '<div class="empty" style="padding:20px">Nenhuma saída nas últimas horas</div>';
 }
 $('pBusca').oninput = renderPatio;
-$('bBuscaM').onclick = () => { $('pBuscaBox').hidden = !$('pBuscaBox').hidden; if (!$('pBuscaBox').hidden) $('pBusca').focus(); else { $('pBusca').value = ''; renderPatio(); } };
-$('bEntrada').onclick = abrirEntrada; $('bSaida').onclick = abrirBuscaSaida;
+$('bBuscaM').onclick = () => { $('pBusca').scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => $('pBusca').focus(), 300); };
+$('pAbrirCx').onclick = () => ir('caixa');
 ['bPedidosM', 'bPedidosD', 'pedBanner'].forEach(id => $(id).onclick = abrirPedidos);
+// ---------- entrada (direto na tela) ----------
+let pTipo = ls.get('dv_tipo', 'carro');
+function pintarTipo() { document.querySelectorAll('#pTipo button').forEach(x => x.classList.toggle('on', x.dataset.t === pTipo)); $('pModelo').setAttribute('list', pTipo === 'moto' ? 'dlMoto' : 'dlCarro'); $('pModelo').placeholder = pTipo === 'moto' ? 'Ex.: CG 160' : 'Ex.: Onix'; }
+document.querySelectorAll('#pTipo button').forEach(b => b.onclick = () => { pTipo = b.dataset.t; ls.set('dv_tipo', pTipo); pintarTipo(); $('pPlaca').focus(); });
+pintarTipo(); $('pTk').checked = P.ticket; $('pTk').onchange = () => salvarPref('ticket', $('pTk').checked);
+$('fEnt').onsubmit = e => { e.preventDefault(); if (!caixa) { toast('Abra o caixa antes de começar', 'err'); ir('caixa'); return; }
+  ocupado($('pOk'), async () => {
+    const m = await rpc('registrar_entrada', { p_placa: $('pPlaca').value, p_modelo: $('pModelo').value, p_tipo: pTipo });
+    feedback(); toast('Entrada registrada · ' + m.placa);
+    $('pPlaca').value = ''; $('pModelo').value = '';
+    if (P.ticket) imprimir(ticketEntrada(m));
+    await refresh(); $('pPlaca').focus();
+  }); };
+// ---------- impressora: ticket de novo ou recibo com/sem CNPJ ----------
+const CNPJ = '16.850.837/0001-60';
+function fecharMenuImp() { const d = $('popImp'); if (d) d.remove(); document.removeEventListener('click', foraMenuImp, true); }
+function foraMenuImp(e) { const d = $('popImp'); if (d && !d.contains(e.target)) { e.stopPropagation(); e.preventDefault(); fecharMenuImp(); } }
+function menuImp(btn, id, dadosRecibo) {
+  if ($('popImp')) { fecharMenuImp(); return; }
+  const m = typeof id === 'object' ? id : patio.concat(saidas, HIST.dados || []).find(x => x.id === id); if (!m) return;
+  const d = document.createElement('div'); d.className = 'popimp'; d.id = 'popImp'; d.setAttribute('role', 'menu');
+  d.innerHTML = `<button role="menuitem" data-a="tk"><i class="ti ti-ticket" aria-hidden="true"></i>Imprimir ticket de novo</button><button role="menuitem" data-a="rc"><i class="ti ti-receipt" aria-hidden="true"></i>Imprimir recibo com CNPJ</button><button role="menuitem" data-a="rs"><i class="ti ti-receipt-off" aria-hidden="true"></i>Imprimir recibo sem CNPJ</button>`;
+  document.body.appendChild(d);
+  const r = btn.getBoundingClientRect(), w = d.offsetWidth, h = d.offsetHeight;
+  d.style.left = Math.max(8, Math.min(r.right - w, innerWidth - w - 8)) + 'px';
+  d.style.top = (r.bottom + 6 + h > innerHeight ? r.top - h - 6 : r.bottom + 6) + 'px';
+  d.querySelector('[data-a=tk]').onclick = () => { fecharMenuImp(); imprimir(ticketEntrada(m)); toast('Imprimindo o ticket de ' + m.placa); };
+  d.querySelector('[data-a=rc]').onclick = () => { fecharMenuImp(); imprimir(reciboHtml(m, dadosRecibo ? dadosRecibo() : null)); toast('Imprimindo o recibo de ' + m.placa); };
+  d.querySelector('[data-a=rs]').onclick = () => { fecharMenuImp(); imprimir(reciboHtml(m, dadosRecibo ? dadosRecibo() : null, true)); toast('Imprimindo o recibo de ' + m.placa); };
+  d.querySelector('button').focus();
+  setTimeout(() => document.addEventListener('click', foraMenuImp, true), 0);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMenuImp(); });
+addEventListener('scroll', fecharMenuImp, { passive: true });
+function reciboHtml(m, r, semCnpj) {
+  const agora = new Date(), saiu = !!m.saida;
+  r = r || (saiu ? { valor: +m.valor, convenio: m.convenio, pagamento: m.pagamento, saida: m.saida, minutos: m.minutos, recebido: m.recebido, troco: m.troco, previa: false }
+               : { valor: calc(mins(m.entrada, agora), m.tipo, null), convenio: null, pagamento: null, saida: agora, minutos: mins(m.entrada, agora), previa: true });
+  const linha = (a, b) => `<div style="display:flex;justify-content:space-between;gap:6px"><span>${a}</span><span>${b}</span></div>`;
+  return `<div class="c"><b style="font-size:15px">DR. VALET</b><br>ESTACIONAMENTOS${semCnpj ? '' : '<br>CNPJ ' + CNPJ}</div><hr>
+   <div class="c"><b>RECIBO</b>${m.codigo ? '<br>Ticket Nº ' + String(m.codigo).padStart(5, '0') : ''}</div><hr>
+   <div class="c big">${esc(m.placa)}</div><div class="c">${m.tipo === 'moto' ? 'MOTO' : 'CARRO'}${m.modelo ? ' · ' + esc(m.modelo) : ''}</div><hr>
+   ${linha('Entrada:', dtl(m.entrada))}${linha('Saída:', dtl(r.saida))}${linha('Permanência:', dur(r.minutos))}
+   ${r.convenio ? linha('Convênio:', esc(r.convenio)) : ''}${r.pagamento && r.pagamento !== 'isento' ? linha('Pagamento:', PAG[r.pagamento]) : ''}<hr>
+   <div class="c" style="font-size:17px"><b>${r.previa ? 'VALOR A PAGAR' : 'VALOR PAGO'}: ${R(r.valor)}</b></div>
+   ${r.recebido != null && +r.troco > 0 ? linha('Recebido:', R(r.recebido)) + linha('Troco:', R(r.troco)) : ''}<hr>
+   <div class="c" style="font-size:10px">Emitido em ${dtl(agora)}<br>Este recibo não é documento fiscal.</div><br>`;
+}
 
-// ---------- entrada ----------
 function abrirEntrada() {
   if (!caixa) { toast('Abra o caixa antes de começar', 'err'); ir('caixa'); return; }
   let tipo = ls.get('dv_tipo', 'carro');
@@ -664,7 +748,7 @@ function abrirSaida(id) {
   const t0 = new Date(), mn = mins(m.entrada, t0), convs = cfg.convenios || [], pendente = pend.has(m.id);
   let conv = null, pg = null, modo = null, receb = null; const cm = cobrancaMens(m);
   abrirSheet(`<div class="sh-head"><div>${plate(m.placa, true)}<div class="mut mt4">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</div></div>
-      <div class="ta-r"><div class="mut small">${dur(mn)} no pátio · desde ${hm(m.entrada)}</div><div class="num-xl" id="sTot"></div></div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start"><div class="ta-r"><div class="mut small">${dur(mn)} no pátio · desde ${hm(m.entrada)}</div><div class="num-xl" id="sTot"></div></div><button class="ib2" id="sImp" aria-label="Imprimir" title="Imprimir ticket ou recibo"><i class="ti ti-printer" aria-hidden="true"></i></button></div></div>
     ${pendente ? '<div class="note warn"><i class="ti ti-clock-pause" aria-hidden="true"></i>Este veículo tem um pedido de cancelamento aguardando o dono.</div>' : ''}
     ${cm ? `<div class="note ${emDia(cm.ms) ? 'info' : 'warn'}"><i class="ti ti-id-badge-2" aria-hidden="true"></i><span><b>Mensalista: ${esc(cm.ms.nome)}</b><br>${emDia(cm.ms) ? 'Em dia até ' + fmtD(cm.ms.vence) : `Mensalidade vencida em ${fmtD(cm.ms.vence)}${cm.isento ? ' (sai sem cobrança, só aviso)' : ' — cobrando como avulso'}`} <button type="button" class="lnk" id="sMensRec" style="min-height:auto;padding:0">${emDia(cm.ms) ? 'Ver' : 'Receber mensalidade'}</button></span></div>` : ''}
     ${convs.length && !(cm && cm.isento) ? `<span class="lbl">Convênio <span class="mut">· só com o ticket carimbado</span></span><div class="chips" id="sConv"><button class="chip on" data-c="">Nenhum</button>${convs.map(c => `<button class="chip" data-c="${esc(c.nome)}">${esc(c.nome)}</button>`).join('')}</div>` : ''}
@@ -674,7 +758,7 @@ function abrirSaida(id) {
       <div class="troco" id="sTroco" hidden></div></div></div>
     <div class="note ok" id="sIsento" hidden><i class="ti ti-gift" aria-hidden="true"></i><span></span></div>
     <button class="btn pri full mt16" id="sOk"><i class="ti ti-check" aria-hidden="true"></i>Confirmar saída</button>
-    <div class="sh-links">${pendente ? '' : `<button class="lnk" id="sCanc">${ehDono() ? 'Cancelar registro' : 'Pedir cancelamento'}</button>`}${autoriza() ? '<button class="lnk" id="sReimp">Reimprimir ticket</button>' : ''}</div>`);
+    <div class="sh-links">${pendente ? '' : `<button class="lnk" id="sCanc">${ehDono() ? 'Cancelar registro' : 'Pedir cancelamento'}</button>`}</div>`);
   const upd = () => {
     const v = cm && cm.isento ? 0 : calc(mn, m.tipo, conv);
     if (modo === 'exato') receb = v;
@@ -704,7 +788,7 @@ function abrirSaida(id) {
     fecharSheet(); feedback(); toast(`Saída ${r.placa} · ${R(r.valor)}${+r.valor !== v ? ' (recalculado)' : ''}`); await refresh();
   });
   if ($('sCanc')) $('sCanc').onclick = () => { fecharSheet(); setTimeout(() => cancelar(m.id), 260); };
-  if ($('sReimp')) $('sReimp').onclick = () => imprimir(ticketEntrada(m));
+  $('sImp').onclick = () => menuImp($('sImp'), m.id, () => { const v = upd(); return { valor: v, convenio: conv, pagamento: v > 0 ? pg : 'isento', saida: t0, minutos: mn, recebido: v > 0 && pg === 'dinheiro' ? receb : null, troco: v > 0 && pg === 'dinheiro' && receb != null ? receb - v : null, previa: false }; });
 }
 
 // ---------- cancelamento ----------
@@ -943,7 +1027,9 @@ function detalheSaida(id) {
       <div class="kv"><span class="mut">Atendido por</span><b>${esc(m.op_saida_nome || '—')}</b></div></div>
     ${m.cancelado ? `<div class="note err"><i class="ti ti-ban" aria-hidden="true"></i>Cancelado: ${esc(m.motivo)} (${esc(m.cancelado_por)})</div>` : pend.has(m.id) ? '<div class="note warn"><i class="ti ti-clock-pause" aria-hidden="true"></i>Pedido de cancelamento aguardando o dono.</div>' : ''}
     ${podeCanc ? `<button class="btn dng full mt16" id="dCanc">${ehDono() ? 'Cancelar registro' : 'Pedir cancelamento'}</button>` : ''}
+    ${m.cancelado ? '' : '<button class="btn sec full mt8" id="dImp"><i class="ti ti-printer" aria-hidden="true"></i>Imprimir…</button>'}
     <button class="btn sec full mt8" id="dX">Fechar</button>`);
+  if ($('dImp')) $('dImp').onclick = e => { e.stopPropagation(); menuImp($('dImp'), m); };
   $('dX').onclick = fecharSheet; if ($('dCanc')) $('dCanc').onclick = () => { fecharSheet(); setTimeout(() => cancelar(m.id), 260); };
 }
 
