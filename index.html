@@ -220,7 +220,8 @@ button.it:hover{background:transparent}
 .graf .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
 .graf .bar i{display:block;width:100%;max-width:30px;background:var(--card2);border-radius:6px 6px 3px 3px;min-height:3px}
 .graf .bar.hi i{background:var(--red)}
-.graf .bar span{font-size:.75rem;color:var(--mut);margin-top:5px;white-space:nowrap}
+.graf .bar span{font-size:.75rem;color:var(--mut);margin-top:5px;white-space:nowrap;min-height:1.1em}.graf .bar:first-child span{align-self:flex-start}.graf .bar:last-child span{align-self:flex-end}.graf .bar{cursor:pointer}.graf .bar.sel i{outline:2px solid var(--text);outline-offset:1px}
+.graf-info{font-size:.85rem;color:var(--mut);margin-top:8px;min-height:1.3em}.graf-info b{color:var(--text)}
 .prog{height:8px;border-radius:9px;background:var(--card2);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--red);border-radius:9px}
 /* login, bloqueio */
 .auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:420px;margin:0 auto;padding:24px 20px}
@@ -384,7 +385,7 @@ button.it:hover{background:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"></script>
 <script src="modelos.js"></script>
 <script>
-const VERSAO = '2.8';
+const VERSAO = '2.9';
 const MENSALISTAS = false; // o dono controla os mensalistas fora do sistema; true mostra a área de novo
 const SB_URL = 'https://xmomkqhhojrkmobsyppz.supabase.co';
 const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
@@ -400,9 +401,10 @@ const ehDono = () => me?.papel === 'dono';
 // ---------- utilidades ----------
 const $ = id => document.getElementById(id);
 const R = v => (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-const hm = t => new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-const dt = t => new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-const dtl = t => new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const F_HM = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' }), F_DT = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }), F_DTL = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const hm = t => F_HM.format(new Date(t));
+const dt = t => F_DT.format(new Date(t));
+const dtl = t => F_DTL.format(new Date(t));
 const mins = (a, b) => Math.max(0, Math.floor((new Date(b) - new Date(a)) / 60000));
 function relogio(e) { const s = Math.max(0, Math.floor((Date.now() - new Date(e)) / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}h ${String(m).padStart(2, '0')}m ${x}s` : `${m}m ${x}s`; }
 const dsem = t => new Date(t).toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' }).replace('.', '');
@@ -1242,10 +1244,11 @@ function ligarFiltros() {
   if ($('fFunc')) $('fFunc').onchange = () => { FIN.func = $('fFunc').value; desenharFin(); };
   document.querySelectorAll('#fTab button').forEach(b => b.onclick = () => { FIN.tab = b.dataset.t; FIN.movN = 30; FIN.logN = 50; desenharFin(); });
 }
+document.addEventListener('click', e => { const b = e.target.closest('.graf .bar'); if (!b) return; const g = b.parentElement; g.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); const inf = g.nextElementSibling; if (inf && inf.classList.contains('graf-info')) { const [r, v] = b.dataset.info.split(/: (?=[^:]*$)/); inf.innerHTML = esc(r) + ': <b>' + esc(v) + '</b>'; } });
 function grafico(itens, fmt, rotular) {
   const max = Math.max(1, ...itens.map(x => x.v)); if (!itens.some(x => x.v > 0)) return '<div class="empty" style="padding:20px">Sem movimento no período</div>';
   const topo = Math.max(...itens.map(x => x.v));
-  return '<div class="graf">' + itens.map(x => `<div class="bar ${x.v === topo && topo > 0 ? 'hi' : ''}" title="${esc(x.r)}: ${fmt(x.v)}"><i style="height:${Math.max(2, Math.round(x.v / max * 100))}%"></i><span>${x.l ?? ''}</span></div>`).join('') + '</div>';
+  return '<div class="graf">' + itens.map(x => `<div class="bar ${x.v === topo && topo > 0 ? 'hi' : ''}" title="${esc(x.r)}: ${fmt(x.v)}" data-info="${esc(x.r)}: ${fmt(x.v)}"><i style="height:${Math.max(2, Math.round(x.v / max * 100))}%"></i><span>${x.l ?? ''}</span></div>`).join('') + '</div><div class="graf-info">Toque numa barra para ver o valor</div>';
 }
 function desenharFin() {
   const D = FIN.dados; if (!D) return;
@@ -1267,9 +1270,23 @@ function desenharFin() {
     const dias = Math.round((D.ate - D.de) / 864e5) + 1;
     let g1, g1t;
     if (dias <= 1) { g1t = 'Faturamento por hora'; const h = Array.from({ length: 24 }, (_, i) => ({ r: i + 'h', l: i % 4 === 0 ? i + 'h' : '', v: 0 })); sai.forEach(m => h[new Date(m.saida).getHours()].v += +m.valor); g1 = grafico(h, R); }
-    else { g1t = 'Faturamento por dia'; const n = Math.min(dias, 62), lista = [], idx = {};
-      for (let i = 0; i < n; i++) { const d = new Date(D.de); d.setDate(d.getDate() + i); idx[d.toDateString()] = lista.length; lista.push({ r: d.toLocaleDateString('pt-BR'), l: n <= 10 || i % Math.ceil(n / 8) === 0 ? d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '', v: 0 }); }
-      sai.forEach(m => { const k = new Date(m.saida).toDateString(); if (idx[k] != null) lista[idx[k]].v += +m.valor; }); g1 = grafico(lista, R); }
+    else {
+      // até 62 dias: uma barra por dia · até ~6 meses: por semana · mais que isso: por mês
+      const modo = dias <= 62 ? 'dia' : dias <= 190 ? 'semana' : 'mes', lista = [], chave = {};
+      const dm = d => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+      const k = d => modo === 'mes' ? d.getFullYear() * 12 + d.getMonth() : modo === 'semana' ? Math.floor(Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - D.de) / 864e5) / 7) : new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      for (let d = new Date(D.de); d <= D.ate; d.setDate(d.getDate() + 1)) {
+        const c = k(d); if (chave[c] != null) { const x = lista[chave[c]]; x.fim = new Date(d); continue; }
+        chave[c] = lista.length; lista.push({ ini: new Date(d), fim: new Date(d), v: 0 });
+      }
+      const nb = lista.length, passo = Math.ceil(nb / (innerWidth < 600 ? 5 : 10));
+      lista.forEach((x, i) => {
+        x.r = modo === 'dia' ? x.ini.toLocaleDateString('pt-BR') : modo === 'semana' ? `Semana ${dm(x.ini)} a ${dm(x.fim)}` : x.ini.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+        x.l = nb <= 10 || i % passo === 0 ? (modo === 'mes' ? x.ini.toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' }).replace('.', '').replace(' de ', '/') : dm(x.ini)) : '';
+      });
+      sai.forEach(m => { const d = new Date(m.saida); if (d < D.de || d > new Date(+D.ate + 864e5)) return; const c = chave[k(d)]; if (c != null) lista[c].v += +m.valor; });
+      g1t = modo === 'dia' ? 'Faturamento por dia' : modo === 'semana' ? 'Faturamento por semana' : 'Faturamento por mês';
+      g1 = grafico(lista, R); }
     const hs = Array.from({ length: 24 }, (_, i) => ({ r: i + 'h', l: i % 4 === 0 ? i + 'h' : '', v: 0 })); ents.forEach(m => hs[new Date(m.entrada).getHours()].v++);
     const agrupa = (arr, fn) => { const o = {}; arr.forEach(m => { const k = fn(m); o[k] = o[k] || { q: 0, v: 0 }; o[k].q++; o[k].v += +m.valor; }); return Object.entries(o).sort((x, y) => y[1].v - x[1].v || y[1].q - x[1].q); };
     const linhaBarra = (nome, q, v, tot) => `<div style="padding:10px 0;border-top:1px solid var(--line)"><div class="row"><span>${nome} <span class="mut small">· ${q}</span></span><b class="num">${R(v)}</b></div><div class="prog"><i style="width:${tot ? Math.round(v / tot * 100) : 0}%"></i></div></div>`;
