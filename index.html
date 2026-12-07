@@ -385,7 +385,7 @@ button.it:hover{background:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"></script>
 <script src="modelos.js"></script>
 <script>
-const VERSAO = '2.9';
+const VERSAO = '2.10';
 const MENSALISTAS = false; // o dono controla os mensalistas fora do sistema; true mostra a área de novo
 const SB_URL = 'https://xmomkqhhojrkmobsyppz.supabase.co';
 const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
@@ -599,26 +599,43 @@ function bloquear() { if (!P.pin || !me) return; pinBuf = ''; desenharDots(); fe
 $('pinEsqueci').onclick = async () => { if (await confirmar('Esqueceu o PIN?', 'Você vai sair da conta neste aparelho e o PIN será apagado. Depois é só entrar de novo com e-mail e senha.', 'Sair e apagar PIN', true)) { salvarPref('pin', null); sair(); } };
 
 // ---------- dados ----------
-async function refresh() {
+// Para não gastar internet à toa: a cada 15 s busca só o que é leve (pátio, caixa, pedidos, resumo).
+// A lista de saídas (a parte pesada) só é baixada de novo quando o resumo mostra que algo mudou, ou a cada 5 minutos.
+let ultSaiSig = '', ultSai = 0, ultCfg = 0, renovando = false;
+async function refresh(forcar) {
   if (!me) return;
   try {
-    const [c, cx, p, s, pd, mn] = await Promise.all([
-      sb.from('config').select('*').eq('id', 1).single(),
+    const agora = Date.now(), cfgVelho = forcar === true || !cfg || agora - ultCfg > 60000;
+    const [c, cx, p, pd, mn, rs, hj] = await Promise.all([
+      cfgVelho ? sb.from('config').select('*').eq('id', 1).single() : Promise.resolve({ data: cfg }),
       sb.from('caixas').select('*').eq('operador', me.id).is('fechamento', null).maybeSingle(),
       sb.from('movs').select('*').is('saida', null).is('cancelado', null).order('entrada'),
-      sb.from('movs').select('*').not('saida', 'is', null).order('saida', { ascending: false }).limit(80),
       sb.from('pedidos_cancel').select('*, movs(placa,tipo,valor,saida,modelo)').eq('status', 'pendente').order('criado'),
-      sb.from('mensalistas').select('*').order('nome')
+      MENSALISTAS ? sb.from('mensalistas').select('*').order('nome') : Promise.resolve({ data: [] }),
+      sb.rpc('resumo_dia', {}), sb.rpc('caixas_hoje', {})
     ]);
-    for (const r of [c, cx, p, s, pd]) if (r.error) throw r.error;
+    for (const r of [c, cx, p, pd]) if (r.error) throw r.error;
+    if (cfgVelho) ultCfg = agora;
+    if (!rs.error && rs.data) resumo = rs.data; if (!hj.error) HOJE = hj.data || [];
+    const sig = resumo ? [resumo.saidas, resumo.cancelamentos, resumo.faturamento, (pd.data || []).length].join('|') : '';
+    if (forcar === true || !sig || sig !== ultSaiSig || agora - ultSai > 300000) {
+      const s = await sb.from('movs').select('*').not('saida', 'is', null).order('saida', { ascending: false }).limit(gestor() ? 80 : 400);
+      if (s.error) throw s.error; saidas = s.data; ultSaiSig = sig; ultSai = agora;
+    }
     MENS = mn.error ? [] : mn.data;
-    cfg = c.data; caixa = cx.data; patio = p.data; saidas = s.data; pedidos = pd.data; pend = new Set(pedidos.map(x => x.mov));
+    cfg = c.data; caixa = cx.data; patio = p.data; pedidos = pd.data; pend = new Set(pedidos.map(x => x.mov));
     document.documentElement.style.setProperty('--pw', cfg.papel_mm == 58 ? '48mm' : '72mm');
-    try { resumo = await rpc('resumo_dia', {}); } catch (e) {}
-    try { HOJE = await rpc('caixas_hoje', {}) || []; } catch (e) {}
     online(true); render();
     if (aba === 'fin' && !gestor()) renderFin();
-  } catch (e) { online(false); if (/JWT|session/i.test(e.message || '')) { await sb.auth.signOut(); tela('tLogin'); } }
+  } catch (e) {
+    online(false);
+    if (/JWT|session|token/i.test(e.message || '') && !renovando) {
+      // Login vencido (ex.: o PC dormiu): tenta renovar antes de mandar para a tela de entrar
+      renovando = true;
+      try { const { error } = await sb.auth.refreshSession(); if (!error) { await refresh(true); renovando = false; return; } } catch (x) {}
+      renovando = false; await sb.auth.signOut(); tela('tLogin');
+    }
+  }
 }
 function online(v) { $('offline').hidden = v; }
 function render() { renderPatio(); if (aba === 'mens' && !sheetAberta() && document.activeElement !== $('mensBusca')) renderMens(); montarNav(); if (aba === 'hist' && !sheetAberta() && !$('s-hist').contains(document.activeElement)) renderHist(HIST.per === 'hoje'); if (aba === 'caixa' && !$('cxBody').contains(document.activeElement)) renderCaixa(); }
