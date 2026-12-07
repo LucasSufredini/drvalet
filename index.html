@@ -44,7 +44,7 @@ main{max-width:620px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16
 .pg .sub{font-size:.85rem;color:var(--mut);margin-bottom:4px}
 .back{display:inline-flex;align-items:center;gap:4px;color:var(--mut);height:44px;font-size:.95rem}
 .ibtn{width:44px;height:44px;border-radius:14px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:1.35rem;position:relative}
-.ibtn .dot{position:absolute;top:8px;right:8px;min-width:16px;height:16px;border-radius:99px;background:var(--red);color:#fff;font-size:.65rem;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:600}
+.ibtn .dot{position:absolute;top:8px;right:8px;min-width:16px;height:16px;border-radius:99px;background:var(--red);color:#fff;font-size:.72rem;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:700}
 /* barra inferior (celular) */
 .bnav{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:66px;background:var(--nav);border:1px solid var(--line);border-radius:99px;box-shadow:var(--shadow);display:flex;justify-content:space-around;align-items:center;z-index:30;max-width:520px;margin:0 auto}
 .bnav button{flex:1;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:.7rem;font-weight:500;position:relative}
@@ -116,7 +116,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .popimp i{font-size:1.25rem}
 .plate-in{font:600 1.7rem var(--mono);text-align:center;letter-spacing:.22em;text-transform:uppercase;height:64px}
 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.6rem,1fr));gap:8px}
-.chip{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-size:.92rem;font-weight:500;padding:0 6px;line-height:1.15}
+.chip{min-height:48px;height:auto;padding-top:6px!important;padding-bottom:6px!important;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-size:.92rem;font-weight:500;padding:0 6px;line-height:1.15;overflow:hidden;overflow-wrap:break-word;hyphens:auto}
 #sCash{grid-template-columns:repeat(5,minmax(0,1fr))}
 .chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
 .seg{display:flex;background:var(--card2);border-radius:16px;padding:4px;gap:4px}
@@ -129,6 +129,8 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .tabs button{height:40px;padding:0 16px;border-radius:99px;background:var(--card);color:var(--mut);font-weight:600;font-size:.9rem;white-space:nowrap;flex:none}
 .tabs .on{background:var(--text);color:var(--bg)}
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--card2);color:var(--mut);white-space:nowrap}
+.it .badge{white-space:normal;max-width:100%}
+#fTab{flex-wrap:wrap}#fTab button{flex:1 1 auto;min-width:0;padding:0 8px}
 .badge.ok{background:var(--ok-bg);color:var(--ok)}.badge.warn{background:var(--warn-bg);color:var(--warn)}.badge.err{background:var(--err-bg);color:var(--err)}.badge.info{background:var(--info-bg);color:var(--info)}.badge.red{background:var(--red);color:#fff}
 .note{border-radius:14px;padding:12px 14px;font-size:.92rem;margin-top:12px;display:flex;gap:10px;align-items:flex-start}
 .note i{font-size:1.2rem;flex:none;margin-top:1px}
@@ -148,14 +150,14 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .list{background:var(--card);border-radius:20px;padding:4px 14px}
 .it{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--line);text-align:left;min-height:68px}
 .it:last-child{border-bottom:0}
-.it .grow{flex:1;min-width:0}
-.it .t1{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .grow{flex:1;min-width:min(8.5rem,100%)}.it{flex-wrap:wrap;row-gap:6px}.it .val{margin-left:auto}
+.it .t1{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .it .t2{font-size:.85rem;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}
 .it .val{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .it .val small{display:block;font-weight:400;color:var(--mut);font-size:.78rem}
-.it .val{flex:none;white-space:nowrap}.it.us .vm{display:none}
+.it.us .val{flex:none;white-space:nowrap}.it.us .vm{display:none}.it .val{flex:none;max-width:48%;overflow-wrap:anywhere}
 .it.us .acs{display:flex;gap:8px;flex:none}.it .nw{white-space:nowrap}
-@media (max-width:640px){.it.us{gap:10px}.it.us .val{display:none}.it.us .vm{display:inline}.it.us .t2{font-size:.8rem;gap:4px}.it.us .vm{flex-basis:100%;color:var(--text);font-size:.9rem}.it.us.canc .vm b{text-decoration:line-through}.it.us .acs{flex-direction:column}.it.us .ib2{width:42px;height:42px}}
+@media (max-width:640px){.it.us{gap:10px}.it.us .val{display:none}.it.us .vm{display:inline}.it.us .t2{font-size:.8rem;gap:4px}.it.us .vm{flex-basis:100%;min-width:0;white-space:normal;color:var(--text);font-size:.9rem}.it.us.canc .vm b{text-decoration:line-through}.it.us .acs{flex-direction:column}.it.us .ib2{width:42px;height:42px}}
 button.it:hover{background:transparent}
 .it.canc .t1,.it.canc .val{text-decoration:line-through;color:var(--mut)}
 .sec-t{display:flex;justify-content:space-between;align-items:center;margin:22px 4px 10px;font-weight:700;font-size:1.05rem}
@@ -166,7 +168,8 @@ button.it:hover{background:transparent}
 @media(min-width:900px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .kpi{background:var(--card);border-radius:18px;padding:14px}
 .kpi span{display:block;font-size:.8rem;color:var(--mut)}
-.kpi b{font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi b{display:block;font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.2}
+.kpi{min-width:0}
 .act{display:flex;align-items:center;gap:14px;width:100%;padding:14px;background:var(--card);border-radius:18px;text-align:left;margin-top:10px;min-height:72px}
 .act .ico{width:44px;height:44px;border-radius:14px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex:none}
 .act .ico.red{background:var(--red);color:#fff}
@@ -195,6 +198,7 @@ button.it:hover{background:transparent}
 .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:2px auto 12px}
 .sh-t{font-size:1.3rem;font-weight:700;margin:0 0 4px;letter-spacing:-.015em}
 .sh-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sh-head{flex-wrap:wrap}.sh-head>div{min-width:0}.carro>.row{flex-wrap:wrap;gap:6px}.sh-head>div:first-child{overflow-wrap:anywhere}
 .sh-links{display:flex;justify-content:center;gap:16px;margin-top:10px;flex-wrap:wrap}
 .troco{border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:var(--ok-bg);color:var(--ok)}
 .troco b{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
@@ -216,7 +220,7 @@ button.it:hover{background:transparent}
 .graf .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
 .graf .bar i{display:block;width:100%;max-width:30px;background:var(--card2);border-radius:6px 6px 3px 3px;min-height:3px}
 .graf .bar.hi i{background:var(--red)}
-.graf .bar span{font-size:.68rem;color:var(--mut);margin-top:5px;white-space:nowrap}
+.graf .bar span{font-size:.75rem;color:var(--mut);margin-top:5px;white-space:nowrap}
 .prog{height:8px;border-radius:9px;background:var(--card2);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--red);border-radius:9px}
 /* login, bloqueio */
 .auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:420px;margin:0 auto;padding:24px 20px}
@@ -1428,7 +1432,7 @@ function abrirAdm(qual) {
     (c.convenios || []).forEach(cv => $('cConvs').appendChild(linha(cv)));
     let mv = c.mensal_vencido || 'avisar'; const mvTxt = { avisar: 'O mensalista vencido continua saindo sem pagar. O sistema só mostra o aviso.', cobrar: 'O mensalista vencido paga a hora normal, como avulso, até acertar a mensalidade.', bloquear: 'O sistema não deixa dar entrada até receber a mensalidade.' };
     $('cMvTxt').textContent = mvTxt[mv]; grupo('#cMv button', b => { mv = b.dataset.v; $('cMvTxt').textContent = mvTxt[mv]; });
-    $('cAdd').onclick = () => $('cConvs').appendChild(linha());
+    $('cAdd').onclick = () => { const l = linha(); $('cConvs').appendChild(l); l.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => { const n = l.querySelector('.cvN'); if (n) { n.placeholder = 'Nome do convênio (ex.: Farmácia)'; n.focus({ preventScroll: true }); } }, 350); };
     $('fPr').onsubmit = e => { e.preventDefault(); const convs = [...document.querySelectorAll('#cConvs .cv')].map(r => ({ nome: r.querySelector('.cvN').value.trim(), horas_gratis: +r.querySelector('.cvH').value || 0, gratis: r.querySelector('.cvG').checked })).filter(x => x.nome);
       ocupado($('cOk'), async () => { cfg = await rpc('salvar_config', { p: { hora_carro: +$('cCarro').value, hora_moto: +$('cMoto').value, tolerancia: +$('cTol').value, fracao_min: +$('cFra').value, teto: +$('cTeto').value, convenios: convs, mensal_vencido: mv, mensal_carencia: +$('cCar').value || 0 }, p_pin: '' }); feedback(); toast('Preços salvos'); await refresh(); abrirAdm('precos'); }); };
   } else if (qual === 'equipe') {
