@@ -116,7 +116,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .popimp i{font-size:1.25rem}
 .plate-in{font:600 1.7rem var(--mono);text-align:center;letter-spacing:.22em;text-transform:uppercase;height:64px}
 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.6rem,1fr));gap:8px}
-.chip{min-height:48px;height:auto;padding-top:6px!important;padding-bottom:6px!important;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-size:.92rem;font-weight:500;padding:0 6px;line-height:1.15;overflow:hidden;overflow-wrap:break-word;hyphens:auto}
+.chip{min-height:48px;height:auto;padding-top:6px!important;padding-bottom:6px!important;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-size:.92rem;font-weight:500;padding:0 4px;line-height:1.15;overflow:hidden;overflow-wrap:break-word;hyphens:auto}
 #sCash{grid-template-columns:repeat(5,minmax(0,1fr))}
 .chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
 .seg{display:flex;background:var(--card2);border-radius:16px;padding:4px;gap:4px}
@@ -130,7 +130,7 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .tabs .on{background:var(--text);color:var(--bg)}
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--card2);color:var(--mut);white-space:nowrap}
 .it .badge{white-space:normal;max-width:100%}
-#fTab{flex-wrap:wrap}#fTab button{flex:1 1 auto;min-width:0;padding:0 8px}
+@media (max-width:520px){#fTab{display:grid;grid-template-columns:1fr 1fr}#fTab button{min-width:0;padding:0 6px}}
 .badge.ok{background:var(--ok-bg);color:var(--ok)}.badge.warn{background:var(--warn-bg);color:var(--warn)}.badge.err{background:var(--err-bg);color:var(--err)}.badge.info{background:var(--info-bg);color:var(--info)}.badge.red{background:var(--red);color:#fff}
 .note{border-radius:14px;padding:12px 14px;font-size:.92rem;margin-top:12px;display:flex;gap:10px;align-items:flex-start}
 .note i{font-size:1.2rem;flex:none;margin-top:1px}
@@ -384,7 +384,7 @@ button.it:hover{background:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"></script>
 <script src="modelos.js"></script>
 <script>
-const VERSAO = '2.7';
+const VERSAO = '2.8';
 const MENSALISTAS = false; // o dono controla os mensalistas fora do sistema; true mostra a área de novo
 const SB_URL = 'https://xmomkqhhojrkmobsyppz.supabase.co';
 const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
@@ -761,7 +761,7 @@ function abrirSaida(id) {
     ${cm ? `<div class="note ${emDia(cm.ms) ? 'info' : 'warn'}"><i class="ti ti-id-badge-2" aria-hidden="true"></i><span><b>Mensalista: ${esc(cm.ms.nome)}</b><br>${emDia(cm.ms) ? 'Em dia até ' + fmtD(cm.ms.vence) : `Mensalidade vencida em ${fmtD(cm.ms.vence)}${cm.isento ? ' (sai sem cobrança, só aviso)' : ' — cobrando como avulso'}`} <button type="button" class="lnk" id="sMensRec" style="min-height:auto;padding:0">${emDia(cm.ms) ? 'Ver' : 'Receber mensalidade'}</button></span></div>` : ''}
     ${convs.length && !(cm && cm.isento) ? `<span class="lbl">Convênio <span class="mut">· só com o ticket carimbado</span></span><div class="chips" id="sConv"><button class="chip on" data-c="">Nenhum</button>${convs.map(c => `<button class="chip" data-c="${esc(c.nome)}">${esc(c.nome)}</button>`).join('')}</div>` : ''}
     <div id="sPagBox"><span class="lbl">Pagamento</span><div class="chips" id="sPag">${['dinheiro', 'pix', 'credito', 'debito'].map(k => `<button class="chip" data-p="${k}">${PAG[k]}</button>`).join('')}</div>
-      <div id="sDin" hidden><span class="lbl">Recebeu quanto?</span><div class="chips" id="sCash"><button class="chip" data-v="exato">Exato</button><button class="chip" data-v="20">R$ 20</button><button class="chip" data-v="50">R$ 50</button><button class="chip" data-v="100">R$ 100</button><button class="chip" data-v="outro">Outro</button></div>
+      <div id="sDin" hidden><span class="lbl">Recebeu quanto?</span><div class="chips" id="sCash"><button class="chip" data-v="exato">Exato</button><button class="chip" data-v="20">R$&nbsp;20</button><button class="chip" data-v="50">R$&nbsp;50</button><button class="chip" data-v="100">R$&nbsp;100</button><button class="chip" data-v="outro">Outro</button></div>
       <input class="inp mt8" id="sOutro" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Valor recebido (R$)" hidden aria-label="Valor recebido">
       <div class="troco" id="sTroco" hidden></div></div></div>
     <div class="note ok" id="sIsento" hidden><i class="ti ti-gift" aria-hidden="true"></i><span></span></div>
@@ -910,7 +910,7 @@ function receberMens(id) {
     <label class="lbl" for="rmV">Valor (R$)</label><input class="inp" id="rmV" type="number" inputmode="decimal" step="0.01" min="0.01" style="font-size:1.4rem;font-weight:700;height:58px">
     <p class="mut small" id="rmAte" style="margin:8px 2px 0"></p>
     <span class="lbl">Pagamento</span><div class="chips" id="rmPag">${['dinheiro', 'pix', 'credito', 'debito'].map(k => `<button type="button" class="chip" data-p="${k}">${PAG[k]}</button>`).join('')}</div>
-    <div id="rmDin" hidden><span class="lbl">Recebeu quanto?</span><div class="chips" id="rmCash" style="grid-template-columns:repeat(5,minmax(0,1fr))"><button type="button" class="chip" data-v="exato">Exato</button><button type="button" class="chip" data-v="50">R$ 50</button><button type="button" class="chip" data-v="100">R$ 100</button><button type="button" class="chip" data-v="200">R$ 200</button><button type="button" class="chip" data-v="outro">Outro</button></div>
+    <div id="rmDin" hidden><span class="lbl">Recebeu quanto?</span><div class="chips" id="rmCash" style="grid-template-columns:repeat(5,minmax(0,1fr))"><button type="button" class="chip" data-v="exato">Exato</button><button type="button" class="chip" data-v="50">R$&nbsp;50</button><button type="button" class="chip" data-v="100">R$&nbsp;100</button><button type="button" class="chip" data-v="200">R$&nbsp;200</button><button type="button" class="chip" data-v="outro">Outro</button></div>
       <input class="inp mt8" id="rmOutro" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Valor recebido (R$)" hidden aria-label="Valor recebido"><div class="troco" id="rmTroco" hidden></div></div>
     <button class="btn pri full mt16" id="rmOk"><i class="ti ti-check" aria-hidden="true"></i>Confirmar recebimento</button><button class="btn sec full mt8" id="rmX">Voltar</button>`);
   const upd = () => {
