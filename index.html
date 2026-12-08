@@ -314,7 +314,7 @@ button.it:hover{background:transparent}
     <button class="note warn" id="pedBanner" hidden style="width:100%;text-align:left;margin:0 0 12px"><i class="ti ti-bell-ringing" aria-hidden="true"></i><span id="pedBannerTxt"></span><i class="ti ti-chevron-right" style="margin-left:auto" aria-hidden="true"></i></button>
     <div class="card">
       <h2 class="ct">Registrar entrada</h2>
-      <div id="pSemCaixa" class="note warn" style="margin:0 0 12px" hidden><i class="ti ti-cash-register" aria-hidden="true"></i><span>Abra o caixa para começar. <button type="button" class="lnk" id="pAbrirCx" style="min-height:auto;padding:0">Abrir caixa</button></span></div>
+      <div id="pSemCaixa" class="note warn" style="margin:0 0 12px" hidden><i class="ti ti-cash-register" aria-hidden="true"></i><span><span id="pSemCaixaTxt">Abra o caixa para começar.</span> <button type="button" class="lnk" id="pAbrirCx" style="min-height:auto;padding:0">Abrir caixa</button></span></div>
       <form id="fEnt" autocomplete="off">
         <div class="seg red" id="pTipo"><button type="button" data-t="carro"><i class="ti ti-car" aria-hidden="true"></i>Carro</button><button type="button" data-t="moto"><i class="ti ti-motorbike" aria-hidden="true"></i>Moto</button></div>
         <div class="frow2 mt12">
@@ -386,7 +386,7 @@ button.it:hover{background:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"></script>
 <script src="modelos.js"></script>
 <script>
-const VERSAO = '2.11';
+const VERSAO = '2.12';
 const MENSALISTAS = false; // o dono controla os mensalistas fora do sistema; true mostra a área de novo
 const SB_URL = 'https://xmomkqhhojrkmobsyppz.supabase.co';
 const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
@@ -607,14 +607,16 @@ async function refresh(forcar) {
   if (!me) return;
   try {
     const agora = Date.now(), cfgVelho = forcar === true || !cfg || agora - ultCfg > 60000;
-    const [c, cx, p, pd, mn, rs, hj] = await Promise.all([
+    const [c, cx, p, pd, mn, rs, hj, ou] = await Promise.all([
       cfgVelho ? sb.from('config').select('*').eq('id', 1).single() : Promise.resolve({ data: cfg }),
       sb.from('caixas').select('*').eq('operador', me.id).is('fechamento', null).maybeSingle(),
       sb.from('movs').select('*').is('saida', null).is('cancelado', null).order('entrada'),
       sb.from('pedidos_cancel').select('*, movs(placa,tipo,valor,saida,modelo)').eq('status', 'pendente').order('criado'),
       MENSALISTAS ? sb.from('mensalistas').select('*').order('nome') : Promise.resolve({ data: [] }),
-      sb.rpc('resumo_dia', {}), sb.rpc('caixas_hoje', {})
+      sb.rpc('resumo_dia', {}), sb.rpc('caixas_hoje', {}),
+      gestor() ? sb.from('caixas').select('id,operador,operador_nome,abertura').is('fechamento', null).neq('operador', me.id).order('abertura') : Promise.resolve({ data: [] })
     ]);
+    if (!ou.error) OUTROS = ou.data || [];
     for (const r of [c, cx, p, pd]) if (r.error) throw r.error;
     if (cfgVelho) ultCfg = agora;
     if (!rs.error && rs.data) resumo = rs.data; if (!hj.error) HOJE = hj.data || [];
@@ -650,7 +652,10 @@ function tagTempo(m, mn) {
 }
 function renderPatio() {
   if (!cfg) return;
-  $('pStatus').innerHTML = caixa ? `Caixa aberto · desde ${hojeEh(caixa.abertura) ? hm(caixa.abertura) : dt(caixa.abertura)}` : '<span class="err-txt">Caixa fechado</span>';
+  const desdeCx = x => hojeEh(x.abertura) ? hm(x.abertura) : dt(x.abertura), nomesOu = OUTROS.map(x => `<b>${esc(x.operador_nome)}</b> desde ${desdeCx(x)}`).join(', ');
+  $('pStatus').innerHTML = caixa ? `Caixa aberto · desde ${desdeCx(caixa)}` : OUTROS.length ? `<span class="ok-txt">Caixa aberto: ${OUTROS.map(x => esc(x.operador_nome)).join(', ')}</span> · o seu está fechado` : '<span class="err-txt">Caixa fechado</span>';
+  $('pSemCaixa').className = 'note ' + (OUTROS.length ? 'info' : 'warn');
+  $('pSemCaixaTxt').innerHTML = OUTROS.length ? (OUTROS.length === 1 ? `O caixa de <b>${esc(OUTROS[0].operador_nome)}</b> está aberto desde ${desdeCx(OUTROS[0])} e funcionando normalmente.` : `Caixas abertos e funcionando: ${nomesOu}.`) + ' Para registrar entradas por esta conta, abra o seu caixa.' : 'Abra o caixa para começar.';
   { const at = MENS.filter(x => x.ativo), vc = at.filter(x => !emDia(x)).length; $('mensResumo').innerHTML = at.length ? `${at.length} ativo${at.length > 1 ? 's' : ''}${vc ? ` · <span class="err-txt">${vc} vencido${vc > 1 ? 's' : ''}</span>` : ''}` : 'Cadastro e mensalidades'; }
   $('pQtd').textContent = patio.length;
   $('pHoje').textContent = R((+resumo?.faturamento || 0) + (+resumo?.mensalidades || 0));
@@ -1141,7 +1146,7 @@ function detalheCaixa(c) {
   });
 }
 // ---------- o que já entrou hoje em caixas fechados (para o próximo turno) ----------
-let HOJE = [];
+let HOJE = [], OUTROS = [];
 function hojeHtml(noFechamento) {
   const l = (HOJE || []).filter(c => !caixa || c.abertura !== caixa.abertura);
   if (!l.length) return '';
