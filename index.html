@@ -386,7 +386,7 @@ button.it:hover{background:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"></script>
 <script src="modelos.js"></script>
 <script>
-const VERSAO = '2.10';
+const VERSAO = '2.11';
 const MENSALISTAS = false; // o dono controla os mensalistas fora do sistema; true mostra a área de novo
 const SB_URL = 'https://xmomkqhhojrkmobsyppz.supabase.co';
 const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
@@ -1165,27 +1165,34 @@ function abrirFechamento(cxDono) {
   const cxa = cxDono || caixa || {}; const ab = cxa.abertura ? new Date(cxa.abertura) : null;
   const desde = ab ? (hojeEh(ab) ? 'as ' + hm(ab) : dt(ab)) : '';
   abrirSheet(`<h3 class="sh-t">${cxDono ? 'Fechar caixa de ' + esc(cxDono.operador_nome) : 'Fechar caixa'}</h3>
-    ${ab ? `<div class="note warn"><i class="ti ti-clock" aria-hidden="true"></i><span>Turno: <b>${hojeEh(ab) ? 'hoje, das ' + hm(ab) : 'desde ' + dt(ab)} até agora</b>. Digite só o que entrou nesse período.</span></div>` : ''}
+    ${ab ? `<div class="note warn"><i class="ti ti-clock" aria-hidden="true"></i><span>Turno: <b>${hojeEh(ab) ? 'hoje, das ' + hm(ab) : 'desde ' + dt(ab)} até agora</b>. Pix, crédito e débito o sistema preenche sozinho.</span></div>` : ''}
+    ${relTurnoHtml({}, null)}
     <form id="fFech">
-      ${cxDono ? '' : hojeHtml(true)}
-      <label class="lbl" for="fD">Dinheiro na gaveta · conte <b>tudo, com o troco de ${R(cxa.fundo || 0)}</b></label><input class="inp" id="fD" type="number" step="0.01" min="0" inputmode="decimal" required autofocus>
-      <label class="lbl" for="fP">Pix · só o que entrou desde ${desde}</label><input class="inp" id="fP" type="number" step="0.01" min="0" inputmode="decimal" required>
-      <label class="lbl" for="fC">Crédito · na maquininha, desde ${desde}</label><input class="inp" id="fC" type="number" step="0.01" min="0" inputmode="decimal" required>
-      <label class="lbl" for="fB">Débito · na maquininha, desde ${desde}</label><input class="inp" id="fB" type="number" step="0.01" min="0" inputmode="decimal" required>
-      <p class="mut small" style="margin:12px 2px 0">Você digita o que contou e só depois vê a conferência. Depois de fechado, o caixa não pode ser alterado.</p>
+      <label class="lbl" for="fD">Dinheiro em espécie na gaveta · conte <b>tudo, com o troco de ${R(cxa.fundo || 0)}</b></label><input class="inp" id="fD" type="number" step="0.01" min="0" inputmode="decimal" required autofocus>
+      <p class="mut small" style="margin:12px 2px 0">Crédito, débito e Pix já vêm prontos acima: confira com a maquininha. Do dinheiro, você digita o que contou e só depois vê a conferência. Depois de fechado, o caixa não pode ser alterado.</p>
       <button class="btn pri full mt16" id="fOk">Fechar caixa</button></form>`);
+  if (cxa.id) rpc('previa_caixa', { p_caixa: cxa.id }).then(v => { const b = $('relTurno'); if (b && v) b.outerHTML = relTurnoHtml({}, v); }).catch(() => { const b = $('relTurno'); if (b) b.querySelector('.tiny').textContent = 'APARECE DEPOIS DE FECHAR'; });
   $('fFech').onsubmit = e => { e.preventDefault(); ocupado($('fOk'), async () => {
-    const inf = { dinheiro: +$('fD').value, pix: +$('fP').value, credito: +$('fC').value, debito: +$('fB').value };
+    const inf = { dinheiro: +$('fD').value };
     const c = cxDono ? await rpc('fechar_caixa_dono', { p_caixa: cxDono.id, p_informado: inf }) : await rpc('fechar_caixa', { p_informado: inf });
     feedback(); resultadoFechamento(c); await refresh(); if (cxDono) renderFin();
   }); };
 }
+const AUTO = ['credito', 'debito', 'pix'];
+function relTurnoHtml(c, v) {
+  v = v || c.esperado; const tot = v ? AUTO.reduce((x, k) => x + +v[k], 0) : 0, val = x => v ? R(x) : '…';
+  return `<div class="card mt12" id="relTurno" style="background:var(--card2)"><div class="kv"><b>Relatório do turno</b><span class="mut tiny">AUTOMÁTICO${v && v.saidas != null ? ' · ' + v.saidas + ' saídas' : ''}</span></div>
+    ${AUTO.map(k => `<div class="kv"><span>${PAG[k]}</span><b class="num">${val(v && v[k])}</b></div>`).join('')}
+    <div class="kv"><span><b>Cartão + Pix</b></span><b class="num">${val(tot)}</b></div></div>`;
+}
 function resultadoFechamento(c) {
-  const ks = ['dinheiro', 'pix', 'credito', 'debito'], d = +c.diferenca;
+  const d = +c.diferenca, x = +c.informado.dinheiro - +c.esperado.dinheiro;
   abrirSheet(`<div style="text-align:center"><i class="ti ${d === 0 ? 'ti-circle-check' : 'ti-alert-triangle'}" style="font-size:3rem;color:var(${d === 0 ? '--ok' : d < 0 ? '--err' : '--warn'})" aria-hidden="true"></i>
-    <h3 class="sh-t" style="margin-top:6px">${d === 0 ? 'Caixa batendo' : d < 0 ? 'Faltando ' + R(-d) : 'Sobrando ' + R(d)}</h3><p class="mut" style="margin:0">Caixa fechado</p></div>
-    <div class="card mt16" style="background:var(--card2)"><div class="kv"><span class="mut tiny">FORMA</span><span class="mut tiny">SISTEMA · CONTADO</span></div>
-    ${ks.map(k => { const x = +c.informado[k] - +c.esperado[k]; return `<div class="kv"><span>${PAG[k]}</span><b class="num">${R(c.esperado[k])} · ${R(c.informado[k])}${Math.abs(x) > .004 ? ` <span class="${x < 0 ? 'err-txt' : 'ok-txt'}">(${x > 0 ? '+' : ''}${R(x)})</span>` : ''}</b></div>`; }).join('')}</div>
+    <h3 class="sh-t" style="margin-top:6px">${d === 0 ? 'Dinheiro batendo' : d < 0 ? 'Faltando ' + R(-d) : 'Sobrando ' + R(d)}</h3><p class="mut" style="margin:0">Caixa fechado</p></div>
+    <div class="card mt16" style="background:var(--card2)"><div class="kv"><b>Dinheiro na gaveta</b></div>
+    <div class="kv"><span>Sistema</span><b class="num">${R(c.esperado.dinheiro)}</b></div><div class="kv"><span>Contado</span><b class="num">${R(c.informado.dinheiro)}</b></div>${Math.abs(x) > .004 ? `<div class="kv"><span>Diferença</span><b class="num ${x < 0 ? 'err-txt' : 'ok-txt'}">${x > 0 ? '+' : ''}${R(x)}</b></div>` : ''}</div>
+    ${relTurnoHtml(c)}
+    <p class="mut small" style="margin:8px 2px 0">Confira o cartão com o relatório de vendas da maquininha.</p>
     <button class="btn sec full mt16" id="rPr"><i class="ti ti-printer" aria-hidden="true"></i>Imprimir para conferir</button><button class="btn pri full mt8" id="rOk">Concluir</button>`);
   $('rOk').onclick = fecharSheet; $('rPr').onclick = () => imprimirFechamento(c);
 }
@@ -1201,9 +1208,10 @@ function resumoCaixa(c) {
   const ks = ['dinheiro', 'pix', 'credito', 'debito'], sg = c.sangrias || [], totSg = sg.reduce((x, y) => x + +y.valor, 0);
   const linha = (a, b) => `<div style="display:flex;justify-content:space-between"><span>${a}</span><span>${b}</span></div>`;
   return cab() + `<div class="c"><b>FECHAMENTO DE CAIXA</b></div><hr>Funcionário: ${esc(c.operador_nome)}<br>Abertura:   ${dtl(c.abertura)}<br>Fechamento: ${dtl(c.fechamento)}<br>Fundo de troco: ${R(c.fundo)}<hr>
-   ${linha('', 'SISTEMA / CONTADO')}${ks.map(k => { const d = +c.informado[k] - +c.esperado[k]; return linha(PAG[k], `${R(c.esperado[k])} / ${R(c.informado[k])}`) + (Math.abs(d) > .004 ? linha('&nbsp;&nbsp;diferença', `<b>${R(d)}</b>`) : ''); }).join('')}
+   <b>DINHEIRO NA GAVETA</b>${linha('Sistema:', R(c.esperado.dinheiro))}${linha('Contado:', R(c.informado.dinheiro))}${Math.abs(+c.informado.dinheiro - +c.esperado.dinheiro) > .004 ? linha('Diferença:', R(+c.informado.dinheiro - +c.esperado.dinheiro)) : ''}<hr>
+   <b>RELATÓRIO DO TURNO</b>${AUTO.map(k => linha(PAG[k] + ':', R(c.esperado[k]))).join('')}${linha('Cartão + Pix:', R(AUTO.reduce((x, k) => x + +c.esperado[k], 0)))}
    <hr>${sg.length ? `Sangrias (${sg.length}): ${R(totSg)}<br>${sg.map(x => `- ${R(x.valor)} ${esc(x.motivo || '')}`).join('<br>')}<hr>` : ''}
-   <div class="c" style="font-size:15px"><b>${+c.diferenca === 0 ? 'CAIXA BATENDO' : (c.diferenca < 0 ? 'FALTANDO ' : 'SOBRANDO ') + R(Math.abs(c.diferenca))}</b></div><hr>
+   <div class="c" style="font-size:15px"><b>${+c.diferenca === 0 ? 'DINHEIRO BATENDO' : (c.diferenca < 0 ? 'FALTANDO ' : 'SOBRANDO ') + R(Math.abs(c.diferenca))}</b></div><hr>
    Impresso em ${dtl(new Date())}<br><br><br>Funcionário: ____________________<br><br><br>Conferido por: __________________<br><br>`;
 }
 async function imprimirFechamento(c) { if (!c.sangrias) { const r = await sb.from('sangrias').select('valor,motivo').eq('caixa', c.id); c = { ...c, sangrias: r.data || [] }; } imprimir(resumoCaixa(c)); }
