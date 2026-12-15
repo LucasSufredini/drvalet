@@ -202,6 +202,7 @@ button.it:hover{background:transparent}
 .sh-links{display:flex;justify-content:center;gap:16px;margin-top:10px;flex-wrap:wrap}
 .troco{border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:12px;background:var(--ok-bg);color:var(--ok)}
 .troco b{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.dvp{padding:6px 2px;border-bottom:1px solid var(--line)}.dvf{margin-top:6px;padding:10px 14px;border-radius:14px;background:var(--card2)}.dvf b{font-size:1.5rem}#sPag button:disabled{opacity:.35}
 .troco.bad{background:var(--err-bg);color:var(--err)}
 @media(min-width:900px){
   .sheet-wrap{align-items:center}
@@ -386,13 +387,17 @@ button.it:hover{background:transparent}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.100.0/dist/umd/supabase.min.js"></script>
 <script src="modelos.js"></script>
 <script>
-const VERSAO = '2.12';
+const VERSAO = '2.13';
 const MENSALISTAS = false; // o dono controla os mensalistas fora do sistema; true mostra a área de novo
 const SB_URL = 'https://xmomkqhhojrkmobsyppz.supabase.co';
 const SB_KEY = 'sb_publishable_iSZBkdFyKyB0jiE_JU0dvA_nS9pCu2f';
 const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
 
 const PAG = { dinheiro: 'Dinheiro', pix: 'Pix', credito: 'Crédito', debito: 'Débito', isento: 'Isento' };
+// pagamento dividido: 1ª parte vale (valor - valor2), 2ª parte vale valor2
+const partesPag = m => m.pagamento2 ? [{ ...m, valor: Math.round((m.valor - m.valor2) * 100) / 100 }, { ...m, pagamento: m.pagamento2, valor: +m.valor2 }] : [m];
+const pagTxt = m => m.pagamento2 ? PAG[m.pagamento] + ' + ' + PAG[m.pagamento2] : PAG[m.pagamento] || '';
+const pagVal = m => m.pagamento2 ? partesPag(m).map(x => PAG[x.pagamento] + ' ' + R(x.valor)).join(' + ') : PAG[m.pagamento] || '';
 const PAPEIS = { pendente: 'Pendente', operador: 'Funcionário', supervisor: 'Supervisor', gerente: 'Gerente', dono: 'Dono', bloqueado: 'Bloqueado' };
 let me = null, user = null, cfg = null, caixa = null, patio = [], saidas = [], pedidos = [], pend = new Set(), resumo = null, aba = 'patio';
 const gestor = () => ['dono', 'gerente'].includes(me?.papel);
@@ -674,8 +679,8 @@ function renderPatio() {
       <div class="acoes"><button class="btn pri" onclick="abrirSaida('${m.id}')"><i class="ti ti-arrow-up-right" aria-hidden="true"></i>Saída</button><button class="ib2" aria-label="Imprimir" title="Imprimir" onclick="menuImp(this,'${m.id}')"><i class="ti ti-printer" aria-hidden="true"></i></button>${pend.has(m.id) ? '' : `<button class="ib2 dng" aria-label="Pedir cancelamento da entrada" title="Pedir cancelamento da entrada" onclick="cancelar('${m.id}')"><i class="ti ti-x" aria-hidden="true"></i></button>`}</div></div>`;
   }).join('') : `<div class="empty" style="grid-column:1/-1"><i class="ti ti-car-off" aria-hidden="true"></i>${q ? 'Nenhuma placa encontrada' : 'Nenhum veículo no pátio'}</div>`;
   const us = saidas.slice(0, 15);
-  $('pSaidas').innerHTML = us.length ? '<div class="list" style="background:var(--card2)">' + us.map(m => `<div class="it us ${m.cancelado ? 'canc' : ''}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2"><span class="nw">${hm(m.entrada)} → ${hm(m.saida)}</span><span class="nw">· ${dur(m.minutos)}</span><span class="vm nw"><b>${R(m.valor)}</b> · ${m.convenio ? esc(m.convenio) : PAG[m.pagamento] || ''}</span>${m.cancelado ? ' <span class="badge err">Cancelado</span>' : pend.has(m.id) ? ' <span class="badge warn">Cancelamento pedido</span>' : ''}</span></span>
-      <span class="val">${R(m.valor)}<small>${m.convenio ? esc(m.convenio) : PAG[m.pagamento] || ''}</small></span>
+  $('pSaidas').innerHTML = us.length ? '<div class="list" style="background:var(--card2)">' + us.map(m => `<div class="it us ${m.cancelado ? 'canc' : ''}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2"><span class="nw">${hm(m.entrada)} → ${hm(m.saida)}</span><span class="nw">· ${dur(m.minutos)}</span><span class="vm nw"><b>${R(m.valor)}</b> · ${m.convenio ? esc(m.convenio) : pagTxt(m)}</span>${m.cancelado ? ' <span class="badge err">Cancelado</span>' : pend.has(m.id) ? ' <span class="badge warn">Cancelamento pedido</span>' : ''}</span></span>
+      <span class="val">${R(m.valor)}<small>${m.convenio ? esc(m.convenio) : pagTxt(m)}</small></span>
       ${m.cancelado ? '' : `<span class="acs"><button class="ib2" aria-label="Imprimir recibo" title="Imprimir recibo" onclick="menuImp(this,'${m.id}')"><i class="ti ti-printer" aria-hidden="true"></i></button>${pend.has(m.id) ? '' : `<button class="ib2 dng" aria-label="Pedir cancelamento da saída" title="Pedir cancelamento da saída" onclick="cancelar('${m.id}')"><i class="ti ti-x" aria-hidden="true"></i></button>`}</span>`}</div>`).join('') + '</div>'
     : '<div class="empty" style="padding:20px">Nenhuma saída nas últimas horas</div>';
 }
@@ -719,14 +724,14 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMenuIm
 addEventListener('scroll', fecharMenuImp, { passive: true });
 function reciboHtml(m, r, semCnpj) {
   const agora = new Date(), saiu = !!m.saida;
-  r = r || (saiu ? { valor: +m.valor, convenio: m.convenio, pagamento: m.pagamento, saida: m.saida, minutos: m.minutos, recebido: m.recebido, troco: m.troco, previa: false }
+  r = r || (saiu ? { valor: +m.valor, convenio: m.convenio, pagamento: m.pagamento, pagamento2: m.pagamento2, valor2: m.valor2, saida: m.saida, minutos: m.minutos, recebido: m.recebido, troco: m.troco, previa: false }
                : { valor: calc(mins(m.entrada, agora), m.tipo, null), convenio: null, pagamento: null, saida: agora, minutos: mins(m.entrada, agora), previa: true });
   const linha = (a, b) => `<div style="display:flex;justify-content:space-between;gap:6px"><span>${a}</span><span>${b}</span></div>`;
   return `<div class="rcb"><div class="c"><b style="font-size:20px;letter-spacing:1px">DR. VALET</b><br><b style="font-size:14px">ESTACIONAMENTOS</b>${semCnpj ? '' : '<br><b style="font-size:15px">CNPJ ' + CNPJ + '</b>'}</div><hr>
    <div class="c"><b>RECIBO</b>${m.codigo ? '<br>Ticket Nº ' + String(m.codigo).padStart(5, '0') : ''}</div><hr>
    <div class="c big">${esc(m.placa)}</div><div class="c">${m.tipo === 'moto' ? 'MOTO' : 'CARRO'}${m.modelo ? ' · ' + esc(m.modelo) : ''}</div><hr>
    ${linha('Entrada:', dtl(m.entrada))}${linha('Saída:', dtl(r.saida))}${linha('Permanência:', dur(r.minutos))}
-   ${r.convenio ? linha('Convênio:', esc(r.convenio)) : ''}${r.pagamento && r.pagamento !== 'isento' ? linha('Pagamento:', PAG[r.pagamento]) : ''}<hr>
+   ${r.convenio ? linha('Convênio:', esc(r.convenio)) : ''}${r.pagamento && r.pagamento !== 'isento' ? (r.pagamento2 ? partesPag(r).map(x => linha(PAG[x.pagamento] + ':', R(x.valor))).join('') : linha('Pagamento:', PAG[r.pagamento])) : ''}<hr>
    <div class="c" style="font-size:17px"><b>${r.previa ? 'VALOR A PAGAR' : 'VALOR PAGO'}: ${R(r.valor)}</b></div>
    ${r.recebido != null && +r.troco > 0 ? linha('Recebido:', R(r.recebido)) + linha('Troco:', R(r.troco)) : ''}<hr>
    <div class="c" style="font-size:10px">Emitido em ${dtl(agora)}<br>Este recibo não é documento fiscal.</div><br></div>`;
@@ -779,13 +784,14 @@ function abrirSaida(id) {
   const m = patio.find(x => x.id === id); if (!m) return;
   if (!caixa) { toast('Abra o caixa para dar saída', 'err'); ir('caixa'); return; }
   const t0 = new Date(), mn = mins(m.entrada, t0), convs = cfg.convenios || [], pendente = pend.has(m.id);
-  let conv = null, pg = null, modo = null, receb = null; const cm = cobrancaMens(m);
+  let conv = null, pg = null, modo = null, receb = null, div = null; const cm = cobrancaMens(m); // div = partes já escolhidas (só quando divide)
   abrirSheet(`<div class="sh-head"><div>${plate(m.placa, true)}<div class="mut mt4">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</div></div>
       <div style="display:flex;gap:10px;align-items:flex-start"><div class="ta-r"><div class="mut small">${dur(mn)} no pátio · desde ${hm(m.entrada)}</div><div class="num-xl" id="sTot"></div></div><button class="ib2" id="sImp" aria-label="Imprimir" title="Imprimir ticket ou recibo"><i class="ti ti-printer" aria-hidden="true"></i></button></div></div>
     ${pendente ? '<div class="note warn"><i class="ti ti-clock-pause" aria-hidden="true"></i>Este veículo tem um pedido de cancelamento aguardando o dono.</div>' : ''}
     ${cm ? `<div class="note ${emDia(cm.ms) ? 'info' : 'warn'}"><i class="ti ti-id-badge-2" aria-hidden="true"></i><span><b>Mensalista: ${esc(cm.ms.nome)}</b><br>${emDia(cm.ms) ? 'Em dia até ' + fmtD(cm.ms.vence) : `Mensalidade vencida em ${fmtD(cm.ms.vence)}${cm.isento ? ' (sai sem cobrança, só aviso)' : ' — cobrando como avulso'}`} <button type="button" class="lnk" id="sMensRec" style="min-height:auto;padding:0">${emDia(cm.ms) ? 'Ver' : 'Receber mensalidade'}</button></span></div>` : ''}
     ${convs.length && !(cm && cm.isento) ? `<span class="lbl">Convênio <span class="mut">· só com o ticket carimbado</span></span><div class="chips" id="sConv"><button class="chip on" data-c="">Nenhum</button>${convs.map(c => `<button class="chip" data-c="${esc(c.nome)}">${esc(c.nome)}</button>`).join('')}</div>` : ''}
-    <div id="sPagBox"><span class="lbl">Pagamento</span><div class="chips" id="sPag">${['dinheiro', 'pix', 'credito', 'debito'].map(k => `<button class="chip" data-p="${k}">${PAG[k]}</button>`).join('')}</div>
+    <div id="sPagBox"><span class="lbl">Pagamento</span><div id="sDiv" hidden></div><div class="chips" id="sPag">${['dinheiro', 'pix', 'credito', 'debito'].map(k => `<button class="chip" data-p="${k}">${PAG[k]}</button>`).join('')}</div>
+      <button type="button" class="lnk" id="sDivL" style="padding:0 2px;font-size:.92rem">Dividir em 2 pagamentos</button>
       <div id="sDin" hidden><span class="lbl">Recebeu quanto?</span><div class="chips" id="sCash"><button class="chip" data-v="exato">Exato</button><button class="chip" data-v="20">R$&nbsp;20</button><button class="chip" data-v="50">R$&nbsp;50</button><button class="chip" data-v="100">R$&nbsp;100</button><button class="chip" data-v="outro">Outro</button></div>
       <input class="inp mt8" id="sOutro" type="number" inputmode="decimal" step="0.01" min="0" placeholder="Valor recebido (R$)" hidden aria-label="Valor recebido">
       <div class="troco" id="sTroco" hidden></div></div></div>
@@ -794,34 +800,61 @@ function abrirSaida(id) {
     <div class="sh-links">${pendente ? '' : `<button class="lnk" id="sCanc">${ehDono() ? 'Cancelar registro' : 'Pedir cancelamento'}</button>`}</div>`);
   const upd = () => {
     const v = cm && cm.isento ? 0 : calc(mn, m.tipo, conv);
-    if (modo === 'exato') receb = v;
+    if (div && v !== div.total) { div = v > 0 ? { total: v, partes: [] } : null; limparDin(); desenharDiv(); }
+    const dv = div ? (div.partes.find(x => x.p === 'dinheiro') || { v: 0 }).v : pg === 'dinheiro' ? v : 0; // parte em dinheiro
+    if (modo === 'exato') receb = dv;
     $('sTot').textContent = R(v);
     $('sPagBox').hidden = v <= 0; $('sIsento').hidden = v > 0;
     $('sIsento').querySelector('span').textContent = cm && cm.isento ? `Mensalista — sem cobrança` : conv ? `Convênio ${conv} — sem cobrança` : 'Dentro da tolerância — sem cobrança';
     const tr = $('sTroco');
-    if (pg === 'dinheiro' && receb != null && v > 0) {
+    if (dv > 0 && receb != null) {
       tr.hidden = false;
-      if (receb < v) { tr.className = 'troco bad'; tr.innerHTML = `<span>Faltam</span><b>${R(v - receb)}</b>`; }
-      else { tr.className = 'troco'; tr.innerHTML = receb === v ? '<span>Sem troco</span><b>R$ 0,00</b>' : `<span>Devolver de troco</span><b>${R(receb - v)}</b>`; }
+      if (receb < dv) { tr.className = 'troco bad'; tr.innerHTML = `<span>Faltam</span><b>${R(dv - receb)}</b>`; }
+      else { tr.className = 'troco'; tr.innerHTML = receb === dv ? '<span>Sem troco</span><b>R$ 0,00</b>' : `<span>Devolver de troco</span><b>${R(receb - dv)}</b>`; }
     } else tr.hidden = true;
+    $('sDin').hidden = !dv; $('sOk').disabled = !!div && div.partes.length < 2; upd.dv = dv;
     return v;
   };
+  // ----- dividir em 2 pagamentos (opcional): um passo por vez, sempre mostrando quanto falta -----
+  const limparDin = () => { modo = null; receb = null; $('sOutro').value = ''; $('sOutro').hidden = true; document.querySelectorAll('#sCash button').forEach(b => b.classList.remove('on')); };
+  const desenharDiv = () => {
+    const l = div ? div.partes : [], falta = div ? Math.round((div.total - l.reduce((x, y) => x + y.v, 0)) * 100) / 100 : 0;
+    $('sDivL').textContent = div ? 'Voltar para um pagamento só' : 'Dividir em 2 pagamentos';
+    $('sPag').hidden = l.length === 2; $('sDiv').hidden = !div;
+    document.querySelectorAll('#sPag button').forEach(b => { b.classList.remove('on'); b.disabled = l.some(x => x.p === b.dataset.p); });
+    $('sDiv').innerHTML = !div ? '' : l.map((x, i) => `<div class="row dvp"><span><i class="ti ti-check ok-txt" aria-hidden="true"></i> ${PAG[x.p]}</span><span class="row" style="gap:8px"><b class="num">${R(x.v)}</b><button type="button" class="ib2" data-i="${i}" aria-label="Refazer ${PAG[x.p]}" style="width:40px;height:40px"><i class="ti ti-x" aria-hidden="true"></i></button></span></div>`).join('')
+      + (l.length < 2 ? `<div class="row dvf"><span>Falta</span><b class="num">${R(falta)}</b></div>` : '')
+      + (l.length === 0 ? `<label class="lbl" for="sV1">Quanto vai pagar na primeira forma? (R$)</label><input class="inp" id="sV1" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="Ex.: 5" autocomplete="off"><span class="lbl">Essa parte é em:</span>` : l.length === 1 ? `<span class="lbl">Os ${R(falta)} que faltam são em:</span>` : '');
+    $('sDiv').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { div.partes.length = +b.dataset.i; limparDin(); desenharDiv(); upd(); });
+    if ($('sV1')) { $('sV1').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('sPag').querySelector('button').focus(); } }; $('sV1').focus(); }
+  };
+  const addParte = p => {
+    if (div.partes.length === 0) {
+      const v1 = Math.round(+$('sV1').value * 100) / 100;
+      if (!(v1 > 0)) { toast('Digite primeiro quanto vai pagar nessa forma', 'err'); $('sV1').focus(); return; }
+      if (v1 >= div.total) { toast(`Digite menos que ${R(div.total)}, ou volte para um pagamento só`, 'err'); $('sV1').focus(); return; }
+      div.partes.push({ p, v: v1 });
+    } else div.partes.push({ p, v: Math.round((div.total - div.partes[0].v) * 100) / 100 });
+    desenharDiv(); upd();
+  };
+  $('sDivL').onclick = () => { div = div ? null : { total: upd(), partes: [] }; pg = null; limparDin(); desenharDiv(); upd(); };
   if ($('sConv')) grupo('#sConv button', b => { conv = b.dataset.c || null; upd(); });
   if ($('sMensRec')) $('sMensRec').onclick = () => { fecharSheet(); setTimeout(() => emDia(cm.ms) ? detalheMens(cm.ms.id) : receberMens(cm.ms.id), 260); };
-  grupo('#sPag button', b => { pg = b.dataset.p; $('sDin').hidden = pg !== 'dinheiro'; upd(); });
+  grupo('#sPag button', b => { if (div) { b.classList.remove('on'); addParte(b.dataset.p); return; } pg = b.dataset.p; upd(); });
   grupo('#sCash button', b => { modo = b.dataset.v; $('sOutro').hidden = modo !== 'outro';
     if (modo === 'outro') { receb = $('sOutro').value ? +$('sOutro').value : null; $('sOutro').focus(); } else if (modo !== 'exato') receb = +modo; upd(); });
   $('sOutro').oninput = () => { receb = $('sOutro').value ? +$('sOutro').value : null; upd(); };
   upd();
   $('sOk').onclick = () => ocupado($('sOk'), async () => {
     const v = upd();
-    if (v > 0 && !pg) throw new Error('Escolha a forma de pagamento');
-    if (v > 0 && pg === 'dinheiro' && receb != null && receb < v) throw new Error('O valor recebido é menor que o total');
-    const r = await rpc('registrar_saida', { p_id: m.id, p_convenio: conv, p_pagamento: v > 0 ? pg : null, p_recebido: v > 0 && pg === 'dinheiro' ? receb : null, p_saida: t0.toISOString() });
+    if (v > 0 && !div && !pg) throw new Error('Escolha a forma de pagamento');
+    if (v > 0 && upd.dv && receb != null && receb < upd.dv) throw new Error(div ? 'O valor recebido é menor que a parte em dinheiro' : 'O valor recebido é menor que o total');
+    const r = div && v > 0 ? await rpc('registrar_saida_dividida', { p_id: m.id, p_convenio: conv, p_pagamento: div.partes[0].p, p_valor: div.partes[0].v, p_pagamento2: div.partes[1].p, p_valor2: div.partes[1].v, p_recebido: upd.dv ? receb : null, p_saida: t0.toISOString() })
+      : await rpc('registrar_saida', { p_id: m.id, p_convenio: conv, p_pagamento: v > 0 ? pg : null, p_recebido: v > 0 && pg === 'dinheiro' ? receb : null, p_saida: t0.toISOString() });
     fecharSheet(); feedback(); toast(`Saída ${r.placa} · ${R(r.valor)}${+r.valor !== v ? ' (recalculado)' : ''}`); await refresh();
   });
   if ($('sCanc')) $('sCanc').onclick = () => { fecharSheet(); setTimeout(() => cancelar(m.id), 260); };
-  $('sImp').onclick = () => menuImp($('sImp'), m.id, () => { const v = upd(); return { valor: v, convenio: conv, pagamento: v > 0 ? pg : 'isento', saida: t0, minutos: mn, recebido: v > 0 && pg === 'dinheiro' ? receb : null, troco: v > 0 && pg === 'dinheiro' && receb != null ? receb - v : null, previa: false }; });
+  $('sImp').onclick = () => menuImp($('sImp'), m.id, () => { const v = upd(); return { valor: v, convenio: conv, pagamento: v <= 0 ? 'isento' : div ? (div.partes[1] ? div.partes[0].p : null) : pg, pagamento2: div?.partes[1]?.p, valor2: div?.partes[1]?.v, saida: t0, minutos: mn, recebido: upd.dv ? receb : null, troco: upd.dv && receb != null ? receb - upd.dv : null, previa: false }; });
 }
 
 // ---------- cancelamento ----------
@@ -1044,7 +1077,7 @@ function desenharHist() {
 }
 function desenharListaHist(l) {
   const varios = !(HIST.per === 'hoje' || HIST.per === 'ontem' || !gestor());
-  $('hLista').innerHTML = l.length ? l.map(m => `<button class="it ${m.cancelado ? 'canc' : ''}" data-id="${m.id}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${varios ? dsem(m.entrada) + ' · ' : ''}${hm(m.entrada)} → ${m.saida ? hm(m.saida) + ' · ' + dur(m.minutos) : 'no pátio'}${m.cancelado ? ' <span class="badge err">Cancelado</span>' : !m.saida ? ' <span class="badge info">No pátio</span>' : pend.has(m.id) ? ' <span class="badge warn">Cancelamento pedido</span>' : ''}</span></span><span class="val">${m.saida ? R(m.valor) : ''}<small>${m.convenio ? esc(m.convenio) : PAG[m.pagamento] || ''}</small></span></button>`).join('')
+  $('hLista').innerHTML = l.length ? l.map(m => `<button class="it ${m.cancelado ? 'canc' : ''}" data-id="${m.id}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${varios ? dsem(m.entrada) + ' · ' : ''}${hm(m.entrada)} → ${m.saida ? hm(m.saida) + ' · ' + dur(m.minutos) : 'no pátio'}${m.cancelado ? ' <span class="badge err">Cancelado</span>' : !m.saida ? ' <span class="badge info">No pátio</span>' : pend.has(m.id) ? ' <span class="badge warn">Cancelamento pedido</span>' : ''}</span></span><span class="val">${m.saida ? R(m.valor) : ''}<small>${m.convenio ? esc(m.convenio) : pagTxt(m)}</small></span></button>`).join('')
     : `<div class="empty"><i class="ti ti-history" aria-hidden="true"></i>${normPlaca($('hBusca').value) ? 'Nenhuma placa encontrada nesse período' : 'Nenhum veículo nesse período'}</div>`;
   $('hLista').querySelectorAll('[data-id]').forEach(b => b.onclick = () => detalheSaida(b.dataset.id));
 }
@@ -1056,7 +1089,7 @@ function detalheSaida(id) {
     <div class="card mt12" style="background:var(--card2)">
       <div class="kv"><span class="mut">Entrada</span><b>${dtl(m.entrada)}</b></div><div class="kv"><span class="mut">Saída</span><b>${dtl(m.saida)}</b></div>
       <div class="kv"><span class="mut">Permanência</span><b>${dur(m.minutos)}</b></div><div class="kv"><span class="mut">Convênio</span><b>${esc(m.convenio || 'Nenhum')}</b></div>
-      <div class="kv"><span class="mut">Pagamento</span><b>${PAG[m.pagamento] || '—'}${m.troco != null && +m.troco > 0 ? ` · troco ${R(m.troco)}` : ''}</b></div>
+      <div class="kv"><span class="mut">Pagamento</span><b class="ta-r">${pagVal(m) || '—'}${m.troco != null && +m.troco > 0 ? ` · troco ${R(m.troco)}` : ''}</b></div>
       <div class="kv"><span class="mut">Atendido por</span><b>${esc(m.op_saida_nome || '—')}</b></div></div>
     ${m.cancelado ? `<div class="note err"><i class="ti ti-ban" aria-hidden="true"></i>Cancelado: ${esc(m.motivo)} (${esc(m.cancelado_por)})</div>` : pend.has(m.id) ? '<div class="note warn"><i class="ti ti-clock-pause" aria-hidden="true"></i>Pedido de cancelamento aguardando o dono.</div>' : ''}
     ${podeCanc ? `<button class="btn dng full mt16" id="dCanc">${ehDono() ? 'Cancelar registro' : 'Pedir cancelamento'}</button>` : ''}
@@ -1141,7 +1174,7 @@ function detalheCaixa(c) {
     abrirSheet(`<button class="back" id="dcVolta"><i class="ti ti-chevron-left" aria-hidden="true"></i>Caixa de ${esc(c.operador_nome)}</button>
       <div class="row" style="margin:4px 2px 10px"><span class="mut small">${data.length} veículos · ${sai.length} saídas</span><b>${R(tot)}</b></div>
       ${!gestor() ? '<p class="mut small" style="margin:0 2px 8px">Funcionário vê só as últimas 12 horas.</p>' : ''}
-      <div class="list" style="background:var(--card2)">${data.map(m => `<div class="it ${m.cancelado ? 'canc' : ''}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${hm(m.entrada)} → ${m.saida ? hm(m.saida) : 'no pátio'}${m.cancelado ? ' <span class="badge err">Cancelado</span>' : ''}</span></span><span class="val">${m.saida ? R(m.valor) : ''}<small>${m.convenio ? esc(m.convenio) : PAG[m.pagamento] || ''}</small></span></div>`).join('') || '<div class="empty">Nenhum veículo</div>'}</div>`);
+      <div class="list" style="background:var(--card2)">${data.map(m => `<div class="it ${m.cancelado ? 'canc' : ''}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${hm(m.entrada)} → ${m.saida ? hm(m.saida) : 'no pátio'}${m.cancelado ? ' <span class="badge err">Cancelado</span>' : ''}</span></span><span class="val">${m.saida ? R(m.valor) : ''}<small>${m.convenio ? esc(m.convenio) : pagTxt(m)}</small></span></div>`).join('') || '<div class="empty">Nenhum veículo</div>'}</div>`);
     $('dcVolta').onclick = () => detalheCaixa(c);
   });
 }
@@ -1253,7 +1286,7 @@ async function renderFin(forcar) {
         todos(() => sb.from('mensalidades').select('*').gte('ts', a).lte('ts', b).order('ts', { ascending: false })).catch(() => [])]);
       if (ab.error) throw ab.error; if (lg.error) throw lg.error;
       let movAb = [];
-      if (ab.data.length) { const r = await sb.from('movs').select('caixa_saida,valor,pagamento').in('caixa_saida', ab.data.map(c => c.id)).is('cancelado', null); if (r.error) throw r.error; movAb = r.data;
+      if (ab.data.length) { const r = await sb.from('movs').select('caixa_saida,valor,pagamento,pagamento2,valor2').in('caixa_saida', ab.data.map(c => c.id)).is('cancelado', null); if (r.error) throw r.error; movAb = r.data.flatMap(partesPag);
         const r2 = await sb.from('mensalidades').select('caixa,valor,pagamento').in('caixa', ab.data.map(c => c.id)).is('cancelado', null); if (!r2.error) movAb = movAb.concat(r2.data.map(x => ({ caixa_saida: x.caixa, valor: x.valor, pagamento: x.pagamento }))); }
       FIN.dados = { chave: a + b, mv, cxs, ab: ab.data, lg: lg.data, movAb, md: md || [], a, b, de, ate };
     } catch (e) { el.innerHTML = filtrosFin() + `<div class="note err"><i class="ti ti-alert-circle" aria-hidden="true"></i>${esc(traduz(e.message))}</div>`; ligarFiltros(); return; }
@@ -1331,7 +1364,7 @@ function desenharFin() {
         const din = +c.fundo + s.dinheiro - (c.sangrias || []).reduce((x, y) => x + +y.valor, 0);
         return `<div class="it" style="flex-wrap:wrap"><span class="avatar" style="width:40px;height:40px;font-size:1rem">${esc((c.operador_nome || '?')[0].toUpperCase())}</span><span class="grow"><span class="t1">${esc(c.operador_nome)}</span><span class="t2">desde ${dt(c.abertura)} · gaveta ${R(din)}</span><span class="t2">Pix ${R(s.pix)} · Crédito ${R(s.credito)} · Débito ${R(s.debito)}</span></span><span class="val">${R(s.dinheiro + s.pix + s.credito + s.debito)}<small>recebido</small></span>
         ${ehDono() && c.operador !== me.id ? `<button class="btn sec" style="width:100%;height:44px;margin-top:8px" data-fc="${c.id}">Fechar este caixa</button>` : ''}</div>`; }).join('') : '<div class="empty" style="padding:20px">Nenhum caixa aberto</div>'}</div>
-      <div class="grid2"><div><div class="sec-t"><span>Por pagamento</span></div><div class="card" style="padding:4px 16px">${agrupa(sai, m => m.pagamento).map(([k, o]) => linhaBarra(PAG[k] || k, o.q, o.v, fat)).join('') || '<div class="empty" style="padding:16px">—</div>'}</div></div>
+      <div class="grid2"><div><div class="sec-t"><span>Por pagamento</span></div><div class="card" style="padding:4px 16px">${agrupa(sai.flatMap(partesPag), m => m.pagamento).map(([k, o]) => linhaBarra(PAG[k] || k, o.q, o.v, fat)).join('') || '<div class="empty" style="padding:16px">—</div>'}</div></div>
       <div><div class="sec-t"><span>Por convênio</span></div><div class="card" style="padding:4px 16px">${agrupa(sai, m => m.convenio || 'Sem convênio').map(([k, o]) => `<div class="kv"><span>${esc(k)} <span class="mut small">· ${o.q}</span></span><b class="num">${R(o.v)}</b></div>`).join('') || '<div class="empty" style="padding:16px">—</div>'}</div></div></div>
       <div class="sec-t"><span>Por funcionário</span></div><div class="list">${Object.entries(ops).sort((x, y) => y[1].v - x[1].v).map(([k, o]) => `<div class="it"><span class="avatar" style="width:40px;height:40px;font-size:1rem;background:var(--card2);color:var(--text)">${esc(k[0] || '?').toUpperCase()}</span><span class="grow"><span class="t1">${esc(k)}</span><span class="t2">${o.s} saídas · ${o.g} convênios grátis${o.c ? ` · <span class="err-txt">${o.c} cancelamento${o.c > 1 ? 's' : ''}</span>` : ''}</span></span><span class="val">${R(o.v)}</span></div>`).join('') || '<div class="empty" style="padding:20px">Sem saídas no período</div>'}</div>
       <div class="sec-t"><span>Entradas por horário</span></div><div class="card">${grafico(hs, v => v + ' veíc.')}</div>`;
@@ -1341,7 +1374,7 @@ function desenharFin() {
     const l = mv.filter(m => !q || m.placa.includes(q)); const vis = l.slice(0, FIN.movN);
     T.innerHTML = `<div class="row" style="gap:8px"><input class="inp" id="mvQ" placeholder="Buscar placa" value="${esc(FIN.movQ)}" aria-label="Buscar placa nos movimentos" autocomplete="off"><button class="btn sec" id="mvCsv" style="flex:none;height:52px" aria-label="Exportar planilha"><i class="ti ti-download" aria-hidden="true"></i><span class="small">Planilha</span></button></div>
       <div class="mut small" style="margin:10px 4px">${l.length} movimento${l.length === 1 ? '' : 's'}</div>
-      <div class="list">${vis.map(m => `<div class="it ${m.cancelado ? 'canc' : ''}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${dt(m.entrada)} → ${m.saida ? hm(m.saida) : '<span class="badge">no pátio</span>'}${m.saida ? ' · ' + dur(m.minutos) : ''} · ${esc(m.op_saida_nome || m.op_entrada_nome || '')}${m.cancelado ? ` <span class="badge err">Cancelado</span>` : ''}</span>${m.cancelado ? `<span class="t2">“${esc(m.motivo)}” · ${esc(m.cancelado_por)}</span>` : ''}</span><span class="val">${m.saida ? R(m.valor) : ''}<small>${m.convenio ? esc(m.convenio) : PAG[m.pagamento] || ''}</small></span></div>`).join('') || '<div class="empty" style="padding:20px">Sem movimentos</div>'}</div>
+      <div class="list">${vis.map(m => `<div class="it ${m.cancelado ? 'canc' : ''}">${plate(m.placa)}<span class="grow"><span class="t1">${esc(m.modelo || (m.tipo === 'moto' ? 'Moto' : 'Carro'))}</span><span class="t2">${dt(m.entrada)} → ${m.saida ? hm(m.saida) : '<span class="badge">no pátio</span>'}${m.saida ? ' · ' + dur(m.minutos) : ''} · ${esc(m.op_saida_nome || m.op_entrada_nome || '')}${m.cancelado ? ` <span class="badge err">Cancelado</span>` : ''}</span>${m.cancelado ? `<span class="t2">“${esc(m.motivo)}” · ${esc(m.cancelado_por)}</span>` : ''}</span><span class="val">${m.saida ? R(m.valor) : ''}<small>${m.convenio ? esc(m.convenio) : pagTxt(m)}</small></span></div>`).join('') || '<div class="empty" style="padding:20px">Sem movimentos</div>'}</div>
       ${l.length > FIN.movN ? `<button class="btn sec full mt12" id="mvMais">Mostrar mais (${l.length - FIN.movN})</button>` : ''}`;
     $('mvQ').oninput = () => { FIN.movQ = $('mvQ').value; FIN.movN = 30; const pos = $('mvQ').selectionStart; desenharFin(); $('mvQ').focus(); $('mvQ').setSelectionRange(pos, pos); };
     if ($('mvMais')) $('mvMais').onclick = () => { FIN.movN += 30; desenharFin(); };
@@ -1361,7 +1394,7 @@ function desenharFin() {
 }
 function exportarCsv() {
   const linhas = [['Nº', 'Placa', 'Tipo', 'Modelo', 'Entrada', 'Saída', 'Minutos', 'Convênio', 'Valor', 'Pagamento', 'Funcionário', 'Status']];
-  (FIN.csv || []).forEach(m => linhas.push([m.codigo, m.placa, m.tipo, m.modelo, dtl(m.entrada), m.saida ? dtl(m.saida) : '', m.minutos ?? '', m.convenio || '', m.valor != null ? String(m.valor).replace('.', ',') : '', PAG[m.pagamento] || '', m.op_saida_nome || m.op_entrada_nome, m.cancelado ? 'CANCELADO: ' + m.motivo : (m.saida ? 'OK' : 'No pátio')]));
+  (FIN.csv || []).forEach(m => linhas.push([m.codigo, m.placa, m.tipo, m.modelo, dtl(m.entrada), m.saida ? dtl(m.saida) : '', m.minutos ?? '', m.convenio || '', m.valor != null ? String(m.valor).replace('.', ',') : '', m.pagamento2 ? partesPag(m).map(x => PAG[x.pagamento] + ' ' + x.valor.toFixed(2).replace('.', ',')).join(' + ') : PAG[m.pagamento] || '', m.op_saida_nome || m.op_entrada_nome, m.cancelado ? 'CANCELADO: ' + m.motivo : (m.saida ? 'OK' : 'No pátio')]));
   const csv = '﻿' + linhas.map(l => l.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
   const [, , de, ate] = periodo();
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `drvalet_${iso(de)}_a_${iso(ate)}${FIN.func ? '_' + FIN.func.replace(/[^\w-]+/g, '-') : ''}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
